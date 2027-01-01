@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 先读 README（风险 / 安装 / 常见问题）
+    url: https://github.com/zkb-1271/workbuddy-skin-cc#readme
+    about: 皮肤没出现、端口没开、卸载还原、与 dsh 切换等高频问题都在这里
+  - name: 也可以参考同作者的 dsh 皮肤（白底极简风）
+    url: https://github.com/zkb-1271/workbuddy-skin-dsh
+    about: 如果你更喜欢白底、发丝线、近黑字的 DeepSeek Harness 风格，可以看这个项目

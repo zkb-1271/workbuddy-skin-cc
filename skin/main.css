@@ -1,0 +1,2917 @@
+/* ==========================================================================
+   WorkBuddy · CC 皮肤 —— C 混合风（Paper & Ink 暖纸深墨底 + Claude Code 终端细节）
+   参照：Paper & Ink / Claude Warm（linyushuo0818/paper-and-ink-workspace）
+   作用域铁律：除 @keyframes 外，每条规则必须挂在 :root[data-wbcc] 下；
+   资源变量（图标/插图 data URI）由 .internal/tools/build-assets.py 生成在 skin/_assets.css，
+   tools/apply.sh 会把 _assets.css 与 main.css 拼接后注入 #wb-cc-skin。
+   命名空间：data-wbcc / --wbcc-* / wbcc-*，不使用 dsh 的 data-wbskin / --wbds-*。
+   !important 只用在原生高特异性 / 内联 style / 原生 !important 的地方，并在上方注明理由。
+   ========================================================================== */
+
+/* ============ 0. 调色板 · 浅色 Daylight（默认） ============ */
+:root[data-wbcc] {
+  color-scheme: light;
+
+  --wbcc-bg: #F7F1E5;              /* 画布 */
+  --wbcc-bg-alt: #F2E9D7;          /* 画布上的浅一档（表头 / 代码栏） */
+  --wbcc-sidebar: #F7F1E5;         /* 侧栏 = 画布同色（纯色，忌渐变）。2027-01-01 定稿：用户两次反馈「侧边栏背景色不对」
+                                      「颜色还是有问题」，实测用户给的 T3 Code/CC 参考图（clipboard-...07671a04.png）侧栏与画布
+                                      众数像素同为 #F6F0E6，只隔一条细发丝线——CC 体系里侧栏不与画布分色，只靠 box-shadow 竖线分隔 */
+  --wbcc-card: #FFFDF8;            /* 卡片 / 气泡 / 弹层 / 输入框 */
+  --wbcc-sunken: #F1E8D6;          /* 内嵌底 / 次级控件底 */
+  --wbcc-ink: #3E2A1E;             /* 主文字 */
+  --wbcc-ink-strong: #141413;      /* 大标题 / 强调 */
+  --wbcc-ink-2: #695949;           /* 次级文字 */
+  --wbcc-ink-3: #8A7A68;           /* 三级文字 / 标签 */
+  --wbcc-ink-4: #A8977F;           /* 占位 / 极弱 */
+  --wbcc-rule: #DBCCB8;            /* 发丝线 */
+  --wbcc-rule-soft: #E7DBC7;       /* 更淡的发丝线 */
+  --wbcc-rule-strong: #C9BCA6;     /* 强边 / 悬停边 */
+  --wbcc-accent: #AD4929;          /* 陶红：按钮 / 选中 / 链接 */
+  --wbcc-accent-hover: #8F3B20;
+  --wbcc-accent-soft: rgba(173, 73, 41, 0.10);
+  --wbcc-accent-line: rgba(173, 73, 41, 0.38);
+  --wbcc-accent-disabled: #D3A694;
+  --wbcc-coral: #D97757;           /* 珊瑚：终端圆点 / 插图点缀 */
+  --wbcc-hover: rgba(62, 42, 30, 0.055);
+  --wbcc-active: rgba(62, 42, 30, 0.09);
+  --wbcc-selection: rgba(217, 119, 87, 0.24);
+  --wbcc-scroll: rgba(62, 42, 30, 0.20);
+  --wbcc-scroll-hover: rgba(62, 42, 30, 0.34);
+  --wbcc-scrim: rgba(38, 25, 16, 0.42);
+
+  --wbcc-success: #4B6F3D;
+  --wbcc-warning: #8A5E16;
+  --wbcc-error: #7C1B13;
+  --wbcc-gold: #B8862F;
+
+  --wbcc-shadow-card: 0 1px 2px rgba(62, 42, 30, 0.05), 0 10px 26px -16px rgba(62, 42, 30, 0.22);
+  --wbcc-shadow-pop: 0 2px 6px rgba(62, 42, 30, 0.06), 0 18px 44px -20px rgba(62, 42, 30, 0.34);
+  --wbcc-code-shadow: 0 1px 0 rgba(62, 42, 30, 0.04);
+
+  --wbcc-inline-bg: rgba(173, 73, 41, 0.08);
+  --wbcc-inline-fg: #8F3B20;
+  --wbcc-inline-border: rgba(173, 73, 41, 0.16);
+
+  /* 语法配色（Claude Warm 浅色 code 色表） */
+  --wbcc-code-comment: #80796C;
+  --wbcc-code-keyword: #6F3F82;
+  --wbcc-code-string: #536B2C;
+  --wbcc-code-number: #8A5E16;
+  --wbcc-code-func: #8A5E16;
+  --wbcc-code-var: #2F3440;
+  --wbcc-code-tag: #B7791F;
+
+  /* 上下文用量环五色（土系） */
+  --wbcc-cat-1: #AD4929;
+  --wbcc-cat-2: #C08A3E;
+  --wbcc-cat-3: #7C8C5A;
+  --wbcc-cat-4: #8C7BB0;
+  --wbcc-cat-5: #5F8A7A;
+
+  /* 字体（本机没有 Anthropic 专有字体，按参考仓库原回退链） */
+  --wbcc-font-ui: "Anthropic Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+  --wbcc-font-serif: "Anthropic Serif", Georgia, "Times New Roman", "Songti SC", "STSong", serif;
+  --wbcc-font-mono: "SF Mono", "SFMono-Regular", ui-monospace, "JetBrains Mono", Menlo, Monaco, "PingFang SC", monospace;
+
+  --wbcc-r-sm: 6px;
+  --wbcc-r-md: 10px;
+  --wbcc-r-lg: 14px;
+  --wbcc-r-xl: 18px;
+
+  /* 图标 / 插图（由 _assets.css 提供 -l / -d 两版，这里按主题取用） */
+  --wbcc-i-new: var(--wbcc-i-tab-new-l);
+  --wbcc-i-assist: var(--wbcc-i-tab-assist-l);
+  --wbcc-i-clock: var(--wbcc-i-tab-clock-l);
+  --wbcc-i-book: var(--wbcc-i-tab-book-l);
+  --wbcc-i-bulb: var(--wbcc-i-tab-bulb-l);
+  --wbcc-i-folder: var(--wbcc-i-folder-l);
+  --wbcc-i-folder-open: var(--wbcc-i-folder-open-l);
+  --wbcc-i-file-md: var(--wbcc-i-file-md-l);
+  --wbcc-i-spiral: var(--wbcc-i-spiral-l);
+  --wbcc-i-sail: var(--wbcc-i-sail-l);
+  --wbcc-i-recent: var(--wbcc-i-sec-recent-l);
+  --wbcc-art-planet: var(--wbcc-art-planet-l);
+  --wbcc-art-spiral: var(--wbcc-art-spiral-l);
+  --wbcc-art-book: var(--wbcc-art-book-l);
+  --wbcc-art-sail: var(--wbcc-art-sail-l);
+  --wbcc-art-bulb: var(--wbcc-art-bulb-l);
+}
+
+/* ============ 0b. 调色板 · 深色 Midnight ============ */
+:root[data-wbcc].dark {
+  color-scheme: dark;
+
+  --wbcc-bg: #2A1E16;
+  --wbcc-bg-alt: #33261C;
+  --wbcc-sidebar: #21170F;
+  --wbcc-card: #37291F;
+  --wbcc-sunken: #2E2118;
+  --wbcc-ink: #F7F1E5;
+  --wbcc-ink-strong: #FAF9F5;
+  --wbcc-ink-2: #C6B49B;
+  --wbcc-ink-3: #9C8870;
+  --wbcc-ink-4: #7C6A58;
+  --wbcc-rule: #534031;
+  --wbcc-rule-soft: #3E2F24;
+  --wbcc-rule-strong: #61493A;
+  --wbcc-accent: #D97757;
+  --wbcc-accent-hover: #EF9979;
+  --wbcc-accent-soft: rgba(217, 119, 87, 0.16);
+  --wbcc-accent-line: rgba(217, 119, 87, 0.44);
+  --wbcc-accent-disabled: rgba(217, 119, 87, 0.36);
+  --wbcc-coral: #D97757;
+  --wbcc-hover: rgba(229, 229, 226, 0.06);
+  --wbcc-active: rgba(217, 119, 87, 0.15);
+  --wbcc-selection: rgba(217, 119, 87, 0.34);
+  --wbcc-scroll: rgba(247, 241, 229, 0.18);
+  --wbcc-scroll-hover: rgba(247, 241, 229, 0.30);
+  --wbcc-scrim: rgba(8, 5, 3, 0.62);
+
+  --wbcc-success: #A8BFA5;
+  --wbcc-warning: #E6B95D;
+  --wbcc-error: #F19A89;
+  --wbcc-gold: #E9C883;
+
+  --wbcc-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 30px -18px rgba(0, 0, 0, 0.6);
+  --wbcc-shadow-pop: 0 2px 8px rgba(0, 0, 0, 0.32), 0 20px 48px -20px rgba(0, 0, 0, 0.66);
+  --wbcc-code-shadow: none;
+
+  --wbcc-inline-bg: rgba(217, 119, 87, 0.16);
+  --wbcc-inline-fg: #F0B39C;
+  --wbcc-inline-border: rgba(217, 119, 87, 0.26);
+
+  --wbcc-code-comment: #C6B49B;
+  --wbcc-code-keyword: #E8B4A0;
+  --wbcc-code-string: #A8BFA5;
+  --wbcc-code-number: #E4B461;
+  --wbcc-code-func: #EAC482;
+  --wbcc-code-var: #F7F1E5;
+  --wbcc-code-tag: #E8B4A0;
+
+  --wbcc-cat-1: #E08B6F;
+  --wbcc-cat-2: #D9A441;
+  --wbcc-cat-3: #9DAE7A;
+  --wbcc-cat-4: #A99AD1;
+  --wbcc-cat-5: #79A99A;
+
+  --wbcc-i-new: var(--wbcc-i-tab-new-d);
+  --wbcc-i-assist: var(--wbcc-i-tab-assist-d);
+  --wbcc-i-clock: var(--wbcc-i-tab-clock-d);
+  --wbcc-i-book: var(--wbcc-i-tab-book-d);
+  --wbcc-i-bulb: var(--wbcc-i-tab-bulb-d);
+  --wbcc-i-folder: var(--wbcc-i-folder-d);
+  --wbcc-i-folder-open: var(--wbcc-i-folder-open-d);
+  --wbcc-i-file-md: var(--wbcc-i-file-md-d);
+  --wbcc-i-spiral: var(--wbcc-i-spiral-d);
+  --wbcc-i-sail: var(--wbcc-i-sail-d);
+  --wbcc-i-recent: var(--wbcc-i-sec-recent-d);
+  --wbcc-art-planet: var(--wbcc-art-planet-d);
+  --wbcc-art-spiral: var(--wbcc-art-spiral-d);
+  --wbcc-art-book: var(--wbcc-art-book-d);
+  --wbcc-art-sail: var(--wbcc-art-sail-d);
+  --wbcc-art-bulb: var(--wbcc-art-bulb-d);
+}
+
+/* ============ 1. 接管 WorkBuddy 语义令牌（root 与 body 都要写，body 更近） ============ */
+:root[data-wbcc],
+:root[data-wbcc] body {
+  /* 文字 */
+  --cb-text-primary: var(--wbcc-ink);
+  --cb-text-primary-strong: var(--wbcc-ink-strong);
+  --cb-text-secondary: var(--wbcc-ink-2);
+  --cb-text-secondary-strong: var(--wbcc-ink-2);
+  --cb-text-tertiary: var(--wbcc-ink-3);
+  --cb-text-tertiary-strong: var(--wbcc-ink-3);
+  --cb-text-quaternary: var(--wbcc-ink-4);
+  --cb-text-muted: var(--wbcc-ink-3);
+  --cb-text-disabled: var(--wbcc-ink-4);
+  --cb-text-color-secondary: var(--wbcc-ink-2);
+  --cb-text-solid: var(--wbcc-ink);
+  --cb-text-link: var(--wbcc-accent);
+  --cb-text-link-hover: var(--wbcc-accent-hover);
+  --cb-text-highlight: var(--wbcc-accent);
+  --cb-text-color-error: var(--wbcc-error);
+  --cb-text-error-active: var(--wbcc-error);
+  --cb-section-title-color: var(--wbcc-ink-3);
+  --cb-chat-menu-main-text: var(--wbcc-ink);
+  --cb-icon-foreground: var(--wbcc-ink-2);
+  --cb-icon-button-color: var(--wbcc-ink-2);
+  --cb-command-stdout-color: var(--wbcc-ink-2);
+  --cb-file-status-color: var(--wbcc-ink-3);
+
+  /* 边框 / 分割线 */
+  --cb-border: var(--wbcc-rule);
+  --cb-border-secondary: var(--wbcc-rule-soft);
+  --cb-border-color: var(--wbcc-rule);
+  --cb-border-color-emphasis: var(--wbcc-rule-strong);
+  --cb-border-subtle: var(--wbcc-rule-soft);
+  --cb-border-strong: var(--wbcc-rule-strong);
+  --cb-stroke-secondary: var(--wbcc-rule);
+  --cb-main-area-border-color: var(--wbcc-rule-soft);
+  --cb-colleague-card-border: var(--wbcc-rule-soft);
+  --cb-colleagues-card-border: var(--wbcc-rule-soft);
+  --cb-colleagues-remote-chip-border: var(--wbcc-rule-soft);
+
+  /* 底色 */
+  --cb-bg-secondary: var(--wbcc-sunken);
+  --cb-bg-card: var(--wbcc-card);
+  --cb-bg-tertiary: var(--wbcc-bg-alt);
+  --cb-bg-color-container: var(--wbcc-card);
+  --cb-main-area-background: var(--wbcc-bg);
+  --cb-bg-primary-hover: var(--wbcc-hover);
+  --cb-bg-primary-active: var(--wbcc-active);
+  --cb-hover-bg: var(--wbcc-hover);
+  --cb-hover-card-bg-color: var(--wbcc-bg-alt);
+  --cb-content-background: rgba(62, 42, 30, 0.04);
+  --cb-card-background: color-mix(in srgb, var(--wbcc-card) 86%, var(--wbcc-bg) 14%);
+  --cb-secondary-bg: var(--wbcc-bg-alt);
+  --cb-bg-overlay: color-mix(in srgb, var(--wbcc-bg) 90%, transparent);
+  --cb-overlay-background: color-mix(in srgb, var(--wbcc-bg) 70%, transparent);
+  --cb-user-bubble-bg: var(--wbcc-card);
+
+  /* 强调 */
+  --cb-accent: var(--wbcc-accent);
+  --cb-accent-hover: var(--wbcc-accent-hover);
+  --cb-border-drag-indicator: var(--wbcc-accent);
+  --cb-focus-outline-color: var(--wbcc-accent);
+  --cb-input-focus-border-color: var(--wbcc-accent);
+  --cb-input-active-border: var(--wbcc-accent);
+
+  /* 按钮 */
+  --cb-button-primary: var(--wbcc-accent);
+  --cb-button-primary-foreground: #FFFDF8;
+  --cb-button-secondary-background: var(--wbcc-sunken);
+  --cb-button-secondary-foreground: var(--wbcc-ink);
+  --cb-button-secondary-hover-background: var(--wbcc-rule-soft);
+  --cb-button-ghost-hover-background: var(--wbcc-hover);
+  --cb-button-dark-background: var(--wbcc-ink);
+  --cb-button-dark-foreground: var(--wbcc-bg);
+  --cb-button-dark-hover-background: var(--wbcc-accent);
+
+  /* 输入 */
+  --cb-input-background: var(--wbcc-card);
+  --cb-input-border-color: var(--wbcc-rule);
+  --cb-input-border-primary: var(--wbcc-rule);
+  --cb-input-foreground: var(--wbcc-ink);
+  --cb-input-placeholder: var(--wbcc-ink-3);
+  --cb-input-button-background: var(--wbcc-sunken);
+  --cb-input-button-foreground: var(--wbcc-ink);
+  --cb-search-bg: var(--wbcc-sunken);
+  --cb-search-input-bg: var(--wbcc-card);
+
+  /* 弹层 / 菜单 / 阴影 */
+  --cb-popover-background: var(--wbcc-card);
+  --cb-popover-border: var(--wbcc-rule);
+  --cb-popover-active-background: var(--wbcc-sunken);
+  --cb-popover-secondary: var(--wbcc-ink-2);
+  --cb-popover-divider: var(--wbcc-rule-soft);
+  --cb-dropdown-bg-color: var(--wbcc-card);
+  --cb-dropdown-border-color: var(--wbcc-rule);
+  --cb-dropdown-item-hover-bg-color: var(--wbcc-sunken);
+  --cb-dropdown-shadow: var(--wbcc-shadow-pop);
+  --cb-context-popover-bg: var(--wbcc-card);
+  --cb-context-popover-border: var(--wbcc-rule);
+  --cb-question-floating-card-bg: var(--wbcc-card);
+  --cb-question-floating-card-border: var(--wbcc-rule);
+  --cb-question-floating-hover-bg: var(--wbcc-sunken);
+  --cb-question-floating-divider: var(--wbcc-rule-soft);
+  --cb-question-floating-text-primary: var(--wbcc-ink);
+  --cb-question-floating-text-secondary: var(--wbcc-ink-2);
+  --cb-question-floating-text-muted: var(--wbcc-ink-3);
+  --cb-question-floating-text-faint: var(--wbcc-ink-4);
+  --cb-question-floating-number-bg: var(--wbcc-sunken);
+  --cb-question-floating-number-active-bg: var(--wbcc-rule-soft);
+  --cb-question-floating-checkbox-border: var(--wbcc-rule-strong);
+  --cb-question-floating-checkbox-checked-bg: var(--wbcc-accent);
+  --cb-question-floating-icon-active-bg: var(--wbcc-accent);
+  --cb-question-floating-icon-active-bg-hover: var(--wbcc-accent-hover);
+  --cb-question-floating-icon-active-fg: #FFFDF8;
+  --cb-question-floating-skip-bg: var(--wbcc-sunken);
+  --cb-question-floating-skip-fg: var(--wbcc-ink-2);
+  --cb-shadow: 0 1px 2px rgba(62, 42, 30, 0.06);
+  --cb-shadow-lg: var(--wbcc-shadow-pop);
+  --cb-shadow-popover: var(--wbcc-shadow-pop);
+  --cb-shadow-message-toolbar: var(--wbcc-shadow-card);
+  --cb-tooltip-shadow-color: rgba(62, 42, 30, 0.12);
+  --cb-glow-success: none;
+  --cb-glow-error: none;
+
+  /* Markdown / 代码 */
+  --cb-markdown-code-block-bg: var(--wbcc-card);
+  --cb-markdown-code-block-border: var(--wbcc-rule);
+  --cb-markdown-code-block-header-bg: var(--wbcc-bg-alt);
+  --cb-markdown-code-block-title-fg: var(--wbcc-ink-2);
+  --cb-markdown-code-block-action-fg: var(--wbcc-ink-2);
+  --cb-markdown-code-block-action-hover-bg: var(--wbcc-hover);
+  --cb-markdown-code-bg-color: var(--wbcc-sunken);
+  --cb-markdown-hljs-color: var(--wbcc-ink);
+  --cb-markdown-border-color: var(--wbcc-rule);
+  --cb-markdown-hr-border-color: var(--wbcc-rule-soft);
+  --cb-markdown-table-border-color: var(--wbcc-rule);
+  --cb-markdown-table-cell-bg: transparent;
+  --cb-markdown-table-header-bg: var(--wbcc-bg-alt);
+  --cb-markdown-symbol-background: var(--wbcc-sunken);
+  --cb-markdown-symbol-color: var(--wbcc-ink-2);
+  --cb-markdown-symbol-hover-background: var(--wbcc-rule-soft);
+  --cb-hljs-comment: var(--wbcc-code-comment);
+  --cb-hljs-keyword: var(--wbcc-code-keyword);
+  --cb-hljs-string: var(--wbcc-code-string);
+  --cb-hljs-number: var(--wbcc-code-number);
+  --cb-hljs-function: var(--wbcc-code-func);
+  --cb-hljs-variable: var(--wbcc-code-var);
+  --cb-code-keyword: var(--wbcc-code-keyword);
+  --cb-code-string: var(--wbcc-code-string);
+  --cb-code-comment: var(--wbcc-code-comment);
+  --cb-code-number: var(--wbcc-code-number);
+  --cb-code-function: var(--wbcc-code-func);
+  --cb-code-variable: var(--wbcc-code-var);
+
+  /* 思考 / 过程 */
+  --cb-reasoning-bg: transparent;
+  --cb-reasoning-border-color: var(--wbcc-rule-soft);
+  --cb-reasoning-font-color: var(--wbcc-ink-3);
+
+  /* 发送 / 开关 */
+  --cb-send-button-loading-bg: var(--wbcc-accent);
+  --cb-send-button-loading-color: #FFFDF8;
+  --cb-switch-active-bg: var(--wbcc-accent);
+  --cb-switch-bg: var(--wbcc-rule-soft);
+  --cb-toggle-active-bg: var(--wbcc-accent);
+  --cb-toggle-inactive-bg: var(--wbcc-rule);
+  --cb-toggle-track-off-bg: var(--wbcc-rule-soft);
+  --cb-toggle-slider-color: #FFFDF8;
+  --cb-voice-confirm-color: var(--wbcc-accent);
+  --cb-voice-mic-hover-bg: var(--wbcc-sunken);
+  --cb-voice-pill-bg: var(--wbcc-sunken);
+  --cb-voice-text: var(--wbcc-ink-2);
+
+  /* 侧栏按钮 / 列表项 */
+  --cb-account-button-background: var(--wbcc-sunken);
+  --cb-account-button-foreground: var(--wbcc-ink);
+  --cb-account-button-hover-background: var(--wbcc-rule-soft);
+  --cb-list-item-bg: var(--wbcc-sunken);
+  --cb-list-item-hover-bg: var(--wbcc-rule-soft);
+  --cb-list-item-foreground: var(--wbcc-ink-2);
+  --cb-list-item-selected-bg: var(--wbcc-accent-soft);
+  --cb-list-item-selected-foreground: var(--wbcc-ink-strong);
+  --cb-avatar-fallback-bg: var(--wbcc-sunken);
+  --cb-avatar-fallback-fg: var(--wbcc-ink-2);
+  --cb-tag-background: var(--wbcc-sunken);
+  --cb-tag-optional-background: var(--wbcc-sunken);
+  --cb-tag-optional-color: var(--wbcc-ink-2);
+  --cb-tag-required-background: var(--wbcc-accent-soft);
+  --cb-tag-required-color: var(--wbcc-accent);
+  --cb-tag-selected-background: var(--wbcc-accent-soft);
+  --cb-tag-selected-text: var(--wbcc-accent);
+  --cb-skeleton-base: var(--wbcc-rule-soft);
+  --cb-skeleton-highlight: var(--wbcc-card);
+  --cb-scrollbar-thumb: var(--wbcc-scroll);
+  --cb-scrollbar-thumb-hover: var(--wbcc-scroll-hover);
+  --cb-context-bar-track: rgba(62, 42, 30, 0.12);
+  --cb-question-floating-scrollbar-thumb: var(--wbcc-scroll);
+
+  /* 语义色 */
+  --cb-success: var(--wbcc-success);
+  --cb-success-color: var(--wbcc-success);
+  --cb-success-subtle: color-mix(in srgb, var(--wbcc-success) 16%, transparent);
+  --cb-warning: var(--wbcc-warning);
+  --cb-error: var(--wbcc-error);
+  --cb-error-foreground: var(--wbcc-error);
+  --cb-danger-color: var(--wbcc-error);
+  --cb-status-success-color: var(--wbcc-success);
+  --cb-status-pending-color: var(--wbcc-warning);
+  --cb-status-reject-color: var(--wbcc-error);
+  --cb-icon-accepted-color: var(--wbcc-success);
+  --cb-icon-failed-color: var(--wbcc-error);
+  --cb-icon-refused-color: var(--wbcc-error);
+  --cb-diff-added-color: var(--wbcc-success);
+  --cb-diff-removed-color: var(--wbcc-error);
+  --cb-file-op-added-color: var(--wbcc-success);
+  --cb-file-op-modify-color: var(--wbcc-warning);
+  --cb-file-op-read-color: var(--wbcc-ink-3);
+  --cb-file-op-removed-color: var(--wbcc-error);
+  --cb-file-op-write-color: var(--wbcc-success);
+  --cb-info: var(--wbcc-accent);
+
+  /* 上下文用量环 */
+  --cb-cat-system-prompt: var(--wbcc-cat-1);
+  --cb-cat-tools: var(--wbcc-cat-2);
+  --cb-cat-conversation: var(--wbcc-cat-3);
+  --cb-cat-mcp: var(--wbcc-cat-4);
+  --cb-cat-skills: var(--wbcc-cat-5);
+
+  /* 圆角 */
+  --cb-border-radius-2xl: var(--wbcc-r-xl);
+  --cb-border-radius-xl: var(--wbcc-r-lg);
+
+  /* 品牌色残留（native 的 var(--xxx, 品牌绿/蓝) fallback 链） */
+  --wb-color-primary: var(--wbcc-accent);
+  --wb-color-text-brand-default: var(--wbcc-accent);
+  --wb-color-text-success: var(--wbcc-success);
+  --wb-brand-primary-subtle: var(--wbcc-accent-soft);
+  --wb-accent-unread: var(--wbcc-accent);
+  --wb-border-drag-indicator: var(--wbcc-accent);
+  --wb-message-loading-color-icon: var(--wbcc-accent);
+  --wb-voice-input-confirm: var(--wbcc-accent);
+  --wb-palette-brand-7: #C97A5E;
+  --wb-palette-brand-8: var(--wbcc-accent);
+  --wb-sash-hover-gradient-vertical: linear-gradient(180deg, transparent 0%, var(--wbcc-accent) 50%, transparent 100%);
+  --wb-sash-hover-gradient-horizontal: linear-gradient(90deg, transparent 0%, var(--wbcc-accent) 50%, transparent 100%);
+  --cb-sash-hover-gradient-vertical: linear-gradient(180deg, transparent 0%, var(--wbcc-accent) 50%, transparent 100%);
+  --cb-sash-hover-gradient-horizontal: linear-gradient(90deg, transparent 0%, var(--wbcc-accent) 50%, transparent 100%);
+  --cr-brand-primary: var(--wbcc-accent);
+  --cr-brand-secondary: var(--wbcc-coral);
+}
+
+/* ---- 原生 --wb-color-* 令牌族（5.13 大量组件经由 --wb-color-text-primary 等取色：
+   .cr-input-toolbar / 模型选择器 / 语音 / 对话行标题 / 顶部按钮 全是它，不接管就还是纯黑/纯白） ---- */
+:root[data-wbcc],
+:root[data-wbcc] body {
+  --wb-color-text-primary: var(--wbcc-ink);
+  --wb-color-text-secondary: var(--wbcc-ink-2);
+  --wb-color-text-tertiary: var(--wbcc-ink-3);
+  --wb-color-text-quaternary: var(--wbcc-ink-4);
+  --wb-color-text-disabled: var(--wbcc-ink-4);
+  --wb-color-text-hint: var(--wbcc-ink-4);
+  --wb-color-text-placeholder: var(--wbcc-ink-3);
+  --wb-color-text-solid: var(--wbcc-ink-strong);
+  --wb-color-text-subtle: var(--wbcc-ink-3);
+  --wb-color-text-secondary-solid: var(--wbcc-ink-2);
+  --wb-color-text-link-default: var(--wbcc-accent);
+  --wb-color-text-link-hover: var(--wbcc-accent-hover);
+  --wb-color-text-link: var(--wbcc-accent);
+  --wb-color-text-brand-default: var(--wbcc-accent);
+  --wb-color-text-brand-hover: var(--wbcc-accent-hover);
+  --wb-color-text-brand-active: var(--wbcc-accent-hover);
+  --wb-color-text-brand-focus: var(--wbcc-accent);
+  --wb-color-text-brand-disabled: var(--wbcc-accent-disabled);
+  --wb-color-text-brand: var(--wbcc-accent);
+  --wb-color-text-error-default: var(--wbcc-error);
+  --wb-color-text-error-hover: var(--wbcc-error);
+  --wb-color-text-error-active: var(--wbcc-error);
+  --wb-color-text-error-focus: var(--wbcc-error);
+  --wb-color-text-error-disabled: var(--wbcc-error);
+  --wb-color-text-warning-default: var(--wbcc-warning);
+  --wb-color-text-warning-hover: var(--wbcc-warning);
+  --wb-color-text-success-default: var(--wbcc-success);
+  --wb-color-text-success-hover: var(--wbcc-success);
+  --wb-color-text-success-active: var(--wbcc-success);
+  --wb-color-text-success-focus: var(--wbcc-success);
+  --wb-color-text-success-disabled: var(--wbcc-success);
+  --wb-color-text-on-scrim-light: #FFFDF8;
+  --wb-color-border-primary: var(--wbcc-rule);
+  --wb-color-border-secondary: var(--wbcc-rule-soft);
+  --wb-color-border-tertiary: var(--wbcc-rule-soft);
+  --wb-color-border-solid: var(--wbcc-rule-strong);
+  --wb-color-border-focus: var(--wbcc-accent);
+  --wb-color-border-default: var(--wbcc-rule);
+  --wb-color-border: var(--wbcc-rule);
+  --wb-color-bg-primary-default: var(--wbcc-bg);
+  --wb-color-bg-primary: var(--wbcc-bg);
+  --wb-color-bg-primary-hover: var(--wbcc-hover);
+  --wb-color-bg-primary-active: var(--wbcc-active);
+  --wb-color-bg-primary-hover-strong: var(--wbcc-active);
+  --wb-color-bg-secondary-default: var(--wbcc-sunken);
+  --wb-color-bg-secondary-hover-active: var(--wbcc-rule-soft);
+  --wb-color-bg-tertiary-hover: var(--wbcc-rule-soft);
+  --wb-color-bg-card-default: var(--wbcc-card);
+  --wb-color-bg-card-hover: var(--wbcc-sunken);
+  --wb-color-bg-input: var(--wbcc-card);
+  --wb-color-bg-container: var(--wbcc-card);
+  --wb-color-bg-modal: var(--wbcc-card);
+  --wb-color-fill-secondary: var(--wbcc-sunken);
+  --wb-color-fill-hover: var(--wbcc-hover);
+  --wb-color-fill-quaternary: var(--wbcc-hover);
+  --wb-color-accent-brand: var(--wbcc-accent);
+  --wb-color-success: var(--wbcc-success);
+  --wb-color-mask-color: var(--wbcc-scrim);
+  --wb-color-mask-strong: var(--wbcc-scrim);
+  --wb-color-palette-gray-3: var(--wbcc-rule-soft);
+  --wb-todo-menu-bg-hover: var(--wbcc-sunken);
+  --wb-todo-menu-bg: var(--wbcc-card);
+  --wb-todo-menu-bg-active: var(--wbcc-accent-soft);
+  --wb-todo-menu-text-default: var(--wbcc-ink);
+  --wb-todo-menu-text-heading: var(--wbcc-ink-strong);
+  --wb-todo-menu-icon-default: var(--wbcc-ink-3);
+  --wb-todo-menu-text-view-more: var(--wbcc-ink-3);
+  /* 按钮令牌族（.wb-button--ghost / --plain / --secondary / --primary 分别取这些；不接管则图标还是纯黑） */
+  --wb-button-primary-bg: var(--wbcc-accent);
+  --wb-button-primary-bg-hover: var(--wbcc-accent-hover);
+  --wb-button-primary-bg-active: var(--wbcc-accent-hover);
+  --wb-button-primary-bg-disabled: var(--wbcc-accent-disabled);
+  --wb-button-primary-fg: #FFFDF8;
+  --wb-button-primary-fg-disabled: #FFFDF8;
+  --wb-button-secondary-bg: var(--wbcc-sunken);
+  --wb-button-secondary-bg-hover: var(--wbcc-rule-soft);
+  --wb-button-secondary-bg-active: var(--wbcc-rule-soft);
+  --wb-button-secondary-fg: var(--wbcc-ink);
+  --wb-button-secondary-border: var(--wbcc-rule);
+  --wb-button-ghost-fg: var(--wbcc-ink-2);
+  --wb-button-ghost-fg-hover: var(--wbcc-ink);
+  --wb-button-ghost-fg-disabled: var(--wbcc-ink-4);
+  --wb-button-ghost-bg: transparent;
+  --wb-button-ghost-bg-hover: var(--wbcc-hover);
+  --wb-button-ghost-bg-active: var(--wbcc-hover);
+  --wb-button-grey-bg: var(--wbcc-sunken);
+  --wb-button-grey-bg-hover: var(--wbcc-rule-soft);
+  --wb-button-grey-bg-active: var(--wbcc-rule-soft);
+  --wb-button-grey-fg: var(--wbcc-ink);
+  --wb-button-danger-bg: var(--wbcc-error);
+  --wb-button-danger-fg-on-solid: #FFFDF8;
+  --wb-button-danger-secondary-fg: var(--wbcc-error);
+  --wb-button-link-fg-hover: var(--wbcc-accent-hover);
+  --wb-button-plain-fg: var(--wbcc-ink-2);
+  /* 旧版 --wb-bg-* / --wb-border-* / --wb-text-* 令牌族（popover/menu/modal 常有 !important 走这些） */
+  --wb-bg-primary: var(--wbcc-bg);
+  --wb-bg-secondary: var(--wbcc-sunken);
+  --wb-bg-tertiary: var(--wbcc-bg-alt);
+  --wb-bg-hover: var(--wbcc-hover);
+  --wb-bg-hover-light: var(--wbcc-hover);
+  --wb-bg-active: var(--wbcc-active);
+  --wb-bg-card: var(--wbcc-card);
+  --wb-bg-card-hover: var(--wbcc-sunken);
+  --wb-bg-popover: var(--wbcc-card);
+  --wb-bg-overlay: var(--wbcc-card);
+  --wb-bg-inverse: var(--wbcc-ink-strong);
+  --wb-bg-skeleton: var(--wbcc-rule-soft);
+  --wb-bg-modal: var(--wbcc-card);
+  --wb-bg-inset-strong: var(--wbcc-sunken);
+  --wb-bg-content: transparent;
+  --wb-bg-item-selected: var(--wbcc-accent-soft);
+  --wb-bg-action: var(--wbcc-accent);
+  --wb-bg-elevated: var(--wbcc-card);
+  --wb-border-default: var(--wbcc-rule);
+  --wb-border-subtle: var(--wbcc-rule-soft);
+  --wb-border-subtle-soft: var(--wbcc-rule-soft);
+  --wb-border-faint: var(--wbcc-rule-soft);
+  --wb-border-weak: var(--wbcc-rule-soft);
+  --wb-border-strong: var(--wbcc-rule-strong);
+  --wb-border-hover: var(--wbcc-rule-strong);
+  --wb-border-card: var(--wbcc-rule);
+  --wb-border-card-static: var(--wbcc-rule);
+  --wb-border-popover: var(--wbcc-rule);
+  --wb-border-popover-strong: var(--wbcc-rule-strong);
+  --wb-border-input: var(--wbcc-rule);
+  --wb-border-focus: var(--wbcc-accent);
+  --wb-border-control: var(--wbcc-rule-strong);
+  --wb-border-action: var(--wbcc-accent);
+  --wb-border-info: var(--wbcc-accent-line);
+  --wb-border-error-subtle: color-mix(in srgb, var(--wbcc-error) 30%, transparent);
+  --wb-border-drag-indicator: var(--wbcc-accent);
+  --wb-text-white: #FFFDF8;
+  --wb-text-strong: var(--wbcc-ink-strong);
+  --wb-text-weak: var(--wbcc-ink-3);
+  --wb-text-muted: var(--wbcc-ink-3);
+  --wb-text-medium: var(--wbcc-ink-2);
+  --wb-text-secondary: var(--wbcc-ink-2);
+  --wb-text-tertiary: var(--wbcc-ink-3);
+  --wb-text-primary: var(--wbcc-ink);
+  --wb-text-inverse: var(--wbcc-bg);
+  --wb-text-on-primary: #FFFDF8;
+  --wb-text-on-inverse: var(--wbcc-bg);
+  --wb-text-action: var(--wbcc-accent);
+  --wb-text-danger: var(--wbcc-error);
+  --wb-text-disable: var(--wbcc-ink-4);
+  --wb-text-placeholder-soft: var(--wbcc-ink-4);
+  --wb-text-link-default: var(--wbcc-accent);
+  --wb-text-link-brand: var(--wbcc-accent);
+  --wb-text-link: var(--wbcc-accent);
+  /* 右侧浏览器/产物面板顶部宿主标签 hover（原生 #f2f2f2）+ 通用 tabs item hover */
+  --wb-tabs-item-bg-hover: var(--wbcc-hover);
+  --browser-workbench-tab-host-hover: var(--wbcc-hover);
+  --browser-workbench-tab-icon: var(--wbcc-ink-2);
+  /* wb-switch（原生开关）：默认关闭态是冷灰 #e6e6e6、danger 态是 #b42c3f 玫红 → 收成暖色 */
+  --wb-switch-track-bg: var(--wbcc-rule-soft);
+  --wb-switch-thumb-bg: var(--wbcc-card);
+  --wb-switch-track-bg-checked: var(--wbcc-accent);
+  --wb-switch-track-border-color-checked: var(--wbcc-accent);
+  --wb-switch-track-bg-danger: var(--wbcc-error);
+  --wb-switch-track-border-color-danger: var(--wbcc-error);
+  --wb-switch-track-bg-disabled: var(--wbcc-rule-soft);
+  /* Toast（.wb-message）：暖深底米白字，和 tooltip 一套 */
+  --wb-message-color-bg: #2C1D14;
+  --wb-message-color-text: #F7F1E5;
+  --wb-message-border: 0;
+}
+
+/* ---- 原生 --cr-internal-* 令牌族（对话组件 .cr-theme 自己有一套 136 个内部令牌，
+   浅色主题块 .cr-theme[data-cr-theme=light], .light .cr-theme 的优先级 (0,2,0)；
+   我们挂在 :root[data-wbcc] .cr-theme (0,3,0) 上整体接管，深色自动跟着 --wbcc-* 走） ---- */
+:root[data-wbcc] .cr-theme {
+  --cr-internal-font-family: var(--wbcc-font-ui);
+  --cr-internal-font-mono: var(--wbcc-font-mono);
+  --cr-internal-radius-2xl: 14px;
+  --cr-internal-text-primary: var(--wbcc-ink);
+  --cr-internal-text-secondary: var(--wbcc-ink-2);
+  --cr-internal-text-tertiary: var(--wbcc-ink-3);
+  --cr-internal-text-disabled: var(--wbcc-ink-4);
+  --cr-internal-text-surplus: var(--wbcc-ink-4);
+  --cr-internal-text-link: var(--wbcc-accent);
+  --cr-internal-text-link-hover: var(--wbcc-accent-hover);
+  --cr-internal-text-success: var(--wbcc-success);
+  --cr-internal-text-error: var(--wbcc-error);
+  --cr-internal-text-error-default: var(--wbcc-error);
+  --cr-internal-bg-canvas: var(--wbcc-bg);
+  --cr-internal-bg-primary: var(--wbcc-bg);
+  --cr-internal-message-list-bottom-mask-bg: var(--wbcc-bg);
+  --cr-internal-bg-primary-default: var(--wbcc-sunken);
+  --cr-internal-bg-secondary: var(--wbcc-sunken);
+  --cr-internal-bg-tertiary: var(--wbcc-bg-alt);
+  --cr-internal-bg-neutral-inset: var(--wbcc-sunken);
+  --cr-internal-bg-brand-inset: var(--wbcc-accent-soft);
+  --cr-internal-bg-elevated: var(--wbcc-card);
+  --cr-internal-bg-code: var(--wbcc-bg-alt);
+  --cr-internal-bg-code-header: var(--wbcc-bg-alt);
+  --cr-internal-bg-hover: var(--wbcc-hover);
+  --cr-internal-bg-emphasis-subtle: var(--wbcc-active);
+  --cr-internal-bg-contrast: var(--wbcc-ink-strong);
+  --cr-internal-bg-active: var(--wbcc-active);
+  --cr-internal-border-default: var(--wbcc-rule);
+  --cr-internal-border-strong: var(--wbcc-rule-strong);
+  --cr-internal-border-primary: var(--wbcc-rule);
+  --cr-internal-border-faint: var(--wbcc-rule-soft);
+  --cr-internal-border-elevated: var(--wbcc-rule);
+  --cr-internal-icon-primary: var(--wbcc-ink);
+  --cr-internal-control-selected-bg: var(--wbcc-accent);
+  --cr-internal-control-selected-fg: #FFFDF8;
+  --cr-internal-icon-disabled: var(--wbcc-ink-4);
+  --cr-internal-status-success: var(--wbcc-success);
+  --cr-internal-status-error: var(--wbcc-error);
+  --cr-internal-status-warning: var(--wbcc-warning);
+  --cr-internal-status-info: var(--wbcc-gold);
+  --cr-internal-error-color: var(--wbcc-error);
+  --cr-internal-user-bubble-bg: var(--wbcc-card);
+  --cr-internal-im-outgoing-bubble-bg: var(--wbcc-sunken);
+  --cr-internal-scrollbar-thumb: var(--wbcc-scroll);
+  --cr-internal-scrollbar-thumb-hover: var(--wbcc-scroll-hover);
+  --cr-internal-brand-primary: var(--wbcc-accent);
+  --cr-internal-im-pill-button-text: var(--wbcc-accent);
+  --cr-internal-send-button-fill: var(--wbcc-accent);
+  --cr-internal-send-button-fill-stop: var(--wbcc-accent);
+  --cr-internal-send-button-fill-disabled: var(--wbcc-accent-disabled);
+  --cr-internal-input-shell-border-from: var(--wbcc-rule);
+  --cr-internal-input-shell-border-to: var(--wbcc-rule-soft);
+  --cr-internal-text-placeholder-from: var(--wbcc-ink-3);
+  --cr-internal-text-placeholder-to: var(--wbcc-ink-4);
+  --cr-internal-bg-input-inset: var(--wbcc-sunken);
+  --cr-internal-toggle-off-bg: var(--wbcc-rule-soft);
+  --cr-internal-badge-bg: var(--wbcc-sunken);
+  --cr-internal-badge-text: var(--wbcc-ink-3);
+  --cr-internal-popover-bg: var(--wbcc-card);
+  --cr-internal-popover-border: var(--wbcc-rule);
+  --cr-internal-popover-divider: var(--wbcc-rule-soft);
+  --cr-internal-shadow-popover: var(--wbcc-shadow-pop);
+  --cr-internal-shadow-flyout: var(--wbcc-shadow-pop);
+  --cr-internal-tooltip-bg: #2C1D14;
+  --cr-internal-tooltip-text-color: #F7F1E5;
+  --cr-internal-item-hover-bg: var(--wbcc-hover);
+  --cr-internal-item-self-hover-bg: var(--wbcc-hover);
+  --cr-internal-item-selected-bg: var(--wbcc-accent-soft);
+  --cr-internal-badge-enterprise-fg: var(--wbcc-gold);
+  --cr-internal-avatar-fallback-bg: var(--wbcc-sunken);
+  --cr-internal-avatar-fallback-fg: var(--wbcc-ink-2);
+  --cr-internal-avatar-fallback-bg-1: #C97A5E;
+  --cr-internal-avatar-fallback-bg-2: #8C85C4;
+  --cr-internal-avatar-fallback-bg-3: #C98B8B;
+  --cr-internal-avatar-fallback-bg-4: #D9A441;
+  --cr-internal-avatar-fallback-bg-5: #78A996;
+  --cr-internal-avatar-fallback-bg-6: #6C9FC4;
+  --cr-internal-avatar-fallback-bg-7: #AD4929;
+  --cr-internal-avatar-fallback-bg-8: #5F8A7A;
+  --cr-internal-chip-hover-bg: var(--wbcc-hover);
+  --cr-internal-permission-danger: var(--wbcc-accent);
+  --cr-internal-accent: var(--wbcc-accent);
+  --cr-internal-accent-secondary: var(--wbcc-coral);
+  --cr-internal-focus-border: var(--wbcc-accent);
+  --cr-internal-symbol-color: var(--wbcc-accent);
+  --cr-internal-symbol-background: var(--wbcc-sunken);
+  --cr-internal-symbol-hover-background: var(--wbcc-rule-soft);
+  --cr-internal-bg-code-inline: var(--wbcc-inline-bg);
+  --cr-internal-tag-bg: var(--wbcc-sunken);
+  --cr-internal-tag-selected-bg: var(--wbcc-accent-soft);
+  --cr-internal-tag-selected-text: var(--wbcc-accent);
+  --cr-internal-tag-skill-bg: var(--wbcc-sunken);
+  --cr-internal-tag-skill-bg-hover: var(--wbcc-rule-soft);
+  --cr-internal-tag-skill-bg-active: var(--wbcc-rule-soft);
+  --cr-internal-tag-message-quote-bg: var(--wbcc-sunken);
+  --cr-internal-tag-message-quote-bg-hover: var(--wbcc-rule-soft);
+  --cr-internal-tag-message-quote-bg-active: var(--wbcc-rule-soft);
+  --cr-internal-tag-error-bg: color-mix(in srgb, var(--wbcc-error) 14%, transparent);
+  --cr-internal-tag-error-fg: var(--wbcc-error);
+  --cr-internal-bg-input-slot-gradient: none;
+  --cr-internal-notification-warning-bg: color-mix(in srgb, var(--wbcc-warning) 10%, transparent);
+  --cr-internal-notification-warning-border: color-mix(in srgb, var(--wbcc-warning) 38%, transparent);
+  --cr-internal-notification-error-bg: color-mix(in srgb, var(--wbcc-error) 10%, transparent);
+  --cr-internal-notification-error-border: color-mix(in srgb, var(--wbcc-error) 34%, transparent);
+  --cr-internal-notification-info-bg: var(--wbcc-accent-soft);
+  --cr-internal-notification-info-border: var(--wbcc-accent-line);
+  --cr-internal-notification-success-bg: color-mix(in srgb, var(--wbcc-success) 12%, transparent);
+  --cr-internal-notification-success-border: color-mix(in srgb, var(--wbcc-success) 36%, transparent);
+  --cr-internal-scene-tag-bg: var(--wbcc-sunken);
+  --cr-internal-scene-tag-fg: var(--wbcc-ink-2);
+  --cr-internal-scene-tag-bg-hover: var(--wbcc-rule-soft);
+  --cr-internal-scene-tag-bg-active: var(--wbcc-rule-soft);
+  --cr-internal-overlay-scrim: var(--wbcc-scrim);
+  --cr-internal-color-on-accent: #FFFDF8;
+  --cr-internal-danger-bg: var(--wbcc-error);
+  --cr-internal-danger-bg-hover: var(--wbcc-error);
+  --cr-internal-danger-bg-disabled: var(--wbcc-ink-4);
+  --cr-internal-danger-action-bg: #B5523A;
+  --cr-internal-danger-action-bg-hover: #C4624A;
+  --cr-internal-drop-zone-overlay-bg: var(--wbcc-scrim);
+  --cr-internal-drop-zone-panel-bg: var(--wbcc-card);
+  --cr-internal-drop-zone-panel-fg: var(--wbcc-ink);
+  --cr-internal-drop-zone-kbd-bg: var(--wbcc-sunken);
+  --cr-internal-drop-zone-kbd-border: var(--wbcc-rule);
+  --cr-internal-shadow-floating-control: var(--wbcc-shadow-card);
+  --cr-internal-shadow-panel-light: var(--wbcc-shadow-card);
+  --cr-internal-shadow-dialog: var(--wbcc-shadow-pop);
+  --cr-internal-shadow-modal: var(--wbcc-shadow-pop);
+  --cr-internal-shadow-switch-thumb: 0 1px 2px rgba(0, 0, 0, 0.22);
+  --cr-internal-shadow-input-container: var(--wbcc-shadow-card);
+  --cr-internal-shadow-input-container-focused: var(--wbcc-shadow-card);
+}
+
+/* ============ 2. 基础排版与表面 ============ */
+:root[data-wbcc] body {
+  font-family: var(--wbcc-font-ui);
+  background-color: var(--wbcc-bg);
+  color: var(--wbcc-ink);
+  -webkit-font-smoothing: antialiased;
+}
+:root[data-wbcc] body button,
+:root[data-wbcc] body input,
+:root[data-wbcc] body textarea,
+:root[data-wbcc] body select {
+  font-family: var(--wbcc-font-ui);
+}
+:root[data-wbcc] ::selection {
+  background-color: var(--wbcc-selection);
+  color: var(--wbcc-ink-strong);
+}
+:root[data-wbcc] .teams-container,
+:root[data-wbcc] .teams-grid-scroll-content,
+:root[data-wbcc] .teams-main-content,
+:root[data-wbcc] .conversation-shell {
+  background-color: var(--wbcc-bg);
+}
+
+/* 隐藏标记统一出口（hide.js 只加属性不删 React 节点，Observer 自动补标） */
+:root[data-wbcc] [data-wbcc-hide] {
+  display: none !important; /* 理由：统一隐藏入口，需压过原生 display */
+}
+
+/* ============ 3. 顶栏 ============ */
+:root[data-wbcc] .workbuddy-topbar {
+  background-color: var(--wbcc-bg);
+  border-bottom: 0.5px solid var(--wbcc-rule-soft);
+}
+:root[data-wbcc] .workbuddy-topbar-title,
+:root[data-wbcc] .workbuddy-topbar-title--session,
+:root[data-wbcc] .workbuddy-topbar-title--workspace {
+  font-family: var(--wbcc-font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--wbcc-ink-strong);
+}
+
+/* ============ 4. 侧栏 ============ */
+:root[data-wbcc] .conversation-list {
+  background-color: var(--wbcc-sidebar);
+  box-shadow: inset -0.5px 0 0 var(--wbcc-rule);
+}
+/* 顶部三颗图标按钮 */
+:root[data-wbcc] .conversation-list-topbar .wb-button--ghost {
+  color: var(--wbcc-ink-2);
+  border-radius: 8px;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+:root[data-wbcc] .conversation-list-topbar .wb-button--ghost:hover {
+  background-color: var(--wbcc-hover);
+  color: var(--wbcc-ink);
+}
+/* 品牌行：手绘书芽小图标 + 衬线字标 */
+:root[data-wbcc] .conversation-list-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+}
+:root[data-wbcc] .conversation-list-logo::before {
+  content: "";
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  background: var(--wbcc-i-book) center / 19px 19px no-repeat;
+}
+/* 侧栏品牌行整条删除（2027-01-01 用户三次加码：去字标 → 整条删 → 「空隙太大」）：
+   logo 行隐藏后把顶部整段收紧——header 内边距、tabs 上边距、顶栏高度一并压缩 */
+:root[data-wbcc] .conversation-list-logo-row {
+  display: none !important;
+}
+:root[data-wbcc] .conversation-list-header {
+  height: auto;
+  min-height: 0;
+  padding: 0 0 10px;
+}
+:root[data-wbcc] .conversation-list-tabs {
+  margin-top: 0;
+}
+:root[data-wbcc] .conversation-list-topbar {
+  height: 52px;
+  min-height: 52px;
+}
+/* 侧栏字标：原生的三重类选择器 (.conversation-list-logo-row--workbuddy .conversation-list-brand-line .xxx)
+   优先级 (0,3,0) 会压掉单类规则，这里用四重选择器顶回去（2027-01-01 检查发现字标其实一直没吃上衬线） */
+:root[data-wbcc] .conversation-list .conversation-list-logo-row .conversation-list-brand-line .logo-workbuddy-title,
+:root[data-wbcc] .conversation-list .conversation-list-logo .logo-workbuddy-title {
+  font-family: var(--wbcc-font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--wbcc-ink-strong);
+}
+:root[data-wbcc] .conversation-list-version-badge {
+  font-family: var(--wbcc-font-mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: var(--wbcc-ink-4);
+}
+:root[data-wbcc] .industry-template-switcher__trigger {
+  background-color: transparent;
+  border: 0.5px solid var(--wbcc-rule);
+  color: var(--wbcc-ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 6px 3px 10px;
+  border-radius: 999px;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+:root[data-wbcc] .industry-template-switcher__trigger:hover {
+  background-color: var(--wbcc-hover);
+  border-color: var(--wbcc-rule-strong);
+  color: var(--wbcc-ink);
+}
+
+/* 入口 tab：手绘小插图 + 无衬线标签
+   侧栏所有行级 hover 统一外框：左右各内缩 12px（与 .conversation-list-content 内边距一致，280px 宽 @305px 侧栏）、高 34px、圆角 10px。
+   原生 .conversation-list-header 无横向 padding，导致「新建任务」等 tab 从 x=0 通栏铺到 x=304，与会话行 280px 宽不一致。 */
+:root[data-wbcc] .conversation-list-header {
+  padding-left: 12px;
+  padding-right: 12px;
+  box-sizing: border-box;
+}
+:root[data-wbcc] .conversation-list-tabs,
+:root[data-wbcc] .conversation-list-tab-row {
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  box-sizing: border-box;
+}
+:root[data-wbcc] .conversation-list-tab-button {
+  width: 100%;
+  box-sizing: border-box;
+  padding-left: 12px;
+  padding-right: 12px;
+  height: 34px;
+  min-height: 34px;
+  border-radius: 10px;
+  color: var(--wbcc-ink-2);
+  font-size: 13.5px;
+  font-weight: 400;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+:root[data-wbcc] .conversation-list-tab-button:hover {
+  background-color: var(--wbcc-hover);
+  color: var(--wbcc-ink);
+}
+:root[data-wbcc] .conversation-list-tab-button.active,
+:root[data-wbcc] .conversation-list-tab-button[aria-current="page"] {
+  background-color: var(--wbcc-accent-soft);
+  color: var(--wbcc-ink-strong);
+  font-weight: 500;
+}
+/* 用自绘小插图替掉原生线性图标（只改显示，不搬 DOM） */
+:root[data-wbcc] .conversation-list-tab-button > svg,
+:root[data-wbcc] .conversation-list-tab-button .wb-icon > svg {
+  display: none;
+}
+/* 资料库那颗原生是 <span class="wb-icon" style="display:inline-flex; width:16px">，内联样式只能用 !important 压 */
+:root[data-wbcc] .conversation-list-tab-button > .wb-icon {
+  display: none !important;
+}
+:root[data-wbcc] .conversation-list-tab-button::before {
+  content: "";
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 19px 19px;
+}
+/* 5.13.2 的 tab 顺序：新建任务 / 助理 / 定时任务 / 资料库 / 发现；版本变动错位时改这里 */
+:root[data-wbcc] .conversation-list-tabs > .conversation-list-tab-button:nth-child(1)::before { background-image: var(--wbcc-i-new); }
+:root[data-wbcc] .conversation-list-tabs > .conversation-list-tab-row .conversation-list-tab-button::before { background-image: var(--wbcc-i-assist); }
+:root[data-wbcc] .conversation-list-tabs > .conversation-list-tab-button:nth-child(3)::before { background-image: var(--wbcc-i-clock); }
+:root[data-wbcc] .conversation-list-tabs > .conversation-list-tab-button:nth-child(4)::before { background-image: var(--wbcc-i-book); }
+:root[data-wbcc] .conversation-list-tabs > .conversation-list-tab-button:nth-child(5)::before { background-image: var(--wbcc-i-bulb); }
+/* 「新建任务」是主入口，字重提一档 */
+:root[data-wbcc] .conversation-list-tabs > .conversation-list-tab-button:nth-child(1) {
+  color: var(--wbcc-ink-strong);
+  font-weight: 500;
+}
+/* Beta 徽章：小号字距题注 + 发丝描边 */
+:root[data-wbcc] .conversation-list-tab-beta {
+  margin-left: 6px;
+  padding: 0 5px;
+  border: 0.5px solid var(--wbcc-rule);
+  border-radius: 4px;
+  background-color: transparent;
+  color: var(--wbcc-ink-3);
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 14px;
+  letter-spacing: 0.08em;
+  vertical-align: 1px;
+}
+
+/* 分组题注：小号字距 caption + 小插图（最近=帆船，分组=纸卷） */
+:root[data-wbcc] .conversation-section-label {
+  position: static;
+  background-color: var(--wbcc-sidebar);
+  color: var(--wbcc-ink-3);
+  padding: 14px 12px 5px;
+  border-radius: 8px;
+  gap: 6px;
+}
+:root[data-wbcc] .conversation-section-label-text {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--wbcc-ink-3);
+}
+:root[data-wbcc] .conversation-section-label::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 13px 13px;
+  opacity: 0.95;
+}
+:root[data-wbcc] .conversation-section-label-tasks::before { background-image: var(--wbcc-i-recent); }
+:root[data-wbcc] .conversation-section-label-groups::before { background-image: var(--wbcc-i-folder-open); }
+:root[data-wbcc] .conversation-section-label .conversation-section-chevron,
+:root[data-wbcc] .conversation-section-label .conversation-section-action-slot {
+  color: var(--wbcc-ink-4);
+}
+
+/* 会话行：与入口 tab / 分组头同一 hover 尺寸（内缩 12px、高 34、圆角 10）。
+   背景只画在 .cb-agent-card 单层，避免 .conversation-item 与卡片父子 :hover 同时命中半透明 hover 色叠加成两倍深 */
+:root[data-wbcc] .conversation-item {
+  height: 34px;
+  min-height: 34px;
+  border-radius: 10px;
+  background-color: transparent;
+  color: var(--wbcc-ink);
+  font-size: 13px;
+  transition: background-color 120ms ease;
+}
+:root[data-wbcc] .conversation-item:hover,
+:root[data-wbcc] .conversation-item.active,
+:root[data-wbcc] .conversation-item--active,
+:root[data-wbcc] .conversation-item[aria-current="true"] {
+  background-color: transparent;
+  color: var(--wbcc-ink-strong);
+}
+/* 行内卡片：原生选中/悬停是灰色 #ebebeb，换成暖墨淡 hover 或陶红淡底选中 */
+:root[data-wbcc] .conversation-item .cb-agent-card {
+  height: 34px;
+  min-height: 34px;
+  border-radius: 10px !important; /* 原生 .conversation-agent-card 是 border-radius:8px !important */
+  background-color: transparent;
+  transition: background-color 120ms ease;
+}
+/* 理由：原生 .conversation-agent-card:hover / [class*=selected] 用 !important 的
+   --wb-todo-menu-bg-hover 涂灰底（#ebebeb），必须同强度压回；否则选中行是灰块 */
+:root[data-wbcc] .conversation-item .cb-agent-card:hover,
+:root[data-wbcc] .conversation-item .cb-agent-card[class*="menuOpen"] {
+  background: var(--wbcc-hover) !important;
+}
+:root[data-wbcc] .conversation-item .conversation-agent-card[class*="selected"],
+:root[data-wbcc] .conversation-item .conversation-agent-card[class*="selected"]:hover {
+  background: var(--wbcc-accent-soft) !important;
+  box-shadow: inset 0 0 0 0.5px var(--wbcc-accent-line);
+}
+/* 「查看更多」行同样对齐 34px / 10px 圆角 / 同一 hover 色 */
+:root[data-wbcc] .conversation-show-more-button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
+  height: 34px;
+  min-height: 34px;
+  border-radius: 10px;
+  padding-left: 12px;
+  padding-right: 12px;
+  background-color: transparent !important;
+  color: var(--wbcc-ink-3);
+}
+:root[data-wbcc] .conversation-show-more-button:hover {
+  background-color: var(--wbcc-hover) !important;
+  color: var(--wbcc-ink);
+}
+/* 分组（文件夹）：原生 #f7f7f7 实底（三重哈希类 0,3,0）→ 透明，否则侧栏上是一块块白斑 */
+:root[data-wbcc] .conversation-list .collapsible-section-header {
+  background-color: transparent !important;
+  border-radius: 10px;
+  color: var(--wbcc-ink);
+  transition: background-color 120ms ease;
+}
+:root[data-wbcc] .conversation-list .collapsible-section-header:hover {
+  background-color: var(--wbcc-hover) !important;
+}
+:root[data-wbcc] .collapsible-section-icon {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  background: var(--wbcc-i-folder) center / 19px 19px no-repeat;
+  color: var(--wbcc-ink-3); /* 原生 _titleIcon 硬编码 rgba(0,0,0,.9)，svg 虽已隐藏仍会继承成纯黑 */
+}
+:root[data-wbcc] .collapsible-section-icon > svg {
+  display: none;
+}
+/* 「分组」小节标题左侧图标：用户要「改一个图标」不是删掉 → 换为开启文件夹（与下方闭合分组文件夹区分），14px 对齐标签图标族 */
+:root[data-wbcc] .conversation-section-label.conversation-section-label-groups::before {
+  content: none !important;
+  display: none !important;
+}
+/* 「分组」图标改由 hide.js 插入真实 DOM <span class="wbcc-groups-icon"> 内联 SVG：
+   彻底避开伪元素背景图在动态样式替换后不刷新 / var() 背景偶发不绘制的坑 */
+:root[data-wbcc] .conversation-section-label.conversation-section-label-groups > .wbcc-groups-icon {
+  display: inline-flex;
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  align-items: center;
+  justify-content: center;
+}
+:root[data-wbcc] .wbcc-groups-icon svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+:root[data-wbcc] .wbcc-groups-icon svg path {
+  stroke: #3E2A1E;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+:root[data-wbcc].dark .wbcc-groups-icon svg path {
+  stroke: #F3E9D9;
+}
+:root[data-wbcc] .collapsible-section-title {
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--wbcc-ink);
+}
+/* 「查看更多」：原生字色带 !important，所以要同等强度压回来 */
+:root[data-wbcc] .conversation-section-tasks .conversation-show-more-button {
+  color: var(--wbcc-ink-3) !important;
+  font-size: 12.5px;
+  border-radius: 10px;
+}
+:root[data-wbcc] .conversation-section-tasks .conversation-show-more-button:hover {
+  color: var(--wbcc-ink) !important;
+  background-color: var(--wbcc-hover);
+}
+/* 侧栏滚动条收细 */
+:root[data-wbcc] .conversation-list-content {
+  scrollbar-width: thin;
+  scrollbar-color: var(--wbcc-scroll) transparent;
+}
+
+/* 底部：分隔线 + 用户菜单 */
+:root[data-wbcc] .conversation-list-footer {
+  border-top: 0.5px solid var(--wbcc-rule-soft);
+}
+:root[data-wbcc] .user-menu-trigger-name {
+  color: var(--wbcc-ink);
+  font-weight: 500;
+}
+
+/* 积分条（credits.js 渲染的 #wbcc-credits）：
+   插在 .conversation-list 的 flex 流里（footer 前），是真实的底栏元素，不做绝对定位覆盖 */
+:root[data-wbcc] .conversation-list-footer {
+  border-top: none;
+}
+:root[data-wbcc] #wbcc-credits {
+  position: relative;
+  flex: 0 0 auto;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border-top: none; /* 用户反馈积分条上方边框线把「地理」等行切断：去掉硬线，配合列表底部渐隐遮罩 */
+  background-color: var(--wbcc-sidebar);
+  color: var(--wbcc-ink-3);
+  font-family: var(--wbcc-font-ui);
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+/* 2027-01-01 重做：之前「设置 | 总积分 | 今日」三块 space-between 拉到两头 + 一条竖线，散、丑。
+   改成：左侧数据紧凑一组（总积分 969.6 · 今日 0），右侧弱化的「设置」；中间分隔用 2px 圆点不用竖线。 */
+:root[data-wbcc] #wbcc-credits .wbcc-c-group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+:root[data-wbcc] #wbcc-credits .wbcc-c-label {
+  color: var(--wbcc-ink-3);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+}
+:root[data-wbcc] #wbcc-credits .wbcc-c-num {
+  color: var(--wbcc-ink);
+  font-family: var(--wbcc-font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+:root[data-wbcc] #wbcc-credits .wbcc-c-group:hover .wbcc-c-num {
+  color: var(--wbcc-accent);
+}
+:root[data-wbcc] #wbcc-credits .wbcc-c-sep {
+  width: 2px;
+  height: 2px;
+  flex: 0 0 2px;
+  align-self: center;
+  border-radius: 50%;
+  background-color: var(--wbcc-ink-4);
+  opacity: 0.7;
+}
+
+/* ============ 5. 会话流 ============ */
+/* 用户消息：暖白卡片 + 发丝线 */
+:root[data-wbcc] .cr-self-bubble {
+  background-color: var(--wbcc-card);
+  border: 1px solid var(--wbcc-rule);
+  border-radius: 14px;
+  color: var(--wbcc-ink);
+  max-height: none;
+  overflow: visible;
+  box-shadow: var(--wbcc-code-shadow);
+}
+/* 用户消息正文：与助手正文同一套衬线（用户 2027-01-01 反馈"我自己发的消息各处字体不统一"）
+   覆盖：气泡、气泡内 slate 编辑器、排队条气泡、编辑态编辑器 */
+:root[data-wbcc] .cr-self-bubble,
+:root[data-wbcc] .cr-self-bubble .cr-user-content,
+:root[data-wbcc] .cr-self-bubble [contenteditable],
+:root[data-wbcc] .cr-self-bubble p,
+:root[data-wbcc] .cr-self-bubble li {
+  font-family: var(--wbcc-font-serif);
+  font-size: 15.5px;
+  line-height: 1.7;
+  letter-spacing: 0.005em;
+}
+:root[data-wbcc] .cr-user-message-editor .cr-input-editor-host,
+:root[data-wbcc] .cr-user-message-editor .cr-input-editor-host [contenteditable] {
+  font-family: var(--wbcc-font-serif);
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+/* 引用条里的用户文本同样走衬线 */
+:root[data-wbcc] .cr-tag-message-quote,
+:root[data-wbcc] .cr-tag-message-quote * {
+  font-family: var(--wbcc-font-serif);
+}
+:root[data-wbcc] .cr-self-message__content {
+  border-radius: 14px;
+}
+/* 助手消息：去掉头像 + WorkBuddy 行；处理时长做成小号字距题注 + 横线 */
+:root[data-wbcc] .cr-agent__header {
+  display: none;
+}
+:root[data-wbcc] .cr-agent__processing-status {
+  display: block;
+  width: 100%;
+  padding-bottom: 9px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--wbcc-rule-soft);
+  color: var(--wbcc-ink-3);
+  font-family: var(--wbcc-font-ui);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+/* 助手正文：衬线排版 */
+:root[data-wbcc] .cr-markdown,
+:root[data-wbcc] .cr-text-block {
+  font-family: var(--wbcc-font-serif);
+  color: var(--wbcc-ink);
+  /* 2027-01-01：用户反馈「大字正常、小字太小」——原生 .cb-font-size-capped 会把 md 根字号压到 14px、
+     行内代码 12px；这里 !important 恒定 16px，行内代码 0.95em 跟随正文 */
+  font-size: 16px !important;
+  line-height: 1.8;
+  letter-spacing: 0.005em;
+}
+/* 原生 .cr-markdown p{font-size:.875em} 把部分消息正文压到 14px（用户：小字太小）—— 恒 1em */
+:root[data-wbcc] .cr-markdown p,
+:root[data-wbcc] .cr-markdown li,
+:root[data-wbcc] .cr-markdown td,
+:root[data-wbcc] .cr-markdown th {
+  font-size: 1em !important;
+}
+:root[data-wbcc] .cr-markdown .cr-inline-code,
+:root[data-wbcc] .cr-markdown code {
+  font-size: 0.95em !important;
+}
+:root[data-wbcc] .cr-markdown h1,
+:root[data-wbcc] .cr-markdown h2,
+:root[data-wbcc] .cr-markdown h3,
+:root[data-wbcc] .cr-markdown h4 {
+  font-family: var(--wbcc-font-serif);
+  color: var(--wbcc-ink-strong);
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  line-height: 1.35;
+}
+:root[data-wbcc] .cr-markdown h1 { font-size: 1.62em; }
+:root[data-wbcc] .cr-markdown h2 { font-size: 1.34em; }
+:root[data-wbcc] .cr-markdown h3 { font-size: 1.16em; }
+:root[data-wbcc] .cr-markdown h4 { font-size: 1.04em; color: var(--wbcc-ink); }
+:root[data-wbcc] .cr-markdown strong {
+  font-weight: 700;
+  color: var(--wbcc-ink-strong);
+}
+:root[data-wbcc] .cr-markdown a {
+  color: var(--wbcc-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--wbcc-accent-line);
+  transition: color 120ms ease, text-decoration-color 120ms ease;
+}
+:root[data-wbcc] .cr-markdown a:hover {
+  color: var(--wbcc-accent-hover);
+  text-decoration-color: currentColor;
+}
+:root[data-wbcc] .cr-markdown blockquote {
+  border-left: 2px solid var(--wbcc-accent);
+  color: var(--wbcc-ink-2);
+  padding-left: 14px;
+  margin-left: 0;
+  font-style: normal;
+}
+:root[data-wbcc] .cr-markdown hr {
+  border: none;
+  border-top: 1px solid var(--wbcc-rule);
+}
+:root[data-wbcc] .cr-markdown table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--wbcc-rule);
+  border-radius: 10px;
+  overflow: hidden;
+  font-family: var(--wbcc-font-ui);
+  font-size: 13px;
+  line-height: 1.6;
+}
+:root[data-wbcc] .cr-markdown th {
+  background-color: var(--wbcc-bg-alt);
+  color: var(--wbcc-ink);
+  font-weight: 600;
+  text-align: left;
+}
+:root[data-wbcc] .cr-markdown td,
+:root[data-wbcc] .cr-markdown th {
+  border-color: var(--wbcc-rule-soft);
+}
+/* 行内代码：暖底 + 陶红字 + 细边 */
+:root[data-wbcc] .cr-inline-code,
+:root[data-wbcc] .cr-markdown code {
+  font-family: var(--wbcc-font-mono);
+  font-size: 0.86em;
+  background-color: var(--wbcc-inline-bg);
+  color: var(--wbcc-inline-fg);
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+/* 代码块：暖色卡片 */
+:root[data-wbcc] .cr-markdown pre {
+  font-family: var(--wbcc-font-mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  border: 1px solid var(--wbcc-rule);
+  border-radius: 12px;
+  background-color: var(--wbcc-card);
+  box-shadow: var(--wbcc-code-shadow);
+}
+:root[data-wbcc] .cr-markdown pre code {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  color: var(--wbcc-ink);
+  font-size: inherit;
+}
+
+/* 折叠的工具调用行 → Claude Code 终端行：珊瑚圆点 ● + 等宽标题 + ⎿ 缩进 */
+:root[data-wbcc] .cr-process-row .cr-collapse__header,
+:root[data-wbcc] .cr-collapse-header {
+  gap: 7px;
+  color: var(--wbcc-ink-2);
+}
+:root[data-wbcc] .cr-collapse__lead-icon {
+  width: 12px;
+  height: 18px;
+  flex: 0 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+:root[data-wbcc] .cr-collapse__lead-icon > svg {
+  display: none;
+}
+:root[data-wbcc] .cr-collapse__lead-icon::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--wbcc-coral);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--wbcc-coral) 18%, transparent);
+}
+:root[data-wbcc] .cr-collapse__title,
+:root[data-wbcc] .cr-process-row .cr-collapse__title {
+  font-family: var(--wbcc-font-mono);
+  font-size: 12px;
+  letter-spacing: -0.01em;
+  color: var(--wbcc-ink-2);
+}
+:root[data-wbcc] .cr-collapse-header:hover .cr-collapse__title {
+  color: var(--wbcc-ink);
+}
+:root[data-wbcc] .cr-collapse__icon {
+  color: var(--wbcc-ink-4);
+}
+/* 没有 lead-icon 的折叠头（如「深度思考」）：前置一枚珊瑚 ✻ */
+:root[data-wbcc] .cr-collapse-header > .cr-collapse__title:first-child::before {
+  content: "✻";
+  margin-right: 6px;
+  color: var(--wbcc-coral);
+  font-family: var(--wbcc-font-ui);
+  font-size: 12px;
+}
+/* 展开后的明细：前面加一个 ⎿ 并缩进 */
+:root[data-wbcc] .cr-collapse__content-inner--compact-process:not(:empty) {
+  position: relative;
+  margin-top: 4px;
+  padding-left: 19px;
+  color: var(--wbcc-ink-3);
+  font-family: var(--wbcc-font-mono);
+  font-size: 12px;
+}
+:root[data-wbcc] .cr-collapse__content-inner--compact-process:not(:empty)::before {
+  content: "⎿";
+  position: absolute;
+  left: 1px;
+  top: 0;
+  color: var(--wbcc-ink-3);
+  font-family: var(--wbcc-font-mono);
+}
+/* 消息底部操作行（复制 / 赞 / 踩等）：弱化 */
+:root[data-wbcc] .conversation-finished-footer {
+  color: var(--wbcc-ink-3);
+  font-size: 12px;
+}
+:root[data-wbcc] .conversation-finished-footer button,
+:root[data-wbcc] .cr-toolbar button {
+  color: var(--wbcc-ink-3);
+}
+:root[data-wbcc] .conversation-finished-footer button:hover,
+:root[data-wbcc] .cr-toolbar button:hover {
+  color: var(--wbcc-ink);
+  background-color: var(--wbcc-hover);
+}
+/* 来源面板 */
+:root[data-wbcc] .sources-panel,
+:root[data-wbcc] .sources-panel--tab {
+  border-color: var(--wbcc-rule);
+  color: var(--wbcc-ink-2);
+}
+
+/* ============ 6. 输入区 ============ */
+:root[data-wbcc] .conversation-input-area {
+  background-color: transparent;
+}
+:root[data-wbcc] .cr-input-box__main {
+  background-image: none;
+  border-radius: var(--wbcc-r-lg);
+}
+:root[data-wbcc] .cr-input-container {
+  border-radius: var(--wbcc-r-lg);
+  border: 1px solid var(--wbcc-rule);
+  background-color: var(--wbcc-card);
+  box-shadow: var(--wbcc-shadow-card);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+:root[data-wbcc] .cr-input-container:focus-within {
+  border-color: var(--wbcc-accent-line);
+  box-shadow: 0 0 0 3px var(--wbcc-accent-soft), var(--wbcc-shadow-card);
+}
+:root[data-wbcc] .cr-input-editor-host,
+:root[data-wbcc] .cr-input-editor-host [contenteditable] {
+  font-family: var(--wbcc-font-ui);
+  font-size: 14px;
+  color: var(--wbcc-ink);
+  caret-color: var(--wbcc-accent);
+}
+:root[data-wbcc] .conversation-input-area__disclaimer {
+  color: var(--wbcc-ink-4);
+  font-size: 11px;
+}
+:root[data-wbcc] .cr-input-footer-item {
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: var(--wbcc-ink-2);
+  transition: background-color 120ms ease, color 120ms ease;
+}
+:root[data-wbcc] .cr-input-footer-item:hover {
+  background-color: var(--wbcc-hover);
+  color: var(--wbcc-ink);
+}
+:root[data-wbcc] .cr-model-selector__trigger {
+  color: var(--wbcc-ink-2);
+  font-size: 12.5px;
+}
+:root[data-wbcc] .cr-model-selector__trigger:hover {
+  color: var(--wbcc-ink);
+}
+/* 发送按钮：陶红实心（未输入时浅陶红）。原生链路 --wb-button-plain-fg → --cr-send-button-fill* */
+:root[data-wbcc] .cr-send-button {
+  --cr-send-button-fill: var(--wbcc-accent);
+  --cr-send-button-fill-stop: var(--wbcc-accent);
+  --cr-send-button-fill-disabled: var(--wbcc-accent-disabled);
+  --wb-button-plain-fg: var(--wbcc-accent);
+  color: var(--wbcc-accent);
+}
+:root[data-wbcc] .cr-send-button:hover {
+  --cr-send-button-fill: var(--wbcc-accent-hover);
+  --cr-send-button-fill-stop: var(--wbcc-accent-hover);
+  color: var(--wbcc-accent-hover);
+}
+:root[data-wbcc] .cr-send-button:disabled {
+  --wb-button-plain-fg: var(--wbcc-accent-disabled);
+  color: var(--wbcc-accent-disabled);
+}
+/* 编辑态「发送」按钮：原生走 --cr-internal-bg-contrast（被映射成墨色）→ 主操作统一为陶红 */
+:root[data-wbcc] .cr-user-message-editor__send {
+  background-color: var(--wbcc-accent);
+  border-color: var(--wbcc-accent);
+  color: #FFFDF8;
+}
+:root[data-wbcc] .cr-user-message-editor__send:hover {
+  background-color: var(--wbcc-accent-hover);
+  border-color: var(--wbcc-accent-hover);
+}
+:root[data-wbcc] .cr-user-message-editor__send:disabled {
+  background-color: var(--wbcc-accent-disabled);
+  border-color: var(--wbcc-accent-disabled);
+  color: #FFFDF8;
+}
+:root[data-wbcc] .cr-user-message-editor__cancel {
+  color: var(--wbcc-ink-2);
+  border-color: var(--wbcc-rule);
+}
+:root[data-wbcc] .cr-user-message-editor__cancel:hover {
+  background-color: var(--wbcc-hover);
+  color: var(--wbcc-ink);
+}
+/* 消息编辑态：__main 当唯一卡片，__container 透明无边框（防双胶囊） */
+:root[data-wbcc] .cr-user-message-editor .cr-input-container {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+:root[data-wbcc] .cr-user-message-editor .cr-input-box__main {
+  background-color: var(--wbcc-card);
+  border: 1px solid var(--wbcc-rule);
+  border-radius: var(--wbcc-r-lg);
+}
+/* 语音 / 上下文环：品牌绿全部让位暖色 */
+:root[data-wbcc] .cr-voice-trigger--recording {
+  --cr-voice-recording-bg: var(--wbcc-coral);
+  --cr-voice-recording-fg: #FFFDF8;
+}
+:root[data-wbcc] .cr-input-container--voice-recording {
+  caret-color: var(--wbcc-accent);
+}
+
+/* ============ 7. 首页（.wb-home-route 独立作用域） ============ */
+:root[data-wbcc] .wb-home-route {
+  background-color: var(--wbcc-bg);
+}
+:root[data-wbcc] .wb-home-route .wb-home-header__title {
+  font-family: var(--wbcc-font-serif);
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  color: var(--wbcc-ink-strong);
+}
+/* 首页「为你推荐」整行：用户不要这类推荐 */
+:root[data-wbcc] .wb-home-route .wb-home-recommend-transition {
+  display: none !important;
+}
+
+/* ============ 8. 弹层 / 右键菜单 / portal ============ */
+:root[data-wbcc] .conversation-context-menu,
+:root[data-wbcc] .cr-context-usage-popover,
+:root[data-wbcc] .cr-model-selector__menu,
+:root[data-wbcc] .feature-guide-popover {
+  background-color: var(--wbcc-card);
+  border: 1px solid var(--wbcc-rule);
+  border-radius: 12px;
+  box-shadow: var(--wbcc-shadow-pop);
+  color: var(--wbcc-ink);
+}
+:root[data-wbcc] .cr-context-usage-popover {
+  --cr-cat-system-prompt: var(--wbcc-cat-1);
+  --cr-cat-tools: var(--wbcc-cat-2);
+  --cr-cat-conversation: var(--wbcc-cat-3);
+  --cr-cat-mcp: var(--wbcc-cat-4);
+  --cr-cat-skills: var(--wbcc-cat-5);
+}
+:root[data-wbcc] .conversation-context-menu button:hover,
+:root[data-wbcc] .conversation-context-menu [role="menuitem"]:hover {
+  background-color: var(--wbcc-sunken);
+}
+/* 会话行右侧的时间戳（12小时前 / 26/12/22…）：用户 2027-01-01 明确「不要日期」 */
+:root[data-wbcc] .cb-agent-card__time-wrapper {
+  display: none !important;
+}
+/* 悬停会话行的预览浮层（portal）：dsh 用户明确要删，会压住侧栏列表 */
+:root[data-wbcc] .task-hover-card {
+  display: none !important;
+}
+/* 引用来源上方「共引用 N 个来源，本次回答由…提供搜索技术支持」小字：dsh 用户要求删，保留来源列表 */
+:root[data-wbcc] .sources-panel--tab > .sources-panel__attribution {
+  display: none !important;
+}
+
+/* ============ 9. 清理原生杂物（dsh 同款：底部提示语 / 功能引导气泡 / 吉祥物机器人） ============ */
+:root[data-wbcc] .conversation-input-area__disclaimer,
+:root[data-wbcc] .wb-homepage-disclaimer,
+:root[data-wbcc] .wb-home-route__footer {
+  display: none !important;
+}
+:root[data-wbcc] .feature-guide-popover,
+:root[data-wbcc] .group-sort-guide-popover {
+  display: none !important;
+}
+/* WorkBuddy 的吉祥物机器人（输入框上方那只）：用户明确要删 */
+:root[data-wbcc] .wb-growth-buddy,
+:root[data-wbcc] .conversation-input__growth-buddy,
+:root[data-wbcc] .wb-home-route__growth-buddy,
+:root[data-wbcc] .wb-slot--avatar-top-combo {
+  display: none !important;
+}
+/* 隐藏免责声明后底部没有留白，输入框会贴边，补一点 */
+:root[data-wbcc] .conversation-input-area {
+  padding-bottom: 16px;
+}
+
+/* ============ 10. Tooltip（暖深底米白字） ============ */
+:root[data-wbcc] .wb-tooltip {
+  --wb-tooltip-bg: #2C1D14;
+  --wb-tooltip-text-color: #F7F1E5;
+  --wb-tooltip-font-size: 12px;
+  --wb-tooltip-line-height: 1.55;
+  background-color: #2C1D14;
+  color: #F7F1E5;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: var(--wbcc-font-ui);
+  box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.55);
+}
+:root[data-wbcc] .wb-tooltip__content {
+  color: #F7F1E5;
+  font-family: var(--wbcc-font-ui);
+  font-size: 12px;
+  line-height: 1.55;
+}
+:root[data-wbcc] .wb-tooltip__arrow {
+  --wb-tooltip-bg: #2C1D14;
+}
+:root[data-wbcc] .wb-tooltip.wb-tooltip--bare {
+  background-color: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* 排队消息条（引导会话）：气泡外观与已发送 .cr-self-bubble 完全一致，发送瞬间零跳变（2027-01-01 用户反馈"对话发送显示不一致"） */
+:root[data-wbcc] .cr-queue-guidance .cr-self-message {
+  justify-content: flex-end !important;
+  padding: 0 !important;
+}
+:root[data-wbcc] .cr-queue-guidance .cr-self-message__content {
+  flex: 0 1 auto !important;
+  align-items: flex-end !important;
+  max-width: 100% !important;
+}
+:root[data-wbcc] .cr-queue-guidance .cr-self-bubble {
+  background-color: var(--wbcc-card);
+  border: 1px solid var(--wbcc-rule);
+  border-style: solid;
+  border-radius: 14px;
+  box-shadow: var(--wbcc-code-shadow);
+  width: fit-content;
+  max-width: 100%;
+}
+:root[data-wbcc] .cr-queue-guidance .cr-toolbar {
+  background-color: var(--wbcc-card);
+  border: 0.5px solid var(--wbcc-rule);
+  border-radius: 9px;
+  padding: 2px;
+  box-shadow: var(--wbcc-shadow-card);
+}
+:root[data-wbcc] .cr-toolbar .cr-icon-button {
+  color: var(--wbcc-ink-2);
+  border-radius: 7px;
+}
+:root[data-wbcc] .cr-toolbar .cr-icon-button:hover {
+  color: var(--wbcc-accent);
+  background-color: var(--wbcc-hover);
+}
+
+/* ============ 11. 首页：衬线标题上方五枚手绘插图（对齐参考图 T3 Code New thread） ============
+   参考图 935Z：五枚小插图紧凑一排（约 40px 高、间距均匀）→ 中字重衬线标题（非粗黑大字）→ 紧凑间距接输入框。
+   文案沿用用户指定的 CC 原版「Welcome to Claude Code」，✻ 收小点缀不抢视觉。 */
+:root[data-wbcc] .wb-home-route .wb-home-page .wb-home-header,
+:root[data-wbcc] .wb-home-route .wb-home-page.wb-home-page--no-scene-tabs .wb-home-header {
+  margin-bottom: 22px;
+}
+:root[data-wbcc] .wb-home-route .wb-home-page .wb-scene-tabs__viewport {
+  margin-bottom: 22px;
+}
+:root[data-wbcc] .wb-home-route .wb-home-header__title-wrap::before {
+  content: "";
+  display: block;
+  width: 640px;
+  height: 80px;
+  margin: 0 auto 18px;
+  background-image: var(--wbcc-art-planet), var(--wbcc-art-spiral), var(--wbcc-art-book), var(--wbcc-art-sail), var(--wbcc-art-bulb);
+  background-repeat: no-repeat;
+  background-size: auto 80px;
+  background-position: 0 50%, 143px 50%, 275px 50%, 443px 50%, 575px 50%;
+}
+/* 首页标题比例（2027-01-01 用户连续反馈：18px「超级小，文字混杂，纯英文啊」「至少和对话框一样宽，整体那么大」）：
+   - 纯英文固定句 What should we build in Claude Code?，绝不拼接任何中文选择器文本（此前把「选择分组」拼进去导致中英混杂）
+   - 字号 --wbcc-home-h1-fs 由 hide.js 按首页输入框实际宽度等比计算（目标宽度 ≈ 输入框宽 101%，上下限 32~60px），
+     保证标题整行宽度至少与对话框一样宽；无 JS 时默认 48px（48px Georgia 实测句宽约 793px，接近 ~800px 输入框）。 */
+:root[data-wbcc] .wb-home-route .wb-home-header__title {
+  font-family: var(--wbcc-font-serif);
+  font-size: var(--wbcc-home-h1-fs, 48px);
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--wbcc-ink-strong);
+}
+:root[data-wbcc] .wb-home-route .wb-home-header__title::before {
+  content: none !important;
+}
+:root[data-wbcc] .wb-home-route .wb-home-header__title > span {
+  font-size: 0;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+:root[data-wbcc] .wb-home-route .wb-home-header__title > span::before {
+  content: "What should we build in Claude Code?";
+  font-family: var(--wbcc-font-serif);
+  font-size: var(--wbcc-home-h1-fs, 48px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+:root[data-wbcc] .wb-home-route .wb-home-composer__below-input {
+  display: none !important;
+}
+
+/* ============ 12. 正文宽度可拖拽（resize.js 写 --wbcc-content-w） ============ */
+:root[data-wbcc] {
+  --cr-message-list-max-content-width: var(--wbcc-content-w, 800px);
+}
+:root[data-wbcc] .cr-message-list__content {
+  /* 原生是内联 max-width:800.8px，只能 !important 压；宽度交给拖拽手柄的变量 */
+  max-width: var(--wbcc-content-w, 800px) !important;
+}
+:root[data-wbcc] .conversation-input-area {
+  max-width: var(--wbcc-content-w, 800px) !important;
+}
+:root[data-wbcc] #wbcc-resize-handle {
+  position: fixed;
+  width: 9px;
+  z-index: 40;
+  cursor: col-resize;
+  touch-action: none;
+}
+:root[data-wbcc] #wbcc-resize-handle .wbcc-grip {
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 46px;
+  border-radius: 2px;
+  background-color: var(--wbcc-ink-4);
+  opacity: 0.38;
+  transition: opacity 140ms ease, background-color 140ms ease;
+}
+:root[data-wbcc] #wbcc-resize-handle:hover .wbcc-grip,
+:root[data-wbcc] body.wbcc-resizing #wbcc-resize-handle .wbcc-grip {
+  opacity: 1;
+  background-color: var(--wbcc-accent);
+}
+:root[data-wbcc] body.wbcc-resizing {
+  cursor: col-resize !important;
+  user-select: none;
+}
+
+/* ============ 13. 正文字体开关（设置页可切无衬线） ============ */
+:root[data-wbcc][data-wbcc-serif="off"] .cr-markdown,
+:root[data-wbcc][data-wbcc-serif="off"] .cr-text-block,
+:root[data-wbcc][data-wbcc-serif="off"] .cr-self-bubble,
+:root[data-wbcc][data-wbcc-serif="off"] .cr-self-bubble .cr-user-content,
+:root[data-wbcc][data-wbcc-serif="off"] .cr-self-bubble [contenteditable],
+:root[data-wbcc][data-wbcc-serif="off"] .cr-self-bubble p,
+:root[data-wbcc][data-wbcc-serif="off"] .cr-self-bubble li,
+:root[data-wbcc][data-wbcc-serif="off"] .cr-user-message-editor .cr-input-editor-host,
+:root[data-wbcc][data-wbcc-serif="off"] .cr-user-message-editor .cr-input-editor-host [contenteditable],
+:root[data-wbcc][data-wbcc-serif="off"] .cr-tag-message-quote,
+:root[data-wbcc][data-wbcc-serif="off"] .cr-tag-message-quote * {
+  font-family: var(--wbcc-font-ui);
+}
+:root[data-wbcc][data-wbcc-serif="off"] .cr-markdown h1,
+:root[data-wbcc][data-wbcc-serif="off"] .cr-markdown h2,
+:root[data-wbcc][data-wbcc-serif="off"] .cr-markdown h3,
+:root[data-wbcc][data-wbcc-serif="off"] .cr-markdown h4 {
+  font-family: var(--wbcc-font-ui);
+  letter-spacing: -0.012em;
+}
+
+/* ============ 14. 自建设置页（settings.js 渲染 #wbcc-settings；样式自带，切原生前会先关掉） ============ */
+:root[data-wbcc] #wbcc-settings {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--wbcc-scrim);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-set__panel {
+  width: 780px;
+  max-width: calc(100vw - 72px);
+  height: 580px;
+  max-height: calc(100vh - 80px);
+  display: flex;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--wbcc-rule-strong);
+  background-color: var(--wbcc-bg);
+  box-shadow: var(--wbcc-shadow-pop);
+  color: var(--wbcc-ink);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-set__nav {
+  width: 178px;
+  flex: 0 0 178px;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 12px 14px;
+  background-color: var(--wbcc-sidebar);
+  border-right: 0.5px solid var(--wbcc-rule);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-set__kicker {
+  font-family: var(--wbcc-font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--wbcc-ink-3);
+  padding-left: 4px;
+}
+:root[data-wbcc] #wbcc-settings .wbcc-set__title {
+  margin: 6px 0 18px;
+  padding-left: 4px;
+  font-family: var(--wbcc-font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--wbcc-ink-strong);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-set__tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+:root[data-wbcc] #wbcc-settings .wbcc-set__tab {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--wbcc-ink-2);
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+:root[data-wbcc] #wbcc-settings .wbcc-set__tab:hover {
+  background-color: var(--wbcc-hover);
+  color: var(--wbcc-ink);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-set__tab.is-active {
+  background-color: var(--wbcc-accent-soft);
+  color: var(--wbcc-ink-strong);
+  font-weight: 500;
+}
+:root[data-wbcc] #wbcc-settings .wbcc-set__nav-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 0.5px solid var(--wbcc-rule-soft);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-set__native {
+  width: 100%;
+  height: 32px;
+  border-radius: 8px;
+  border: 0.5px solid var(--wbcc-rule);
+  background: transparent;
+  color: var(--wbcc-ink-2);
+  font-size: 12px;
+  cursor: pointer;
+}
+:root[data-wbcc] #wbcc-settings .wbcc-set__native:hover {
+  background-color: var(--wbcc-hover);
+  color: var(--wbcc-ink);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-set__main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 26px 32px 24px;
+  overflow-y: auto;
+}
+:root[data-wbcc] #wbcc-settings .wbcc-set__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--wbcc-ink-3);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+:root[data-wbcc] #wbcc-settings .wbcc-set__close:hover {
+  background-color: var(--wbcc-hover);
+  color: var(--wbcc-ink);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-set__art {
+  width: 232px;
+  height: 44px;
+  margin-bottom: 14px;
+  background-image: var(--wbcc-art-planet), var(--wbcc-art-spiral), var(--wbcc-art-book), var(--wbcc-art-sail), var(--wbcc-art-bulb);
+  background-repeat: no-repeat;
+  background-size: auto 40px;
+  background-position: 0 52%, 48px 52%, 88px 52%, 150px 52%, 190px 52%;
+}
+:root[data-wbcc] #wbcc-settings .wbcc-set__h {
+  margin: 0 0 4px;
+  font-family: var(--wbcc-font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--wbcc-ink-strong);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-set__sub {
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  color: var(--wbcc-ink-3);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-set__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+  border-top: 0.5px solid var(--wbcc-rule-soft);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-set__label {
+  font-size: 13.5px;
+  color: var(--wbcc-ink);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-set__hint {
+  margin-top: 3px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--wbcc-ink-3);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  background-color: var(--wbcc-sunken);
+  border: 0.5px solid var(--wbcc-rule);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-seg button {
+  height: 26px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--wbcc-ink-2);
+  font-size: 12.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+:root[data-wbcc] #wbcc-settings .wbcc-seg button.is-on {
+  background-color: var(--wbcc-card);
+  color: var(--wbcc-accent);
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(62, 42, 30, 0.08);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-switch {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  flex: 0 0 38px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--wbcc-rule-strong);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+:root[data-wbcc] #wbcc-settings .wbcc-switch i {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #FFFDF8;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  transition: transform 150ms ease;
+}
+:root[data-wbcc] #wbcc-settings .wbcc-switch.is-on {
+  background-color: var(--wbcc-accent);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-switch.is-on i {
+  transform: translateX(16px);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 0.5px solid var(--wbcc-rule);
+  background: transparent;
+  color: var(--wbcc-ink);
+  font-size: 12.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+:root[data-wbcc] #wbcc-settings .wbcc-btn:hover {
+  background-color: var(--wbcc-hover);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-btn--primary {
+  background-color: var(--wbcc-accent);
+  border-color: var(--wbcc-accent);
+  color: #FFFDF8;
+}
+:root[data-wbcc] #wbcc-settings .wbcc-btn--primary:hover {
+  background-color: var(--wbcc-accent-hover);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 6px;
+}
+:root[data-wbcc] #wbcc-settings .wbcc-card {
+  padding: 14px 16px;
+  border: 0.5px solid var(--wbcc-rule);
+  border-radius: 12px;
+  background-color: var(--wbcc-card);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-card__label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--wbcc-ink-3);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-card__num {
+  margin-top: 6px;
+  font-family: var(--wbcc-font-mono);
+  font-size: 28px;
+  color: var(--wbcc-ink-strong);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-kbd {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 0.5px solid var(--wbcc-rule);
+  background-color: var(--wbcc-card);
+  font-family: var(--wbcc-font-mono);
+  font-size: 11.5px;
+  color: var(--wbcc-ink);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-swatches {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+:root[data-wbcc] #wbcc-settings .wbcc-swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 0.5px solid var(--wbcc-rule-strong);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-set__foot {
+  margin-top: 16px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--wbcc-ink-3);
+}
+
+/* 19 栏导航：分组题注 + 可滚动塔 */
+:root[data-wbcc] #wbcc-settings .wbcc-set__tabs {
+  overflow-y: auto;
+  padding-right: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--wbcc-scroll) transparent;
+}
+:root[data-wbcc] #wbcc-settings .wbcc-set__cap {
+  padding: 10px 12px 3px;
+  font-family: var(--wbcc-font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: var(--wbcc-ink-4);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-set__tab {
+  height: 31px;
+  flex: 0 0 auto;
+}
+:root[data-wbcc] #wbcc-settings .wbcc-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--wbcc-accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+:root[data-wbcc] #wbcc-settings .wbcc-link:hover {
+  color: var(--wbcc-accent-hover);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0 16px;
+  border-bottom: 0.5px solid var(--wbcc-rule-soft);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-profile__avatar {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--wbcc-sunken);
+  border: 1px solid var(--wbcc-rule);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-profile__name {
+  font-family: var(--wbcc-font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--wbcc-ink-strong);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-profile__meta {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--wbcc-ink-3);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-detail {
+  max-height: 196px;
+  overflow-y: auto;
+  border: 0.5px solid var(--wbcc-rule);
+  border-radius: 10px;
+  background-color: var(--wbcc-card);
+  padding: 4px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--wbcc-scroll) transparent;
+}
+:root[data-wbcc] #wbcc-settings .wbcc-detail__row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 0.5px solid var(--wbcc-rule-soft);
+  font-size: 12px;
+}
+:root[data-wbcc] #wbcc-settings .wbcc-detail__row:first-child {
+  border-top: none;
+}
+:root[data-wbcc] #wbcc-settings .wbcc-detail__time {
+  flex: 0 0 62px;
+  font-family: var(--wbcc-font-mono);
+  font-size: 11.5px;
+  color: var(--wbcc-ink-3);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-detail__name {
+  flex: 1;
+  min-width: 0;
+  color: var(--wbcc-ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:root[data-wbcc] #wbcc-settings .wbcc-detail__num {
+  flex: 0 0 auto;
+  font-family: var(--wbcc-font-mono);
+  font-size: 12px;
+  color: var(--wbcc-ink);
+  font-variant-numeric: tabular-nums;
+}
+:root[data-wbcc] #wbcc-settings .wbcc-detail__empty {
+  padding: 12px 0;
+  font-size: 12px;
+  color: var(--wbcc-ink-3);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-switch {
+  color: inherit;
+}
+/* 设置页开关（wbcc-switch）重做（2027-01-01 用户："滑动条很丑"）：
+   关态轨道加深一点 + 内描边，开态陶红，滑块行程 18px、180ms 缓动，hover 外圈 */
+:root[data-wbcc] #wbcc-settings .wbcc-switch {
+  width: 40px;
+  height: 24px;
+  flex: 0 0 40px;
+  border: 1px solid var(--wbcc-rule);
+  background-color: #DCD0BC;
+  box-shadow: inset 0 1px 2px rgba(62, 42, 30, 0.08);
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+:root[data-wbcc] #wbcc-settings .wbcc-switch:hover {
+  border-color: var(--wbcc-rule-strong);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-switch i {
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  box-shadow: 0 1px 3px rgba(62, 42, 30, 0.28);
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-switch.is-on {
+  background-color: var(--wbcc-accent);
+  border-color: var(--wbcc-accent);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-switch.is-on i {
+  transform: translateX(16px);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-switch.is-on:hover {
+  background-color: var(--wbcc-accent-hover);
+}
+
+/* 积分条里的「设置」入口：移到最右、弱化成脚注色 */
+:root[data-wbcc] #wbcc-credits .wbcc-c-set {
+  order: 99;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--wbcc-ink-4);
+  font-family: var(--wbcc-font-ui);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: color 120ms ease;
+}
+:root[data-wbcc] #wbcc-credits .wbcc-c-set:hover {
+  color: var(--wbcc-accent);
+}
+
+/* 积分条已在流内占位，列表底部不再需要让位留白；
+   底部 22px 渐隐遮罩：滚动时行文字柔和淡入侧栏底色，不再被底栏边缘硬切半行字 */
+:root[data-wbcc] .conversation-list-content {
+  padding-bottom: 14px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 22px), transparent 100%);
+}
+
+/* ============ 15. 出戏点收口（2026-12-31 巡检） ============ */
+/* 外壳容器里残留的冷灰 / 纯白底（在侧栏和主面板背后） */
+:root[data-wbcc] .layout-window-frame__nav.is-inline {
+  background-color: var(--wbcc-sidebar);
+}
+:root[data-wbcc] .layout-window-frame__body {
+  background-color: var(--wbcc-bg);
+}
+/* 输入工具栏右侧（模型/语音/发送）原生是纯白底，在暖卡片里露出一块白 */
+:root[data-wbcc] .cr-input-toolbar__right,
+:root[data-wbcc] .cr-input-toolbar__left {
+  background-color: transparent;
+}
+/* 模型下拉里的营销标签（限时免费/夜间折扣/订阅优先）：dsh 用户要求全删 */
+:root[data-wbcc] .cr-model-selector__item-badge {
+  display: none !important;
+}
+/* 右侧详情/产物面板：跟随画布 */
+:root[data-wbcc] .detail-panel,
+:root[data-wbcc] .detail-panel-container,
+:root[data-wbcc] .artifacts-workbench-panel,
+:root[data-wbcc] .browser-workbench {
+  background-color: var(--wbcc-bg);
+  border-left: 0.5px solid var(--wbcc-rule-soft);
+  color: var(--wbcc-ink);
+}
+
+/* 语音按钮原生另有纯黑规则，直接压 */
+:root[data-wbcc] .cr-voice-trigger {
+  color: var(--wbcc-ink-2);
+}
+:root[data-wbcc] .cr-voice-trigger:hover {
+  color: var(--wbcc-ink);
+}
+:root[data-wbcc] .cr-model-selector__trigger-arrow {
+  color: var(--wbcc-ink-3);
+}
+
+/* 右侧产物 / 浏览器面板（browser-workbench）：暖色化 */
+:root[data-wbcc] .layout-host-element {
+  background-color: var(--wbcc-bg);
+}
+:root[data-wbcc] .browser-workbench {
+  background-color: var(--wbcc-bg);
+  color: var(--wbcc-ink);
+}
+:root[data-wbcc] .browser-workbench-tab {
+  background-color: var(--wbcc-sunken);
+  color: var(--wbcc-ink-2);
+  border-radius: 8px;
+}
+:root[data-wbcc] .browser-workbench-tab.is-active,
+:root[data-wbcc] .browser-workbench-tab[class*="active"] {
+  background-color: var(--wbcc-card);
+  color: var(--wbcc-ink);
+}
+:root[data-wbcc] .browser-workbench-tab-strip,
+:root[data-wbcc] .browser-workbench-tab-scroller {
+  background-color: var(--wbcc-sidebar);
+  border-bottom: 0.5px solid var(--wbcc-rule-soft);
+}
+:root[data-wbcc] [class*="_viewerFrame_"],
+:root[data-wbcc] .artifacts-workbench-artifact,
+:root[data-wbcc] .artifact-body,
+:root[data-wbcc] .artifact-content {
+  background-color: var(--wbcc-card);
+}
+
+/* 定时任务 / 自动化等「主内容页」：原生白底统一回画布 */
+:root[data-wbcc] .main-content,
+:root[data-wbcc] .main-content--automation,
+:root[data-wbcc] .automation-main-page,
+:root[data-wbcc] .automation-workspace,
+:root[data-wbcc] .automation-workspace__content {
+  background-color: var(--wbcc-bg);
+  color: var(--wbcc-ink);
+}
+/* 上下文用量：滑杆（context-window-segmented）收成暖色 */
+:root[data-wbcc] .context-window-segmented__rail {
+  background-color: var(--wbcc-sunken);
+}
+:root[data-wbcc] .context-window-segmented__rail::before {
+  background: linear-gradient(90deg, var(--wbcc-accent-soft), var(--wbcc-accent-line)) !important;
+}
+:root[data-wbcc] .context-window-segmented__thumb {
+  background-color: var(--wbcc-card);
+  border: 0.5px solid var(--wbcc-rule-strong);
+  box-shadow: 0 1px 2px rgba(62, 42, 30, 0.12);
+  color: var(--wbcc-ink-3);
+}
+:root[data-wbcc] .context-window-segmented__anchor {
+  color: var(--wbcc-ink-3);
+}
+/* 上下文环：track（第一个 circle）暖轨道、进度弧（第二个）陶红。
+   旧规则 circle[stroke] 把两个都染轨道色 → 圆环看起来是空的（用户：不能正确显示）。 */
+:root[data-wbcc] .cr-context-usage__ring circle:first-of-type {
+  stroke: var(--wbcc-rule-soft);
+}
+:root[data-wbcc] .cr-context-usage__ring circle:last-of-type {
+  stroke: var(--wbcc-accent);
+}
+/* 「增强提示词」按钮（✦）：用户明确不要 */
+:root[data-wbcc] .cr-enhance-button,
+:root[data-wbcc] .cr-enhance-button-tooltip {
+  display: none !important;
+}
+
+/* ============ 16. 资料库 / 助理 / 定时任务等二级页（2026-12-31 22:50 检查补） ============ */
+/* 侧栏「助理」行右侧两枚操作按钮（打开文件夹 / 助理设置）：原生无样式 → 浏览器默认 #000000b3 */
+:root[data-wbcc] .conversation-list-tab-action-button {
+  color: var(--wbcc-ink-3);
+  border-radius: 6px;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+:root[data-wbcc] .conversation-list-tab-action-button:hover {
+  color: var(--wbcc-ink);
+  background-color: var(--wbcc-hover);
+}
+/* 本地助理（claw）空态页底部免责声明：dsh 删减清单同款，隐藏 */
+:root[data-wbcc] .claw-local-empty__disclaimer {
+  display: none !important;
+}
+/* 右侧浏览器/产物面板 host 标签项（新建标签 + 等） */
+:root[data-wbcc] .browser-workbench-host-item {
+  color: var(--wbcc-ink-2);
+  border-radius: 8px;
+}
+:root[data-wbcc] .browser-workbench-host-item:hover,
+:root[data-wbcc] .browser-workbench-host-item--icon:hover {
+  color: var(--wbcc-ink);
+  background-color: var(--wbcc-hover);
+}
+
+/* ============ 17. 原生硬编码字体族收口（2027-01-01，字体统一巡检） ============ */
+/* 回复底栏「已消耗 8.49 DeepSeek-V4.1-Flash / 时间」是硬编码字体栈（PingFang / SF Pro Text），不走令牌 */
+:root[data-wbcc] .conversation-finished-footer__feedback .cb-credit-usage-text,
+:root[data-wbcc] .conversation-finished-footer__feedback .cb-credit-usage-text span,
+:root[data-wbcc] .conversation-finished-footer__feedback .cb-credit-usage-text a {
+  font-family: var(--wbcc-font-ui);
+}
+:root[data-wbcc] .conversation-finished-footer__feedback .cb-credit-usage-text [class*="_value_"],
+:root[data-wbcc] .conversation-finished-footer__feedback .cb-credit-usage-text [class*="_value_"] * {
+  font-family: var(--wbcc-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root[data-wbcc] .cb-message-time-tip,
+:root[data-wbcc] .conversation-finished-footer .cb-message-time-tip {
+  font-family: var(--wbcc-font-ui);
+}
+
+/* ============ 18. 排队消息（发送队列，2027-01-01 多轮打磨定稿） ============
+   真实类名 .conversation-message-queue-*。布局尺寸全部交还 native（固定行高 48 + border-bottom 分隔，
+   JS 按行高算容器高度——之前 height:auto + flex/gap 导致多行互相叠掉）。
+   视觉：整块 sunken 灰条贴着输入框（用户「我要这样的效果」截图），行间用暖发丝线分隔；
+   水平 padding 清零保证与输入卡片左右对齐；出现动画淡入上移。 */
+/* 排队面板与输入框「链接 + 对齐」（2027-01-01 用户：像 dsh 那样连成一体）：
+   - 左右边缘与输入卡片完全同宽（container 本身与 input-container 同位，content 水平 padding 0）
+   - 底部与输入卡片顶边无缝（container padding-bottom 0，面板只有顶部圆角）
+   注意：不要动 item 尺寸/布局（native 固定行高 48 + border-bottom，JS 按行高算高度） */
+/* 链接的关键：native 把队列容器 bottom:-40px 挂在 overlay 上，而 overlay 底=输入框顶，
+   那 40px 就是面板与输入框之间的缝。下移 40px 让面板底边正好接住输入卡片顶边。 */
+:root[data-wbcc] .conversation-message-queue {
+  background-color: var(--wbcc-sunken);
+  padding: 0;
+  bottom: 0;
+  border: 1px solid var(--wbcc-rule);
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  /* 向下实色延伸 14px（画在后续 DOM 输入卡之下）：填住输入卡顶角圆角处的底色缺口，让队列带包住输入卡顶角，而不是露出页面底色断缝 */
+  box-shadow: 0 14px 0 var(--wbcc-sunken);
+}
+/* 队列自身的滚动条会占 6px 宽导致右边对不齐 —— 隐藏（滚轮仍可滚，面板上缘即知还有更多） */
+:root[data-wbcc] .conversation-message-queue-content {
+  padding: 0;
+  background-color: transparent;
+  border-radius: 15px 15px 0 0;
+  scrollbar-width: none;
+}
+:root[data-wbcc] .conversation-message-queue-content::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+/* 队列超过原生可视高度（约 3.6 行）时，底部最后一条半行柔和渐隐，不被硬切成半截字（hide.js 每 300ms 同步 data-wbcc-q-scroll） */
+:root[data-wbcc] .conversation-message-queue[data-wbcc-q-scroll] .conversation-message-queue-content {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 20px), rgba(0, 0, 0, 0.08) 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 20px), rgba(0, 0, 0, 0.08) 100%);
+}
+@keyframes wbcc-queue-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* 原生 .conversation-queue-panel .conversation-message-queue .conversation-message-queue-item 为 (0,3,0)，
+   必须同权重链覆盖水平内边距（原生左右 0 会让 ⋮⋮ 贴左框）。保持纵向 12px + height 48px 不动，JS 算高安全 */
+:root[data-wbcc] .conversation-queue-panel .conversation-message-queue .conversation-message-queue-item {
+  background-color: transparent;
+  border: none;
+  border-bottom: 0.5px solid var(--wbcc-rule-soft);
+  border-radius: 0;
+  padding: 12px 14px 12px 14px;
+  transition: background-color 160ms ease;
+  animation: wbcc-queue-in 200ms ease;
+}
+:root[data-wbcc] .conversation-queue-panel .conversation-message-queue .conversation-message-queue-item:first-child:hover {
+  border-radius: 15px 15px 0 0;
+}
+:root[data-wbcc] .conversation-message-queue .conversation-message-queue-item:last-child {
+  border-bottom: none;
+}
+/* 有队列挂在输入框上方时：去掉输入框 3px 聚焦外发光环（那条环会在交界处横切一道线），顶角略收 12px 嵌进托盘的观感，边框色与队列统一 */
+:root[data-wbcc] .conversation-input-area__input-stack:has(.conversation-message-queue) .cr-input-container,
+:root[data-wbcc] .wb-home-composer:has(.conversation-message-queue) .cr-input-container {
+  border-color: var(--wbcc-rule);
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+:root[data-wbcc] .conversation-input-area__input-stack:has(.conversation-message-queue) .cr-input-container:focus-within,
+:root[data-wbcc] .wb-home-composer:has(.conversation-message-queue) .cr-input-container:focus-within {
+  border-color: var(--wbcc-rule);
+  box-shadow: var(--wbcc-shadow-card);
+}
+/* 交界断线修复（2027-01-01 用户「没链接上」）：输入卡顶角有 12px 圆弧，卡片自身的左右竖边框要等圆弧走完（y+12）才出现，
+   而队列竖边框在 y 处结束 → 中间 12px 左/右外框断档露出米色楔角。用共同祖先 ::after 画一段跨越交界（上 16px~下 16px）
+   的左右连续竖线（z-index 高于队列 15 与卡片 2），像素位置与两边 border 精确共线（容器无边框，padding-box 即 border-box）。 */
+:root[data-wbcc] .conversation-input-area__input-stack:has(.conversation-message-queue) {
+  position: relative;
+}
+:root[data-wbcc] .wb-home-composer:has(.conversation-message-queue) {
+  position: relative;
+}
+:root[data-wbcc] .conversation-input-area__input-stack:has(.conversation-message-queue)::after,
+:root[data-wbcc] .wb-home-composer:has(.conversation-message-queue)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -16px;
+  height: 32px;
+  border-left: 1px solid var(--wbcc-rule);
+  border-right: 1px solid var(--wbcc-rule);
+  pointer-events: none;
+  z-index: 40;
+}
+:root[data-wbcc] .conversation-message-queue-item:hover {
+  background-color: var(--wbcc-hover);
+}
+:root[data-wbcc] .conversation-message-queue-item .prompt-icon {
+  color: var(--wbcc-ink-4);
+}
+:root[data-wbcc] .conversation-queue-preview-text {
+  font-family: var(--wbcc-font-serif);
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: 0.005em;
+  color: var(--wbcc-ink);
+}
+/* 流内排队气泡（QueuePreview）正文字号行高与已发送气泡正文严格一致；不影响底部排队面板固定行高 */
+:root[data-wbcc] .cr-queue-guidance .cr-self-bubble > .content {
+  display: block;
+  width: auto;
+  font-family: var(--wbcc-font-serif);
+  font-size: 15.5px;
+  line-height: 1.78;
+}
+:root[data-wbcc] .cr-queue-guidance .cr-self-bubble .conversation-queue-preview-text {
+  font-size: 15.5px;
+  line-height: 1.78;
+  color: var(--wbcc-ink);
+}
+
+/* 附件小标签（图片 / 文件 chip）：暖纸胶囊 + 陶红图标，替换默认灰底 + 硬编码亮蓝 #30ACFF */
+:root[data-wbcc] .cr-self-bubble span[data-chip-tooltip],
+:root[data-wbcc] .cr-user-content span[data-chip-tooltip] {
+  background-color: var(--wbcc-sunken) !important;
+  border: 0.5px solid var(--wbcc-rule) !important;
+  border-radius: 7px !important;
+  padding: 1px 8px !important;
+  font-family: var(--wbcc-font-ui) !important;
+  font-size: 12.5px !important;
+  line-height: 21px !important;
+  color: var(--wbcc-ink-2) !important;
+  box-shadow: none !important;
+}
+:root[data-wbcc] .cr-self-bubble span[data-chip-tooltip] [data-content-block-part="icon"] svg path[fill="#30ACFF"],
+:root[data-wbcc] .cr-user-content span[data-chip-tooltip] svg path[fill="#30ACFF"] {
+  fill: #AD4929 !important;
+}
+:root[data-wbcc] .cr-self-bubble span[data-chip-tooltip] [data-content-block-part="icon"] svg path[fill="#C2EBFF"],
+:root[data-wbcc] .cr-user-content span[data-chip-tooltip] svg path[fill="#C2EBFF"] {
+  fill: #F2D6B8 !important;
+}
+:root[data-wbcc].dark .cr-self-bubble span[data-chip-tooltip] svg path[fill="#30ACFF"],
+:root[data-wbcc].dark .cr-user-content span[data-chip-tooltip] svg path[fill="#30ACFF"] {
+  fill: #D97757 !important;
+}
+:root[data-wbcc].dark .cr-self-bubble span[data-chip-tooltip] svg path[fill="#C2EBFF"],
+:root[data-wbcc].dark .cr-user-content span[data-chip-tooltip] svg path[fill="#C2EBFF"] {
+  fill: #6B4733 !important;
+}
+:root[data-wbcc] .conversation-message-queue-item-actions {
+  gap: 2px;
+  opacity: 0.75;
+}
+:root[data-wbcc] .conversation-message-queue-item:hover .conversation-message-queue-item-actions {
+  opacity: 1;
+}
+:root[data-wbcc] .conversation-message-queue-item-actions .icon-btn {
+  color: var(--wbcc-ink-3);
+  border-radius: 7px;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+:root[data-wbcc] .conversation-message-queue-item-actions .icon-btn:hover {
+  color: var(--wbcc-ink);
+  background-color: var(--wbcc-hover);
+}
+:root[data-wbcc] .conversation-message-queue-item-actions .icon-btn:last-child:hover {
+  color: var(--wbcc-error);
+}
+
+/* ============ 19. 滚动条统一（2027-01-01 用户："进度条和锯齿一样"）
+   Chromium 不认 scrollbar-width/color（或版本过旧），原生滚动条是大灰条；
+   全局用 ::-webkit-scrollbar 收成 8px 暖色细条，圆角 + 透明轨道。 */
+:root[data-wbcc] *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+:root[data-wbcc] *::-webkit-scrollbar-thumb {
+  background-color: var(--wbcc-scroll);
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+:root[data-wbcc] *::-webkit-scrollbar-thumb:hover {
+  background-color: var(--wbcc-scroll-hover);
+}
+:root[data-wbcc] *::-webkit-scrollbar-track,
+:root[data-wbcc] *::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+/* 设置页导航 / 明细列表的细滚动条 */
+:root[data-wbcc] #wbcc-settings .wbcc-set__tabs::-webkit-scrollbar,
+:root[data-wbcc] #wbcc-settings .wbcc-detail::-webkit-scrollbar,
+:root[data-wbcc] #wbcc-settings .wbcc-set__main::-webkit-scrollbar {
+  width: 8px;
+}
+
+/* ============ 19. 2027-01-01 收尾四项：回复后图标 / 侧栏工作齿轮 / md 文件卡图标 ============ */
+/* 19.1 回复后反馈条：删掉赞/踩/朗读/分享/更多/复制等全部操作图标（截图 👍👎🔊 与 ↪⋯），
+   只保留用户认可的「已消耗 N 模型」与耗时/时间文字。类名根 = AssistantFeedbackContent 根节点。 */
+:root[data-wbcc] .conversation-finished-footer__feedback > :not(.cb-credit-usage-text):not(.cb-message-time-tip),
+:root[data-wbcc] [class*="_assistantFeedback_"] > :not(.cb-credit-usage-text):not(.cb-message-time-tip) {
+  display: none !important;
+}
+:root[data-wbcc] .conversation-finished-footer__feedback .cb-message-time-tip {
+  opacity: 0.8 !important; /* 原生默认 opacity:0 仅悬停显示；图标删后作为纯文字页脚常显更整齐 */
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+}
+
+/* 19.2 侧栏正在工作齿轮（skin/status.js 按 wb.conversations.list 真实 state==='working' 插入）：
+   时间戳仍保持隐藏（用户「不要日期」），齿轮独立定位在行右侧；隐藏原生绿齿轮避免双图标；
+   悬停行时淡出，让位给行上的归档/更多操作按钮。 */
+:root[data-wbcc] .conversation-item [class*="trailingStatus"] {
+  display: none !important;
+}
+:root[data-wbcc] .conversation-item .wbcc-row-gear {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  translate: 0 -50%;
+  width: 16px;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+  color: var(--wbcc-accent);
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+:root[data-wbcc] .conversation-item .wbcc-row-gear svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  animation: wbcc-gear-spin 1.15s linear infinite;
+}
+:root[data-wbcc] .conversation-item:hover .wbcc-row-gear {
+  opacity: 0;
+}
+/* 有齿轮的行给标题右侧让出 22px（默认 card 右内边距 12px → 34px），长标题在齿轮左侧省略、不压字 */
+:root[data-wbcc] .conversation-item:has(> .wbcc-row-gear) .cb-agent-card {
+  padding-right: 34px;
+}
+@keyframes wbcc-gear-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 产物卡图标/来源角标硬编码字体统一（check-fonts 审计收口） */
+:root[data-wbcc] .artifact-slot-panel__source-count,
+:root[data-wbcc] .artifact-slot-panel__card-title,
+:root[data-wbcc] .artifact-slot-panel__card-subtitle,
+:root[data-wbcc] .artifact-slot-panel__card {
+  font-family: var(--wbcc-font-ui) !important;
+}
+
+/* 19.3 本地 Markdown 文件卡（AGENTS.md 等）的冷青「M」图标一并换成 Paper & Ink 暖纸文档图标
+   （hide.js 给标题以 .md 结尾的 .artifact-slot-panel__card 打 data-wbcc-md-card 标记） */
+:root[data-wbcc] .artifact-slot-panel__card[data-wbcc-md-card] .artifact-slot-panel__card-icon {
+  background: var(--wbcc-i-file-md) center / contain no-repeat !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+:root[data-wbcc] .artifact-slot-panel__card[data-wbcc-md-card] .artifact-slot-panel__card-icon > * {
+  display: none !important;
+}
+
+
+/* ============ 20. 全局 Toast / Tooltip / 右键菜单 / 下拉选中 / Alert / TDesign·OneID 弹窗颜色统一（2027-01-01 10:15） ============
+   起因：用户截「消息已发出，请等待模型响应」黑底 + 荧光绿勾 toast，批「没有做颜色统一适配，还有很多类似的弹窗没有做适配」。
+   全量扫描主窗口 140 张样式表后统一收口：
+   - Toast(.wb-message) 不再用黑盒 #2C1D14 + #0cbf5b/#ff7800/#f64041 荧光图标，改为暖纸卡片 + 墨字 + 暖褐细边 + 柔和语义图标色；
+   - 第二套 CSS-module Toast(_toast_5z29e_) 和文档预览 Toast 的 --cb-toast-* / --wb-palette-green-8 图标色同步换成暖色；
+   - Tooltip 的 --wb-tooltip-bg 默认 #000000bf 在 :root 层接管（含 worktree-limit 特硬编码黑底），TDesign 默认 tooltip 也被 !important 白底污染，一并拉回深暖棕；
+   - 右键菜单 .cb-context-menu 原生用 --cb-vscode-dropdown-background(#fff)、#d4d4d4 边、#333 字、#f0f0f0 hover，全部改暖；
+   - 下拉选中项 #f7f7f7 / 危险项 #f14c4c / 滚动条 #ebebeb / wb-alert 蓝绿粉冷色横幅 / OneID .t-popup__content !important 纯白底一并收口。 */
+
+:root[data-wbcc] {
+  /* Toast (.wb-message) */
+  --wb-message-color-bg: var(--wbcc-card);
+  --wb-message-color-text: var(--wbcc-ink);
+  --wb-message-border: 0;
+  --wb-message-shadow: var(--wbcc-shadow-pop);
+  --wb-message-success-color-icon: var(--wbcc-success);
+  --wb-message-error-color-icon: var(--wbcc-error);
+  --wb-message-warning-color-icon: var(--wbcc-warning);
+  --wb-message-info-color-icon: var(--wbcc-accent);
+  --wb-message-loading-color-icon: var(--wbcc-accent);
+  --wb-message-action-color: var(--wbcc-accent);
+  --wb-message-action-color-hover: var(--wbcc-accent-hover);
+  --wb-message-close-color-icon: var(--wbcc-ink-3);
+  --wb-message-close-color-icon-hover: var(--wbcc-ink);
+  --wb-message-close-color-bg-hover: var(--wbcc-sunken);
+
+  /* 第二套 Toast（_toast_* CSS module 与文档预览 Toast） */
+  --cb-toast-success-color: var(--wbcc-success);
+  --cb-toast-info-color: var(--wbcc-accent);
+  --cb-toast-warning-color: var(--wbcc-warning);
+  --cb-toast-error-color: var(--wbcc-error);
+
+  /* Tooltip（保持 Paper & Ink 暖深底米白字，只把漏网的纯黑 rgba(0,0,0,.75)/#000000bf 收进来） */
+  --wb-tooltip-bg: #2C1D14;
+  --wb-tooltip-text-color: #F7F1E5;
+
+  /* 右键菜单 / vscode 系菜单令牌 */
+  --cb-vscode-dropdown-background: var(--wbcc-card);
+  --cb-vscode-menu-border: var(--wbcc-rule);
+  --cb-vscode-menu-foreground: var(--wbcc-ink);
+  --cb-vscode-menu-separatorBackground: var(--wbcc-rule-soft);
+  --cb-vscode-list-hoverBackground: var(--wbcc-sunken);
+  --wb-context-menu-danger-fg: var(--wbcc-error);
+
+  /* 下拉选中 / 危险项 / 滚动条 */
+  --wb-dropdown-item-bg-selected: var(--wbcc-accent-soft);
+  --wb-dropdown-item-text-color-danger: var(--wbcc-error);
+  --wb-dropdown-scrollbar-thumb-color: var(--wbcc-rule-strong);
+  --wb-modal-body-scrollbar-thumb-color: var(--wbcc-rule-strong);
+
+  /* 下拉式上下文菜单本体（若组件自定义了同名 token 则下方直接选择器兜底） */
+  --wb-color-bg-spotlight: #2C1D14;
+
+  /* Alert 横幅（原生 info #e7edfb/#0034b5、success #e7f8f0/#088f50 冷蓝冷绿） */
+  --wb-alert-default-color-bg: var(--wbcc-sunken);
+  --wb-alert-default-color-text: var(--wbcc-ink);
+  --wb-alert-default-color-icon: var(--wbcc-ink-2);
+  --wb-alert-info-color-bg: var(--wbcc-accent-soft);
+  --wb-alert-info-color-text: var(--wbcc-ink);
+  --wb-alert-info-color-icon: var(--wbcc-accent);
+  --wb-alert-success-color-bg: color-mix(in srgb, var(--wbcc-success) 12%, var(--wbcc-card));
+  --wb-alert-success-color-text: var(--wbcc-ink);
+  --wb-alert-success-color-icon: var(--wbcc-success);
+  --wb-alert-warning-color-bg: color-mix(in srgb, var(--wbcc-warning) 11%, var(--wbcc-card));
+  --wb-alert-warning-color-text: var(--wbcc-ink);
+  --wb-alert-warning-color-icon: var(--wbcc-warning);
+  --wb-alert-error-color-bg: color-mix(in srgb, var(--wbcc-error) 9%, var(--wbcc-card));
+  --wb-alert-error-color-text: var(--wbcc-ink);
+  --wb-alert-error-color-icon: var(--wbcc-error);
+}
+
+/* Toast 本体：暖纸卡片 + 细边（覆盖原黑盒 background/color/border-radius/box-shadow） */
+:root[data-wbcc] .wb-message {
+  /* 原生在 body.vscode-light / body.vscode-dark 上重定义了 --wb-message-*-color-icon（body 离 toast 比 :root 近会遮挡），
+     必须直接在 .wb-message 上再声明一份；引用 --wbcc-* 令牌可自动跟随浅/深主题 */
+  --wb-message-color-bg: var(--wbcc-card);
+  --wb-message-color-text: var(--wbcc-ink);
+  --wb-message-border: 0;
+  --wb-message-success-color-icon: var(--wbcc-success);
+  --wb-message-error-color-icon: var(--wbcc-error);
+  --wb-message-warning-color-icon: var(--wbcc-warning);
+  --wb-message-info-color-icon: var(--wbcc-accent);
+  --wb-message-loading-color-icon: var(--wbcc-accent);
+  --wb-message-action-color: var(--wbcc-accent);
+  --wb-message-action-color-hover: var(--wbcc-accent-hover);
+  --wb-message-close-color-icon: var(--wbcc-ink-3);
+  --wb-message-close-color-icon-hover: var(--wbcc-ink);
+  background-color: var(--wbcc-card) !important;
+  color: var(--wbcc-ink) !important;
+  border: 1px solid var(--wbcc-rule) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--wbcc-shadow-pop) !important;
+  font-family: var(--wbcc-font-ui) !important;
+}
+:root[data-wbcc] .wb-message .wb-message__icon svg {
+  font-family: inherit;
+}
+:root[data-wbcc] .wb-message .wb-message__action {
+  color: var(--wbcc-accent) !important;
+}
+:root[data-wbcc] .wb-message .wb-message__action:hover {
+  color: var(--wbcc-accent-hover) !important;
+}
+:root[data-wbcc] .wb-message .wb-message__close {
+  color: var(--wbcc-ink-3) !important;
+}
+:root[data-wbcc] .wb-message .wb-message__close:hover {
+  color: var(--wbcc-ink) !important;
+  background-color: var(--wbcc-sunken) !important;
+}
+/* 第二套 Toast 里写死 palette var 的 SVG path fill / circle stroke（fill 是 DOM 属性，CSS fill 可直接覆盖） */
+:root[data-wbcc] [class*="_toastIcon_"] svg path[fill*="wb-palette-green"],
+:root[data-wbcc] [class*="_toastIcon_"] svg path[fill*="#0CBF5B"],
+:root[data-wbcc] [class*="_toastIcon_"] svg path[fill*="#0cbf5b"] {
+  fill: var(--wbcc-success) !important;
+}
+:root[data-wbcc] [class*="_toastIcon_"] svg path[fill*="wb-palette-orange"],
+:root[data-wbcc] [class*="_toastIcon_"] svg path[fill*="#FF7800"] {
+  fill: var(--wbcc-warning) !important;
+}
+:root[data-wbcc] [class*="_toastIcon_"] svg path[fill*="wb-palette-red"],
+:root[data-wbcc] [class*="_toastIcon_"] svg path[fill*="#F64041"] {
+  fill: var(--wbcc-error) !important;
+}
+:root[data-wbcc] [class*="_toastIcon_"] svg path[fill*="cb-toast-info-color"] {
+  fill: var(--wbcc-accent) !important;
+}
+:root[data-wbcc] [class*="_toastIcon_"] svg circle[stroke*="wb-palette-brand"],
+:root[data-wbcc] [class*="_toastIcon_"] svg circle[stroke*="#00C29A"] {
+  stroke: var(--wbcc-accent) !important;
+}
+:root[data-wbcc] [class*="_toast_"] {
+  font-family: var(--wbcc-font-ui) !important;
+}
+
+/* 右键菜单：压过 body.vscode-light / body.vscode-dark 与原生 !important 变量 */
+:root[data-wbcc] body .cb-context-menu,
+:root[data-wbcc] .conversation-context-menu,
+:root[data-wbcc] .cr-context-menu:not(.cr-context-menu__backdrop) {
+  background-color: var(--wbcc-card) !important;
+  border-color: var(--wbcc-rule) !important;
+  color: var(--wbcc-ink) !important;
+  box-shadow: var(--wbcc-shadow-pop) !important;
+}
+:root[data-wbcc] .wb-context-menu {
+  --wb-context-menu-danger-fg: var(--wbcc-error);
+}
+:root[data-wbcc] body .cb-context-menu .cb-context-menu-item {
+  color: var(--wbcc-ink) !important;
+  font-family: var(--wbcc-font-ui) !important;
+}
+:root[data-wbcc] body .cb-context-menu .cb-context-menu-item:hover:not(.disabled):not(.separator) {
+  background-color: var(--wbcc-sunken) !important;
+  color: var(--wbcc-ink) !important;
+}
+:root[data-wbcc] body .cb-context-menu .cb-context-menu-item.separator {
+  background-color: var(--wbcc-rule-soft) !important;
+}
+:root[data-wbcc] .conversation-context-menu button.cb-context-menu-item--danger,
+:root[data-wbcc] .cb-context-menu .cb-context-menu-item--danger,
+:root[data-wbcc] .cb-context-menu [class*="item"][class*="danger"] {
+  color: var(--wbcc-error) !important;
+}
+:root[data-wbcc] .conversation-context-menu button.cb-context-menu-item--danger:hover,
+:root[data-wbcc] .cb-context-menu .cb-context-menu-item--danger:hover:not(.disabled) {
+  background-color: var(--wbcc-error-soft, color-mix(in srgb, var(--wbcc-error) 10%, transparent)) !important;
+  color: var(--wbcc-error) !important;
+}
+/* 分支切换弹窗里写死灰底 #eee 的已选项 */
+:root[data-wbcc] .wb-branch-switch-dirty-popover .wb-select__option--selected,
+:root[data-wbcc] .wb-branch-switch-dirty-popover .wb-select__option--selected:hover {
+  background: var(--wbcc-accent-soft) !important;
+  color: var(--wbcc-ink) !important;
+}
+
+/* Tooltip 漏网纯黑（--wb-tooltip-bg 已根级接管，此条为内联/硬编码 rgba(0,0,0,.75) 特类） */
+:root[data-wbcc] .wb-tooltip:has(.wb-worktree-limit-send-tooltip__content) {
+  background-color: #2C1D14 !important;
+  color: #F7F1E5 !important;
+}
+
+/* Alert 字体与令牌收口：原生在 body.vscode-dark 上重定义 --wb-alert-info-color-bg:#1d2852 冷蓝，
+   必须在 .wb-alert 本元素作用域声明才能压住 body 级变量 */
+:root[data-wbcc] .wb-alert {
+  font-family: var(--wbcc-font-ui) !important;
+  --wb-alert-default-color-bg: var(--wbcc-sunken);
+  --wb-alert-default-color-text: var(--wbcc-ink);
+  --wb-alert-default-color-icon: var(--wbcc-ink-2);
+  --wb-alert-info-color-bg: var(--wbcc-accent-soft);
+  --wb-alert-info-color-text: var(--wbcc-ink);
+  --wb-alert-info-color-icon: var(--wbcc-accent);
+  --wb-alert-success-color-bg: color-mix(in srgb, var(--wbcc-success) 12%, var(--wbcc-card));
+  --wb-alert-success-color-text: var(--wbcc-ink);
+  --wb-alert-success-color-icon: var(--wbcc-success);
+  --wb-alert-warning-color-bg: color-mix(in srgb, var(--wbcc-warning) 11%, var(--wbcc-card));
+  --wb-alert-warning-color-text: var(--wbcc-ink);
+  --wb-alert-warning-color-icon: var(--wbcc-warning);
+  --wb-alert-error-color-bg: color-mix(in srgb, var(--wbcc-error) 9%, var(--wbcc-card));
+  --wb-alert-error-color-text: var(--wbcc-ink);
+  --wb-alert-error-color-icon: var(--wbcc-error);
+}
+:root[data-wbcc] .wb-alert--info { background-color: var(--wbcc-accent-soft) !important; color: var(--wbcc-ink) !important; }
+:root[data-wbcc] .wb-alert--success { background-color: color-mix(in srgb, var(--wbcc-success) 12%, var(--wbcc-card)) !important; color: var(--wbcc-ink) !important; }
+:root[data-wbcc] .wb-alert--warning { background-color: color-mix(in srgb, var(--wbcc-warning) 11%, var(--wbcc-card)) !important; color: var(--wbcc-ink) !important; }
+:root[data-wbcc] .wb-alert--error { background-color: color-mix(in srgb, var(--wbcc-error) 9%, var(--wbcc-card)) !important; color: var(--wbcc-ink) !important; }
+:root[data-wbcc] .wb-alert--default { background-color: var(--wbcc-sunken) !important; color: var(--wbcc-ink) !important; }
+
+/* TDesign 与 OneID 弹窗：原生有 .oneid-react-popup__content,.t-popup__content 纯白 !important，
+   及 [data-theme=dark]/html.cb-dark 深灰 !important。用 :root[data-wbcc] body 提高权重统一压过（保留 .t-tooltip 深棕提示条不被染白）。 */
+:root[data-wbcc] body .t-popup__content,
+:root[data-wbcc] body .oneid-react-popup__content {
+  background-color: var(--wbcc-card) !important;
+  color: var(--wbcc-ink) !important;
+  border-color: var(--wbcc-rule) !important;
+  box-shadow: var(--wbcc-shadow-pop) !important;
+  font-family: var(--wbcc-font-ui) !important;
+}
+:root[data-wbcc] body .t-tooltip .t-popup__content,
+:root[data-wbcc] body .t-tooltip--default .t-popup__content {
+  background-color: #2C1D14 !important;
+  color: #F7F1E5 !important;
+  border-color: transparent !important;
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.45) !important;
+}
+:root[data-wbcc] .oneid-react-common {
+  --org-picker-bg: var(--wbcc-card);
+  --org-picker-primary: var(--wbcc-ink);
+  --org-picker-border: var(--wbcc-rule);
+  --org-picker-search-bg: var(--wbcc-sunken);
+  --org-picker-hover-bg: var(--wbcc-sunken);
+  --org-picker-active-bg: var(--wbcc-accent-soft);
+  --org-picker-icon-color: var(--wbcc-ink-2);
+  --org-picker-icon-weak: var(--wbcc-ink-3);
+}
+:root[data-wbcc] .org-picker-view-dialog.oneid-react-dialog__ctx,
+:root[data-wbcc] .oneid-react-dialog__ctx.org-picker-view-dialog {
+  background-color: var(--wbcc-card) !important;
+  border-color: var(--wbcc-rule) !important;
+}
+:root[data-wbcc] .app-guide-card-popup-phone-pc {
+  background-color: var(--wbcc-card) !important;
+  color: var(--wbcc-ink) !important;
+  border-color: var(--wbcc-rule) !important;
+}
+
+/* 深色主题下 Tooltip 与 TDesign tooltip 改用抬升深纸卡（避免 #2C1D14 融进 #2A1E16 画布） */
+:root[data-wbcc].dark .wb-tooltip {
+  background-color: var(--wbcc-card) !important;
+  border: 1px solid var(--wbcc-rule) !important;
+}
+:root[data-wbcc].dark .wb-tooltip__content {
+  background-color: transparent !important;
+  color: var(--wbcc-ink) !important;
+  border: none !important;
+}
+:root[data-wbcc].dark .wb-tooltip__arrow {
+  --wb-tooltip-bg: var(--wbcc-card);
+}
+:root[data-wbcc].dark body .t-tooltip .t-popup__content,
+:root[data-wbcc].dark body .t-tooltip--default .t-popup__content {
+  background-color: var(--wbcc-card) !important;
+  color: var(--wbcc-ink) !important;
+  border: 1px solid var(--wbcc-rule) !important;
+}
+:root[data-wbcc].dark .wb-tooltip:has(.wb-worktree-limit-send-tooltip__content) {
+  background-color: var(--wbcc-card) !important;
+  color: var(--wbcc-ink) !important;
+}

@@ -1,0 +1,167 @@
+/* WorkBuddy 文档 iframe（markdown-shared-guest / sc-editor）CC 暖纸化
+   注入时 iframe 的 <html> 会带上 data-wbcc="frame"；本文件不参与主文档 audit（_ 前缀）。
+   浅色块一律挂 :not(.dark)，否则会压掉 iframe 自己的深色主题（miora 的 html.dark）。 */
+:root[data-wbcc]:not(.dark) {
+  color-scheme: light;
+  --wb-bg-primary: #F7F1E5 !important;
+  --wb-bg-card: #FFFDF8 !important;
+  --wb-bg-secondary: #EFE6D6 !important;
+  --wb-bg-card-hover: #EFE6D6 !important;
+  --wb-bg-active: #EFE6D6 !important;
+  --wb-bg-hover: rgba(62, 42, 30, 0.06) !important;
+  --wb-text-primary: #3E2A1E !important;
+  --wb-text-secondary: #695949 !important;
+  --wb-text-tertiary: #8A7A68 !important;
+  --wb-text-quaternary: #A8977F !important;
+  --wb-border-default: #DBCCB8 !important;
+  --wb-border-weak: #E7DBC7 !important;
+  --wb-border-strong: #C9BCA6 !important;
+  --wb-font-family: "Anthropic Serif", Georgia, "Times New Roman", "Songti SC", "STSong", serif !important;
+}
+:root[data-wbcc]:not(.dark) html,
+:root[data-wbcc]:not(.dark) body {
+  background-color: #F7F1E5 !important;
+  color: #3E2A1E !important;
+}
+:root[data-wbcc]:not(.dark) .sc-editor,
+:root[data-wbcc]:not(.dark) .sc-editor-content,
+:root[data-wbcc]:not(.dark) .sc-editor-content-overlay,
+:root[data-wbcc]:not(.dark) .sc-root-editable,
+:root[data-wbcc]:not(.dark) ._editorWrapper_18jet_30,
+:root[data-wbcc]:not(.dark) ._previewContainer_18jet_1,
+:root[data-wbcc]:not(.dark) #markdown-guest-root {
+  background-color: #F7F1E5 !important;
+  color: #3E2A1E !important;
+  font-family: "Anthropic Serif", Georgia, "Times New Roman", "Songti SC", "STSong", serif !important;
+}
+
+/* ======================================================================
+   miora-viewer（图片查看器 / 画布查看器的 OOPIF）
+   React + Tailwind 样式，设计令牌是 --mio-color-* / --ms-* / --app-v2-*；
+   浅色（html 无 .dark）→ 暖纸；深色（html.dark）→ 暖夜。
+   ====================================================================== */
+:root[data-wbcc]:not(.dark) {
+  --mio-color-bg-canvas: #F7F1E5;
+  --mio-color-bg-surface-primary: #FFFDF8;
+  --mio-color-bg-hover-subtle: rgba(62, 42, 30, 0.06);
+  --mio-color-text-primary: #3E2A1E;
+  --mio-color-text-default: #3E2A1E;
+  --mio-color-text-body: #695949;
+  --mio-color-border-default: #DBCCB8;
+  --mio-color-border-strong: #C9BCA6;
+  --mio-color-neutral-100: 40 47% 93%;
+  --mio-color-neutral-300: 35 22% 86%;
+  --ms-bg: #F7F1E5;
+  --ms-bg-subtle: #EFE6D6;
+  --ms-bg-component: #E7DBC7;
+  --ms-bg-component-hover: #E1D3BD;
+  --ms-bg-hover: rgba(62, 42, 30, 0.07);
+  --ms-bg-active: rgba(62, 42, 30, 0.10);
+  --ms-bg-popover: #FFFDF8;
+  --ms-bg-dialog: #FFFDF8;
+  --ms-bg-tint: #EFE6D6;
+  --ms-bg-overlay: rgba(38, 25, 16, 0.42);
+  --ms-text: #3E2A1E;
+  --ms-text-secondary: #695949;
+  --ms-text-tertiary: #8A7A68;
+  --ms-text-quaternary: #A8977F;
+  --ms-text-link: #AD4929;
+  --ms-border: #E7DBC7;
+  --ms-border-subtle: #EFE6D6;
+  --ms-border-strong: #C9BCA6;
+  --ms-border-popover: #DBCCB8;
+  --ms-bg-brand-subtle: #F5E4DA;
+  --ms-border-brand: #AD4929;
+  --ms-text-brand: #AD4929;
+  --ms-solid-brand: #AD4929;
+  --app-v2-bg-canvas-surface: #FFFDF8;
+  /* 补充：图标/实心按钮/禁用等（黑圆「⋯」按钮、图标改暖墨） */
+  --ms-solid: #3E2A1E;
+  --ms-solid-hover: #2A1E16;
+  --ms-solid-active: #21170F;
+  --ms-solid-danger: #7C1B13;
+  --ms-solid-danger-hover: #8F3B20;
+  --ms-solid-success: #4B6F3D;
+  --ms-solid-warning: #8A5E16;
+  --ms-icon: #3E2A1E;
+  --ms-icon-secondary: #695949;
+  --ms-icon-tertiary: #8A7A68;
+  --ms-icon-disabled: #A8977F;
+  --ms-text-disabled: #A8977F;
+  --ms-text-placeholder: #8A7A68;
+  --ms-text-on-brand: #FFFDF8;
+  --ms-bg-disabled: #EFE6D6;
+  --ms-bg-component-active: #E1D3BD;
+  --ms-ring: rgba(173, 73, 41, 0.45);
+}
+:root[data-wbcc].dark {
+  --mio-color-bg-canvas: #2A1E16;
+  --mio-color-bg-surface-primary: #37291F;
+  --mio-color-bg-hover-subtle: rgba(247, 241, 229, 0.07);
+  --mio-color-text-primary: #F7F1E5;
+  --mio-color-text-default: #F7F1E5;
+  --mio-color-text-body: #C6B49B;
+  --mio-color-border-default: #534031;
+  --mio-color-border-strong: #66503D;
+  --mio-color-neutral-100: 25 31% 14%;
+  --mio-color-neutral-300: 27 24% 24%;
+  --ms-bg: #2A1E16;
+  --ms-bg-subtle: #21170F;
+  --ms-bg-component: #37291F;
+  --ms-bg-hover: rgba(247, 241, 229, 0.08);
+  --ms-bg-popover: #37291F;
+  --ms-bg-dialog: #37291F;
+  --ms-text: #F7F1E5;
+  --ms-text-secondary: #C6B49B;
+  --ms-text-tertiary: #A8977F;
+  --ms-border: #534031;
+  --ms-border-strong: #66503D;
+  --ms-solid-brand: #D97757;
+  --ms-text-brand: #E8B4A0;
+  --ms-border-brand: #D97757;
+  --ms-bg-brand-subtle: rgba(217, 119, 87, 0.16);
+  --app-v2-bg-canvas-surface: #37291F;
+  --ms-solid: #F7F1E5;
+  --ms-solid-hover: #FFFDF8;
+  --ms-solid-active: #FFFDF8;
+  --ms-solid-danger: #F19A89;
+  --ms-solid-success: #A8BFA5;
+  --ms-solid-warning: #E6B95D;
+  --ms-icon: #F7F1E5;
+  --ms-icon-secondary: #C6B49B;
+  --ms-icon-tertiary: #A8977F;
+  --ms-icon-disabled: #7A6553;
+  --ms-text-disabled: #7A6553;
+  --ms-text-placeholder: #A8977F;
+  --ms-text-on-brand: #FFFDF8;
+  --ms-bg-disabled: #2A1E16;
+  --ms-bg-component-active: #4A3A2C;
+}
+/* 查看器字体：全换成 CC 的 UI 字体栈（原来 -apple-system + PingFang） */
+:root[data-wbcc],
+:root[data-wbcc] body,
+:root[data-wbcc] button,
+:root[data-wbcc] input,
+:root[data-wbcc] select,
+:root[data-wbcc] textarea {
+  font-family: "Anthropic Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* iframe 里同样收细滚动条（guest 自己的 ::-webkit-scrollbar 是 10px 灰条） */
+html[data-wbcc] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+html[data-wbcc] ::-webkit-scrollbar-thumb {
+  background-color: rgba(62, 42, 30, 0.2);
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+html[data-wbcc] ::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(62, 42, 30, 0.34);
+}
+html[data-wbcc] ::-webkit-scrollbar-track,
+html[data-wbcc] ::-webkit-scrollbar-corner {
+  background-color: transparent;
+}

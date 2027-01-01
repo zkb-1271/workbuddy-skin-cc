@@ -1,0 +1,106 @@
+name: 报告问题
+description: 样式没出现、某块失灵、弹窗配色突兀、注入报错等
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        多数「样式失效」是 WorkBuddy 更新导致 DOM 结构变了，定位它需要版本信息。
+        请把下面几项填完整，能省掉好几轮往返。
+
+        > 提交前请先跑一次 `bash tools/diagnose.sh`，它的输出通常就能说明问题。
+
+  - type: input
+    id: wb-version
+    attributes:
+      label: WorkBuddy 版本
+      description: 设置 → 关于 里能看到，形如 5.13.2
+      placeholder: 5.13.2
+    validations:
+      required: true
+
+  - type: input
+    id: macos
+    attributes:
+      label: 系统与芯片
+      description: 苹果菜单 → 关于本机
+      placeholder: macOS 26 / Apple Silicon（M3）
+    validations:
+      required: true
+
+  - type: input
+    id: node
+    attributes:
+      label: Node 版本
+      description: 终端执行 `node -v`（用 WorkBuddy 自带 Node 也可以注明）
+      placeholder: v22.23.4
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 哪一部分出问题
+      description: 选最接近的一项
+      options:
+        - 整套皮肤都没出现（界面还是原样）
+        - 主界面样式不对（颜色 / 字体 / 间距）
+        - 浅色 / 深色模式切换后配色不对
+        - 某个弹窗 / Toast / 右键菜单 / 下拉框颜色没适配
+        - 侧栏左下角积分条或「设置」入口没有
+        - 按 ⌘⇧, 打不开自建设置页
+        - 自建设置页某一页空白或切换皮肤失败
+        - 与 dsh 皮肤互相切换时异常
+        - 安装 / 卸载 / 后台自启报错
+        - 其他（在下面说明）
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 现象
+      description: 你期望看到什么、实际看到什么。能复现的步骤写一下。
+      placeholder: |
+        1. 重启 WorkBuddy
+        2. 打开某个下拉菜单
+        3. 期望：暖纸色底；实际：原生冷白底
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostic
+    attributes:
+      label: diagnose.sh 输出
+      description: 终端执行 `cd <仓库目录> && bash tools/diagnose.sh`，把结果整段粘过来
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 守护进程日志（最后 20 行）
+      description: 终端执行 `tail -20 ~/.wbcc-skin/logs/daemon.log`
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: 截图
+      description: 直接把图片拖进来即可（样式类问题有图最好定位；注意遮掉账号 / 隐私信息）
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我已经读过 README 的「风险」一节，并知道需要开启调试端口
+          required: true
+        - label: 我搜过已有 issue，没有重复
+          required: true

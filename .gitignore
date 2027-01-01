@@ -1,0 +1,8 @@
+.DS_Store
+*.log
+/state/
+/logs/
+node_modules/
+
+# 本地开发资料（AGENTS.md / 内部规格 / 截图草稿 / 参考素材 / state）不进公开仓库
+.internal/
