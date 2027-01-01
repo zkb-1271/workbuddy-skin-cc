@@ -962,8 +962,11 @@
   background-size: 13px 13px;
   opacity: 0.95;
 }
-:root[data-wbcc] .conversation-section-label-tasks::before { background-image: var(--wbcc-i-recent); }
-:root[data-wbcc] .conversation-section-label-groups::before { background-image: var(--wbcc-i-folder-open); }
+:root[data-wbcc] .conversation-section-label-tasks::before,
+:root[data-wbcc] .conversation-section-label-groups::before {
+  content: none !important;
+  display: none !important;
+}
 :root[data-wbcc] .conversation-section-label .conversation-section-chevron,
 :root[data-wbcc] .conversation-section-label .conversation-section-action-slot {
   color: var(--wbcc-ink-4);
@@ -1045,34 +1048,20 @@
 :root[data-wbcc] .collapsible-section-icon > svg {
   display: none;
 }
-/* 「分组」小节标题左侧图标：用户要「改一个图标」不是删掉 → 换为开启文件夹（与下方闭合分组文件夹区分），14px 对齐标签图标族 */
-:root[data-wbcc] .conversation-section-label.conversation-section-label-groups::before {
-  content: none !important;
-  display: none !important;
+/* 「最近」「分组」小节标题左侧插图（用户指定原画）：
+   最近 = 灯泡幼苗（--wbcc-art-bulb），分组 = 手捧星球（--wbcc-art-planet）。
+   由 hide.js 插入真实 DOM <span class="wbcc-sec-icon">，背景引用 CSS 变量自动切换浅/深 -l/-d PNG。 */
+:root[data-wbcc] .conversation-section-label > .wbcc-sec-icon {
+  display: inline-block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
 }
-/* 「分组」图标改由 hide.js 插入真实 DOM <span class="wbcc-groups-icon"> 内联 SVG：
-   彻底避开伪元素背景图在动态样式替换后不刷新 / var() 背景偶发不绘制的坑 */
-:root[data-wbcc] .conversation-section-label.conversation-section-label-groups > .wbcc-groups-icon {
-  display: inline-flex;
-  flex: 0 0 14px;
-  width: 14px;
-  height: 14px;
-  align-items: center;
-  justify-content: center;
-}
-:root[data-wbcc] .wbcc-groups-icon svg {
-  width: 14px;
-  height: 14px;
-  display: block;
-}
-:root[data-wbcc] .wbcc-groups-icon svg path {
-  stroke: #3E2A1E;
-  stroke-width: 1.5;
-  stroke-linejoin: round;
-}
-:root[data-wbcc].dark .wbcc-groups-icon svg path {
-  stroke: #F3E9D9;
-}
+:root[data-wbcc] .conversation-section-label > .wbcc-sec-icon--recent { background-image: var(--wbcc-art-bulb); }
+:root[data-wbcc] .conversation-section-label > .wbcc-sec-icon--groups { background-image: var(--wbcc-art-planet); }
 :root[data-wbcc] .collapsible-section-title {
   gap: 8px;
   font-size: 13.5px;

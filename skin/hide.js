@@ -121,18 +121,26 @@ window.__wbccHide = (() => {
       }
     }
 
-    /* 「分组」题注小图标：插入真实 DOM 内联 SVG（伪元素背景图偶发不重绘/缺图，用户两次报「压根没有图标」）。
-       只在缺失时插入一次，MutationObserver 下一轮看到已存在即不再改 DOM，不会死循环。 */
-    for (const lbl of document.querySelectorAll('.conversation-section-label.conversation-section-label-groups')) {
-      let ic = lbl.querySelector(':scope > .wbcc-groups-icon');
-      if (!ic) {
-        ic = document.createElement('span');
-        ic.className = 'wbcc-groups-icon';
-        ic.setAttribute('aria-hidden', 'true');
-        ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><path d="M3.2 17.8V6.8c0-1 .8-1.8 1.8-1.8h4l1.8 1.8H19c1 0 1.8.8 1.8 1.8v6.8H3.2Z" fill="#F2D48B"/><path d="M2.5 18.2l2-6.3c.2-.6.6-.9 1.2-.9h14.1c.7 0 1.2.7 1 1.4l-1.9 6.4c-.2.5-.6.8-1.2.8H3.6c-.7 0-1.2-.6-1.1-1.4Z" fill="#DFB25F"/></svg>';
-        lbl.insertBefore(ic, lbl.firstChild);
-      } else if (lbl.firstElementChild !== ic) {
-        lbl.insertBefore(ic, lbl.firstChild);
+    /* 「最近」「分组」题注小插图：最近=灯泡幼苗（--wbcc-art-bulb），分组=手捧星球（--wbcc-art-planet）。
+       插入真实 DOM <span> 并用 CSS 变量背景（自动随浅/深主题换 -l/-d PNG，保留原画笔触）；
+       不用 ::before 伪元素背景图（动态换肤偶发不重绘）。幂等插入，MutationObserver 不会死循环。 */
+    const secIconDefs = [
+      ['.conversation-section-label.conversation-section-label-tasks', 'wbcc-sec-icon--recent'],
+      ['.conversation-section-label.conversation-section-label-groups', 'wbcc-sec-icon--groups'],
+    ];
+    for (const [sel, mod] of secIconDefs) {
+      for (const lbl of document.querySelectorAll(sel)) {
+        lbl.querySelectorAll(':scope > .wbcc-groups-icon').forEach((el) => el.remove());
+        let ic = lbl.querySelector(':scope > .wbcc-sec-icon');
+        if (!ic) {
+          ic = document.createElement('span');
+          ic.setAttribute('aria-hidden', 'true');
+          lbl.insertBefore(ic, lbl.firstChild);
+        } else if (lbl.firstElementChild !== ic) {
+          lbl.insertBefore(ic, lbl.firstChild);
+        }
+        const cls = 'wbcc-sec-icon ' + mod;
+        if (ic.className !== cls) ic.className = cls;
       }
     }
 
@@ -213,7 +221,7 @@ window.__wbccHide = (() => {
       document.querySelectorAll(`[${ATTR}]`).forEach((el) => el.removeAttribute(ATTR));
       document.querySelectorAll('[data-wbcc-md-card]').forEach((el) => el.removeAttribute('data-wbcc-md-card'));
       document.querySelectorAll('[data-wbcc-q-scroll]').forEach((el) => el.removeAttribute('data-wbcc-q-scroll'));
-      document.querySelectorAll('.wbcc-groups-icon').forEach((el) => el.remove());
+      document.querySelectorAll('.wbcc-sec-icon, .wbcc-groups-icon').forEach((el) => el.remove());
       document.querySelectorAll('.wb-home-route .wb-home-header__title').forEach((el) => el.style.removeProperty('--wbcc-home-h1-fs'));
     },
   };
