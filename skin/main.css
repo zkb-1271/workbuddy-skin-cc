@@ -3178,3 +3178,34 @@
 :root[data-wbcc][data-wbcc-serif="off"] .cr-input-container [data-slate-placeholder]::after {
   font-family: var(--wbcc-font-ui);
 }
+
+/* ============ 25. 后台任务浮条 / 面板防遮挡（2027-01-01） ============
+   原生把后台任务胶囊/面板放在绝对定位的 .prompt-queue-overlay（bottom:100% 悬在输入框上方）里，
+   靠 JS 算 inset 给 .conversation-timeline 加 margin-bottom 来避让消息；一旦 inset 算错或队列样式
+   改了 bottom/padding（本皮肤 §18 把队列 bottom:-36px、padding 改为 0），胶囊/面板就会盖住最后一条消息。
+   修法：只要 overlay 里有后台任务状态条，就让整个 overlay 回到普通文档流，排在输入框正上方，
+   由 flex 自动压缩上方消息列表高度——任何胶囊/面板/队列组合都物理上不可能再遮挡消息。
+   同时去掉 status-chips 原生 margin-bottom:-40px 叠放偏移，避免盖到下方排队项或输入卡。 */
+:root[data-wbcc] .conversation-input-area__prompt-queue-overlay:has(.conversation-input-area__status-chips) {
+  position: relative !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  padding-bottom: 8px !important;
+}
+:root[data-wbcc] .conversation-input-area__status-chips {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+:root[data-wbcc] .conversation-input-area__status-chips > div {
+  padding-bottom: 0 !important;
+}
+/* 回到文档流后有 8px 呼吸间距，不再与输入卡硬拼边：不画跨交界竖线，恢复输入卡完整顶部圆角 */
+:root[data-wbcc] .conversation-input-area__input-stack:has(.conversation-input-area__status-chips)::after {
+  display: none !important;
+}
+:root[data-wbcc] .conversation-input-area__input-stack:has(.conversation-input-area__status-chips) .cr-input-container,
+:root[data-wbcc] .conversation-input-area__input-stack:has(.conversation-input-area__status-chips) .cr-input-container:focus-within {
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+}
