@@ -780,7 +780,10 @@
 /* ============ 4. 侧栏 ============ */
 :root[data-wbcc] .conversation-list {
   background-color: var(--wbcc-sidebar);
-  box-shadow: inset -0.5px 0 0 var(--wbcc-rule);
+  /* 右侧分隔线只用这一条 1px border：原先同时有原生 border-right(1px) + inset -0.5px box-shadow，
+     底部积分条不透明底把 inset 阴影盖住一截，导致「设置」那 34px 线上方少半条、出现台阶断口 */
+  border-right: 1px solid var(--wbcc-rule) !important;
+  box-shadow: none !important;
 }
 /* 顶部三颗图标按钮 */
 :root[data-wbcc] .conversation-list-topbar .wb-button--ghost {
