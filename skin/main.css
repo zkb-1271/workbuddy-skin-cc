@@ -3217,3 +3217,63 @@
   border-top-left-radius: 24px;
   border-top-right-radius: 24px;
 }
+
+/* ============ 26. 文件路径小标签（code.cr-clickable-path）文件类型图标统一为 CC 陶红纸件风 ============
+   原生 WbFile*IconRaw 每个格式一个彩虹品牌色（青 #13B2BF / 绿 #1DBF41 / 蓝 #2688FF 等 11 套），
+   放在暖纸陶红的 inline-code 标签里颜色突兀。统一把文件主体改成陶红 --wbcc-accent（暗色用柔陶红 #D97757），
+   折角浅填色统一为暖沙 #F2D6B8，白色字形改暖米白 #FFFDF8；各格式内部字形（M / 代码 / 表格网格等）保留不动以区分格式。 */
+:root[data-wbcc] .cr-clickable-path-icon svg path[fill="#13B2BF" i],
+:root[data-wbcc] .cr-clickable-path-icon svg path[fill="#1DBF41" i],
+:root[data-wbcc] .cr-clickable-path-icon svg path[fill="#7396FF" i],
+:root[data-wbcc] .cr-clickable-path-icon svg path[fill="#FA8619" i],
+:root[data-wbcc] .cr-clickable-path-icon svg path[fill="#2688FF" i],
+:root[data-wbcc] .cr-clickable-path-icon svg path[fill="#3589D7" i],
+:root[data-wbcc] .cr-clickable-path-icon svg path[fill="#30ACFF" i],
+:root[data-wbcc] .cr-clickable-path-icon svg path[fill="#8C75FF" i],
+:root[data-wbcc] .cr-clickable-path-icon svg path[fill="#CB73FF" i],
+:root[data-wbcc] .cr-clickable-path-icon svg path[fill="#F55858" i],
+:root[data-wbcc] .cr-clickable-path-icon svg path[fill="#13BF94" i] {
+  fill: var(--wbcc-accent) !important;
+}
+:root[data-wbcc] .cr-clickable-path-icon svg path[fill="#AEFCFF" i],
+:root[data-wbcc] .cr-clickable-path-icon svg path[fill="#CFD" i],
+:root[data-wbcc] .cr-clickable-path-icon svg path[fill="#CCFFDD" i],
+:root[data-wbcc] .cr-clickable-path-icon svg path[fill="#D9E3FF" i],
+:root[data-wbcc] .cr-clickable-path-icon svg path[fill="#FFE6B7" i],
+:root[data-wbcc] .cr-clickable-path-icon svg path[fill="#C3E5FF" i],
+:root[data-wbcc] .cr-clickable-path-icon svg path[fill="#CEC4FF" i],
+:root[data-wbcc] .cr-clickable-path-icon svg path[fill="#C2EBFF" i],
+:root[data-wbcc] .cr-clickable-path-icon svg path[fill="#E9C4FF" i],
+:root[data-wbcc] .cr-clickable-path-icon svg path[fill="#FFDAD9" i],
+:root[data-wbcc] .cr-clickable-path-icon svg path[fill="#CCFFF2" i] {
+  fill: #F2D6B8 !important;
+}
+:root[data-wbcc] .cr-clickable-path-icon svg path[fill="#FFF" i] {
+  fill: #FFFDF8 !important;
+}
+:root[data-wbcc].dark .cr-clickable-path-icon svg path[fill="#13B2BF" i],
+:root[data-wbcc].dark .cr-clickable-path-icon svg path[fill="#1DBF41" i],
+:root[data-wbcc].dark .cr-clickable-path-icon svg path[fill="#7396FF" i],
+:root[data-wbcc].dark .cr-clickable-path-icon svg path[fill="#FA8619" i],
+:root[data-wbcc].dark .cr-clickable-path-icon svg path[fill="#2688FF" i],
+:root[data-wbcc].dark .cr-clickable-path-icon svg path[fill="#3589D7" i],
+:root[data-wbcc].dark .cr-clickable-path-icon svg path[fill="#30ACFF" i],
+:root[data-wbcc].dark .cr-clickable-path-icon svg path[fill="#8C75FF" i],
+:root[data-wbcc].dark .cr-clickable-path-icon svg path[fill="#CB73FF" i],
+:root[data-wbcc].dark .cr-clickable-path-icon svg path[fill="#F55858" i],
+:root[data-wbcc].dark .cr-clickable-path-icon svg path[fill="#13BF94" i] {
+  fill: #D97757 !important;
+}
+:root[data-wbcc].dark .cr-clickable-path-icon svg path[fill="#AEFCFF" i],
+:root[data-wbcc].dark .cr-clickable-path-icon svg path[fill="#CFD" i],
+:root[data-wbcc].dark .cr-clickable-path-icon svg path[fill="#CCFFDD" i],
+:root[data-wbcc].dark .cr-clickable-path-icon svg path[fill="#D9E3FF" i],
+:root[data-wbcc].dark .cr-clickable-path-icon svg path[fill="#FFE6B7" i],
+:root[data-wbcc].dark .cr-clickable-path-icon svg path[fill="#C3E5FF" i],
+:root[data-wbcc].dark .cr-clickable-path-icon svg path[fill="#CEC4FF" i],
+:root[data-wbcc].dark .cr-clickable-path-icon svg path[fill="#C2EBFF" i],
+:root[data-wbcc].dark .cr-clickable-path-icon svg path[fill="#E9C4FF" i],
+:root[data-wbcc].dark .cr-clickable-path-icon svg path[fill="#FFDAD9" i],
+:root[data-wbcc].dark .cr-clickable-path-icon svg path[fill="#CCFFF2" i] {
+  fill: #6B4733 !important;
+}
