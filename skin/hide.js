@@ -169,27 +169,30 @@ window.__wbccHide = (() => {
       }
     }
 
-    /* 输入框提示语只保留「@ 添加上下文，/调用技能与指令」这一段（用户截图指定），裁掉「今天帮你做些什么？」等前缀。
-       幂等：只在找到「@ 添加上下文」且前面还有字时改写一次；重写后触发一次 childList 回调，下轮 idx=0 不再改，不死循环。 */
-    for (const ph of document.querySelectorAll('[data-slate-placeholder]')) {
-      const t = ph.textContent || '';
-      const idx = t.indexOf('@ 添加上下文');
-      if (idx > 0) ph.textContent = t.slice(idx);
-    }
   };
 
   let homeMeasureCtx = null;
   let timer = null;
   const schedule = () => {
+    if (window.__wbccImeSmooth?.defer(apply)) return;
     if (timer) return;
     timer = setTimeout(() => { timer = null; apply(); }, 120);
   };
 
   apply();
 
-  const obs = new MutationObserver(schedule);
-  obs.observe(document.body, { childList: true, characterData: true, subtree: true });
-  const interval = setInterval(apply, 2000);
+  /* 输入框（.cr-input-container）内部的字符/DOM 变化不触发全页 hide 扫描；不监听 characterData
+     （IME composition 逐字母改写 characterData 极密），组合期间 defer 到 compositionend 后合并执行 */
+  const inComposer = (n) => {
+    const el = n && n.nodeType === 1 ? n : (n && n.parentElement);
+    return !!(el && el.closest && el.closest('.cr-input-container, .cr-input-box'));
+  };
+  const obs = new MutationObserver((records) => {
+    if (records && records.length && records.every((r) => inComposer(r.target))) return;
+    schedule();
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
+  const interval = setInterval(() => { if (!window.__wbccImeSmooth?.isComposing()) apply(); }, 2000);
 
   /* 排队面板：发出一条消息后 native 不重置滚动，第一条会被裁成一条缝（用户截图实锤）。
      监听子项数量变化，一旦减少就把 content 滚回顶部。 */

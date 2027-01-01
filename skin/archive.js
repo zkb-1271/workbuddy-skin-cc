@@ -273,13 +273,18 @@ window.__wbccArchive = (() => {
   /* 不监听 scroll：消息区自动滚动会误把刚点出的确认态取消（dsh 实测坑） */
 
   let queued = false;
-  const obs = new MutationObserver(() => {
+  const inSidebarScope = (n) => {
+    const el = n && n.nodeType === 1 ? n : (n && n.parentElement);
+    return !!(el && el.closest && el.closest('.conversation-list, .layout-window-frame__nav'));
+  };
+  const runPass = () => { queued = false; if (!destroyed) pass(); };
+  const obs = new MutationObserver((records) => {
     if (queued || destroyed) return;
+    /* 只响应侧栏节点变动；输入框打字产生的 DOM 变动与侧栏无关，直接忽略（IME 打字丝滑关键） */
+    if (records && records.length && !records.some((r) => inSidebarScope(r.target) || Array.from(r.addedNodes || []).some(inSidebarScope))) return;
+    if (window.__wbccImeSmooth?.defer(runPass)) return;
     queued = true;
-    requestAnimationFrame(() => {
-      queued = false;
-      pass();
-    });
+    requestAnimationFrame(runPass);
   });
   obs.observe(document.body, { childList: true, subtree: true });
 

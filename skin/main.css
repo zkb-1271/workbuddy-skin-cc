@@ -3146,3 +3146,35 @@
   fill: transparent !important;
   stroke: transparent !important;
 }
+
+/* ============ 24. 输入法打字丝滑（skin/ime-smooth.js，学习 ZCode IME composition 策略） ============
+   1) 输入框内文字节点永不做过渡动画（敲键即画，不被 transition 拖尾）；
+   2) 拼音组合态（html[data-wbcc-ime="1"]）连输入卡片边框/阴影过渡也冻结，
+      避免拼音串撑高换行时边框光晕跟着「晃」。 */
+:root[data-wbcc] .cr-input-container [data-slate-editor],
+:root[data-wbcc] .cr-input-container [data-slate-editor] * {
+  transition: none !important;
+}
+:root[data-wbcc][data-wbcc-ime="1"] .cr-input-container,
+:root[data-wbcc][data-wbcc-ime="1"] .cr-input-editor-host,
+:root[data-wbcc][data-wbcc-ime="1"] .cr-input-editor-host *,
+:root[data-wbcc][data-wbcc-ime="1"] .cr-input-box {
+  transition: none !important;
+}
+
+/* 输入框提示语只显示「@ 添加上下文，/调用技能与指令」（纯 CSS ::after，不改 DOM textContent：
+   避免 React 重挂提示语时闪现前半句，也彻底避免 MutationObserver 文本改写循环） */
+:root[data-wbcc] .cr-input-container [data-slate-placeholder] {
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+:root[data-wbcc] .cr-input-container [data-slate-placeholder]::after {
+  content: "@ 添加上下文，/调用技能与指令";
+  font-family: var(--wbcc-font-serif);
+  font-size: 15.5px;
+  line-height: 1.65;
+  letter-spacing: 0.005em;
+}
+:root[data-wbcc][data-wbcc-serif="off"] .cr-input-container [data-slate-placeholder]::after {
+  font-family: var(--wbcc-font-ui);
+}

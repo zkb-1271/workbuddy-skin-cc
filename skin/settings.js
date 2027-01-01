@@ -477,7 +477,7 @@ window.__wbccSettings = (() => {
       }
       const baseUrl = DSH_DIR.endsWith('/') ? DSH_DIR : DSH_DIR + '/';
       const css = await fetchText(baseUrl, 'skin/main.css');
-      const names = ['mode-sync.js', 'launch.js', 'hide.js', 'resize.js', 'archive.js', 'status.js', 'avatar.js', 'credits.js', 'settings2.js'];
+      const names = ['mode-sync.js', 'launch.js', 'ime-smooth.js', 'hide.js', 'resize.js', 'archive.js', 'status.js', 'avatar.js', 'credits.js', 'settings2.js'];
       const codes = await Promise.all(names.map(n => fetchText(baseUrl, 'skin/' + n)));
       const avLocal = await fetchText(baseUrl, 'skin/avatar.local.js', true);
 
@@ -487,10 +487,11 @@ window.__wbccSettings = (() => {
       let st = document.getElementById('wb-dsh-skin');
       if (!st) { st = document.createElement('style'); st.id = 'wb-dsh-skin'; document.head.appendChild(st); }
       st.textContent = css;
-      codes.slice(0, 7).forEach((c, i) => runJsInPage(c, 'dsh/' + names[i]));
-      if (avLocal) runJsInPage(avLocal, 'dsh/avatar.local.js');
-      runJsInPage(codes[7], 'dsh/' + names[7]);
-      runJsInPage(codes[8], 'dsh/' + names[8]);
+      const avatarIdx = names.indexOf('avatar.js');
+      codes.forEach((c, i) => {
+        runJsInPage(c, 'dsh/' + names[i]);
+        if (i === avatarIdx && avLocal) runJsInPage(avLocal, 'dsh/avatar.local.js');
+      });
     } catch (err) {
       console.warn('[wbcc] switchSkin failed', err);
       if (!document.documentElement.hasAttribute('data-wbskin')) {

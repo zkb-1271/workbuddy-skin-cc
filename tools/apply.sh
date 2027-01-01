@@ -83,6 +83,7 @@ if [ "$MODE" = "cc" ]; then
   if ! CDP_APP=main node cdp.mjs css "$COMBINED"; then rm -f "$COMBINED"; exit 1; fi
   rm -f "$COMBINED"
   run_main "$SKIN/mode.js" || exit 1
+  run_main "$SKIN/ime-smooth.js" || exit 1
   run_main "$SKIN/credits.js" || exit 1
   run_main "$SKIN/resize.js" || exit 1
   run_main "$SKIN/hide.js" || exit 1

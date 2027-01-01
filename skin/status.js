@@ -82,13 +82,20 @@ window.__wbccStatus = (() => {
     }
   } catch (e) { /* 事件接口不可用时靠 3s 轮询兜底 */ }
 
-  const timer = setInterval(poll, 3000);
+  const timer = setInterval(() => { if (!window.__wbccImeSmooth?.isComposing()) poll(); }, 3000);
   /* 监听行增删（翻页/折叠分组/新建会话）与 data-wbcc 变化，补齿轮或撤齿轮 */
   let queued = false;
-  const obs = new MutationObserver(() => {
+  const runSyncNow = () => { queued = false; if (!destroyed) syncRows(); };
+  const inSidebarScope = (n) => {
+    const el = n && n.nodeType === 1 ? n : (n && n.parentElement);
+    return !!(el && el.closest && el.closest('.conversation-list, .layout-window-frame__nav'));
+  };
+  const obs = new MutationObserver((records) => {
     if (queued || destroyed) return;
+    if (records && records.length && !records.some((r) => inSidebarScope(r.target) || Array.from(r.addedNodes || []).some(inSidebarScope))) return;
+    if (window.__wbccImeSmooth?.defer(runSyncNow)) return;
     queued = true;
-    requestAnimationFrame(() => { queued = false; syncRows(); });
+    requestAnimationFrame(runSyncNow);
   });
   obs.observe(document.body, {
     childList: true,
