@@ -82,12 +82,13 @@
 ```bash
 git clone https://github.com/zkb-1271/workbuddy-skin-cc.git
 cd workbuddy-skin-cc
-chmod +x install.sh uninstall.sh tools/*.sh "修复皮肤.command"
+chmod +x install.sh uninstall.sh tools/*.sh "修复皮肤.command" "安装开机自启.command"
 ./install.sh
 ```
 
-> **请在系统自带的「终端」App 里运行 `./install.sh`。**
+> **请在系统自带的「终端」App 里运行 `./install.sh`（或不重启 WorkBuddy 的 `安装开机自启.command` 双击运行）。**
 > VS Code / 各类 IDE 的内置终端通常带沙箱，`launchctl` 会被拒绝，导致 LaunchAgent 挂不上。
+> 安装 CC 自启时会自动停用并移走 dsh 皮肤的 LaunchAgent（备份在 `~/.wbcc-skin/retired-com.dsh-skin.agent.plist`），保证登录只拉起 CC。
 
 如果 WorkBuddy 当前没带调试端口运行，脚本会提示你二选一：
 

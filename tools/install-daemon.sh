@@ -6,7 +6,7 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LABEL="com.wbcc-skin.agent"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
-DAEMON="$ROOT/tools/daemon.sh"
+DAEMON="${ROOT}/tools/daemon.sh"
 LOGDIR="$HOME/.wbcc-skin/logs"
 PORT=9222
 UID_NUM=$(id -u)
@@ -32,10 +32,16 @@ NODE_DIR=$(dirname "$NODE_BIN")
 echo "· node: $NODE_BIN"
 echo "· 项目: $ROOT"
 
+# CC 设为默认开机自启：若 dsh 的 LaunchAgent 已装，停掉并移走（保留备份），保证登录只拉起 CC
 if launchctl print "gui/$UID_NUM/$DSH_LABEL" >/dev/null 2>&1 || [ -f "$HOME/Library/LaunchAgents/$DSH_LABEL.plist" ]; then
-  echo "▲ 检测到 dsh 皮肤的 LaunchAgent（$DSH_LABEL）也存在。"
-  echo "  本项目已实现互斥握手（CC 激活时写 wbds.skin.mode=native 让 dsh 退让；dsh 激活时 CC 退让），"
-  echo "  两套 daemon 不会同时改界面。若想彻底只用一套，可先卸载另一套的 LaunchAgent。"
+  echo "· 检测到 dsh 皮肤 LaunchAgent（${DSH_LABEL}）：CC 设为默认自启，停用 dsh 自启…"
+  launchctl bootout "gui/$UID_NUM/$DSH_LABEL" 2>/dev/null || true
+  if [ -f "$HOME/Library/LaunchAgents/$DSH_LABEL.plist" ]; then
+    mkdir -p "$HOME/.wbcc-skin"
+    mv -f "$HOME/Library/LaunchAgents/$DSH_LABEL.plist" "$HOME/.wbcc-skin/retired-$DSH_LABEL.plist" \
+      || rm -f "$HOME/Library/LaunchAgents/$DSH_LABEL.plist"
+  fi
+  echo "  已停用 dsh 自启（备份在 ~/.wbcc-skin/retired-${DSH_LABEL}.plist；dsh 本体保留，可在 CC 设置里随时切换，恢复 dsh 自启重跑 dsh 的 install.sh）"
 fi
 
 chmod +x "$DAEMON" "$ROOT/tools/apply.sh" "$ROOT/tools/restore.sh" "$ROOT/tools/use-dsh.sh" \
