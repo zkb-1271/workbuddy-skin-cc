@@ -3003,3 +3003,50 @@
   font: 500 12.5px/1.4 var(--wbcc-font-ui);
   pointer-events: none;
 }
+
+/* ============ 22. 语音输入录制态配色收口（2027-01-01 用户：「这个语音输入有问题」） ============
+   问题根因：
+   ① 前文 .cr-voice-trigger { color: var(--wbcc-ink-2) } (0,3,0) 盖掉了录制态 --cr-voice-recording-fg 的继承色，
+      导致珊瑚底圆钮里图标是深棕墨字（#695949），发闷看不清；
+   ② 录制时发送按钮禁用态是浅粉 #D3A694，紧挨珊瑚圆钮像两个糊在一起的红钮；
+   ③ 原生录制光晕 --cr-voice-glow-ring-base/#40d1b3、--cr-voice-glow-arc/#60d9c0 与编辑器光标 rgb(0,194,154)
+      仍是薄荷绿，且录制时输入框原边框 border-color 被抹成透明。
+   收口：录制钮统一陶红底米白图标（hover 深陶红），输入框保留暖陶红细线边框 + 陶红光晕 + 陶红光标，
+   录制中禁用发送钮退成暖沙色，把视觉焦点留给正在录音的按钮。 */
+:root[data-wbcc] .cr-voice-trigger.cr-voice-trigger--recording,
+:root[data-wbcc] .cr-voice-trigger.cr-voice-trigger--recording:hover,
+:root[data-wbcc] .cr-voice-trigger.cr-voice-trigger--recording:hover:not(:disabled) {
+  background-color: var(--wbcc-accent) !important;
+  color: #FFFDF8 !important;
+  border-radius: 50%;
+  filter: none !important;
+}
+:root[data-wbcc] .cr-voice-trigger.cr-voice-trigger--recording svg,
+:root[data-wbcc] .cr-voice-trigger.cr-voice-trigger--recording svg * {
+  color: #FFFDF8 !important;
+}
+:root[data-wbcc] .cr-input-container--voice-recording,
+:root[data-wbcc] .cr-input-container.cr-voice-recording {
+  --cr-voice-recording-bg: var(--wbcc-accent);
+  --cr-voice-recording-fg: #FFFDF8;
+  --cr-voice-glow-ring-base: var(--wbcc-accent);
+  --cr-voice-glow-arc: var(--wbcc-accent);
+  background-color: var(--wbcc-card) !important;
+  border-color: var(--wbcc-accent-line) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--wbcc-accent) 8%, transparent) !important;
+  caret-color: var(--wbcc-accent) !important;
+}
+:root[data-wbcc] .cr-input-container--voice-recording [data-slate-editor],
+:root[data-wbcc] .cr-voice-recording [data-slate-editor] {
+  caret-color: var(--wbcc-accent) !important;
+}
+:root[data-wbcc] .cr-voice-glow {
+  --cr-voice-glow-ring-base: var(--wbcc-accent);
+  --cr-voice-glow-arc: var(--wbcc-accent);
+}
+/* 录制时禁用发送钮退成低存在感暖沙底，不与陶红录音钮抢视觉 */
+:root[data-wbcc] .cr-input-container--voice-recording .cr-send-button:disabled,
+:root[data-wbcc] .cr-voice-recording .cr-send-button:disabled {
+  --wb-button-plain-fg: var(--wbcc-rule);
+  color: var(--wbcc-rule) !important;
+}
