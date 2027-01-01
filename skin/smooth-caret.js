@@ -53,11 +53,12 @@ window.__wbccSmoothCaret = (() => {
       caret-color: transparent !important;
     }
     #${OVERLAY_ID}[data-blink="1"] {
-      animation: wbccSmoothCaretBlink 1.06s ease-in-out infinite;
+      animation: wbccSmoothCaretBlink 1.24s infinite;
     }
     @keyframes wbccSmoothCaretBlink {
-      0%, 45% { opacity: 1; }
-      55%, 100% { opacity: 0.15; }
+      0% { opacity: 1; animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+      50% { opacity: 0.15; animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+      100% { opacity: 1; }
     }
   `;
   document.head.appendChild(styleEl);
