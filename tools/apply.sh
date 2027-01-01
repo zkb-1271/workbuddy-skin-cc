@@ -84,6 +84,7 @@ if [ "$MODE" = "cc" ]; then
   rm -f "$COMBINED"
   run_main "$SKIN/mode.js" || exit 1
   run_main "$SKIN/ime-smooth.js" || exit 1
+  run_main "$SKIN/smooth-caret.js" || exit 1
   run_main "$SKIN/credits.js" || exit 1
   run_main "$SKIN/resize.js" || exit 1
   run_main "$SKIN/hide.js" || exit 1

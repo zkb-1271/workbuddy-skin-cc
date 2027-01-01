@@ -9,6 +9,7 @@ try {
 const dshMods = [
   '__wbdsResize', '__wbdsHide', '__wbdsArchive', '__wbdsStatus', '__wbdsCredits',
   '__wbdsModeSync', '__wbdsTasks', '__wbdsSettings2', '__wbdsSwitch', '__wbdsImeSmooth',
+  '__wbdsSmoothCaret',
 ];
 for (const k of dshMods) {
   try { window[k]?.destroy?.(); } catch (e) { /* ignore */ }

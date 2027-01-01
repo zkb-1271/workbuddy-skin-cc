@@ -1195,6 +1195,8 @@
   font-size: 15.5px;
   line-height: 1.7;
   letter-spacing: 0.005em;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
 }
 :root[data-wbcc] .cr-user-message-editor .cr-input-editor-host,
 :root[data-wbcc] .cr-user-message-editor .cr-input-editor-host [contenteditable] {
@@ -1225,16 +1227,17 @@
   font-size: 12px;
   letter-spacing: 0.06em;
 }
-/* 助手正文：衬线排版 */
+/* 助手正文：衬线排版（与气泡/输入框统一 15.5px / 1.7；Georgia 数字开 lnum 等高 lining 数字，
+   避免 old-style 数字高低错落配宋体在日期时间串里显得字体错乱——2027-01-01 13:20 用户「字体问题出现了」） */
 :root[data-wbcc] .cr-markdown,
 :root[data-wbcc] .cr-text-block {
   font-family: var(--wbcc-font-serif);
   color: var(--wbcc-ink);
-  /* 2027-01-01：用户反馈「大字正常、小字太小」——原生 .cb-font-size-capped 会把 md 根字号压到 14px、
-     行内代码 12px；这里 !important 恒定 16px，行内代码 0.95em 跟随正文 */
-  font-size: 16px !important;
-  line-height: 1.8;
+  font-size: 15.5px !important;
+  line-height: 1.7;
   letter-spacing: 0.005em;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
 }
 /* 原生 .cr-markdown p{font-size:.875em} 把部分消息正文压到 14px（用户：小字太小）—— 恒 1em */
 :root[data-wbcc] .cr-markdown p,
@@ -1447,15 +1450,17 @@
 :root[data-wbcc] .cr-input-editor-host [data-slate-editor] p {
   font-family: var(--wbcc-font-serif);
   font-size: 15.5px;
-  line-height: 1.65;
+  line-height: 1.7;
   letter-spacing: 0.005em;
   color: var(--wbcc-ink);
   caret-color: var(--wbcc-accent);
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
 }
 :root[data-wbcc] .cr-input-editor-host [data-slate-placeholder] {
   font-family: var(--wbcc-font-serif);
   font-size: inherit;
-  line-height: 1.65;
+  line-height: 1.7;
   letter-spacing: inherit;
 }
 :root[data-wbcc] .conversation-input-area__disclaimer {
@@ -3172,7 +3177,7 @@
   content: "@ 添加上下文，/调用技能与指令";
   font-family: var(--wbcc-font-serif);
   font-size: 15.5px;
-  line-height: 1.65;
+  line-height: 1.7;
   letter-spacing: 0.005em;
 }
 :root[data-wbcc][data-wbcc-serif="off"] .cr-input-container [data-slate-placeholder]::after {

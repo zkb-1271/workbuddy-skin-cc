@@ -477,7 +477,7 @@ window.__wbccSettings = (() => {
       }
       const baseUrl = DSH_DIR.endsWith('/') ? DSH_DIR : DSH_DIR + '/';
       const css = await fetchText(baseUrl, 'skin/main.css');
-      const names = ['mode-sync.js', 'launch.js', 'ime-smooth.js', 'hide.js', 'resize.js', 'archive.js', 'status.js', 'avatar.js', 'credits.js', 'settings2.js'];
+      const names = ['mode-sync.js', 'launch.js', 'ime-smooth.js', 'smooth-caret.js', 'hide.js', 'resize.js', 'archive.js', 'status.js', 'avatar.js', 'credits.js', 'settings2.js'];
       const codes = await Promise.all(names.map(n => fetchText(baseUrl, 'skin/' + n)));
       const avLocal = await fetchText(baseUrl, 'skin/avatar.local.js', true);
 
