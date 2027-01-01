@@ -1663,12 +1663,13 @@
   width: fit-content;
   max-width: 100%;
 }
+/* 排队消息条的复制按钮工具条不要卡片边框/底色/阴影（2027-01-01 用户反馈「复制选项不要搞边框，很诡异」） */
 :root[data-wbcc] .cr-queue-guidance .cr-toolbar {
-  background-color: var(--wbcc-card);
-  border: 0.5px solid var(--wbcc-rule);
-  border-radius: 9px;
-  padding: 2px;
-  box-shadow: var(--wbcc-shadow-card);
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 4px 0 0 !important;
 }
 :root[data-wbcc] .cr-toolbar .cr-icon-button {
   color: var(--wbcc-ink-2);
