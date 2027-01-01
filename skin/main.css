@@ -1908,7 +1908,7 @@
   background-position: 0 52%, 48px 52%, 88px 52%, 150px 52%, 190px 52%;
 }
 :root[data-wbcc] #wbcc-settings .wbcc-set__h {
-  margin: 0 0 4px;
+  margin: 0 0 14px;
   font-family: var(--wbcc-font-serif);
   font-size: 26px;
   font-weight: 700;

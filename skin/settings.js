@@ -93,7 +93,6 @@ window.__wbccSettings = (() => {
   const pageGeneral = () => `
     ${ART}
     <h3 class="wbcc-set__h">通用</h3>
-    <p class="wbcc-set__sub">直接读写 WorkBuddy 自己的本地设置（与原生设置页同一份数据）；个别项可能要下次启动才完全生效。</p>
     <div class="wbcc-set__row">
       <div><div class="wbcc-set__label">提示音</div><div class="wbcc-set__hint">任务完成时是否播放提示音</div></div>
       <div class="wbcc-seg">
@@ -117,7 +116,6 @@ window.__wbccSettings = (() => {
     return `
     ${ART}
     <h3 class="wbcc-set__h">个人主页</h3>
-    <p class="wbcc-set__sub">登录态直接从 WorkBuddy 账号模块读取，只读展示。</p>
     <div class="wbcc-profile">
       ${p.avatarUrl ? `<img class="wbcc-profile__avatar" src="${esc(p.avatarUrl)}" alt="" referrerpolicy="no-referrer">` : '<span class="wbcc-profile__avatar wbcc-profile__avatar--ph"></span>'}
       <div>
@@ -139,7 +137,6 @@ window.__wbccSettings = (() => {
     return `
     ${ART}
     <h3 class="wbcc-set__h">套餐与积分</h3>
-    <p class="wbcc-set__sub">数据走 WorkBuddy 自己的计费接口，点击即刷新；失败时保留上次数字。</p>
     <div class="wbcc-cards">
       <div class="wbcc-card"><div class="wbcc-card__label">总积分</div><div class="wbcc-card__num">${fmt(d.total)}</div></div>
       <div class="wbcc-card"><div class="wbcc-card__label">今日消耗</div><div class="wbcc-card__num">${fmt(d.today)}</div></div>
@@ -173,7 +170,6 @@ window.__wbccSettings = (() => {
     return `
       ${ART}
       <h3 class="wbcc-set__h">外观</h3>
-      <p class="wbcc-set__sub">Paper &amp; Ink · 暖纸深墨 / 午夜双模式，跟随 WorkBuddy 的浅色 · 深色切换。</p>
       <div class="wbcc-set__row">
         <div><div class="wbcc-set__label">皮肤</div><div class="wbcc-set__hint">dsh 设置 → 外观 → 界面风格也可直接切换。</div></div>
         <div class="wbcc-seg"><button type="button" data-act="mode-cc" ${curMode() === 'cc' ? 'class="is-on"' : ''}>CC 皮肤</button><button type="button" data-act="mode-dsh" ${curMode() === 'dsh' ? 'class="is-on"' : ''}>dsh</button><button type="button" data-act="mode-native" ${curMode() !== 'cc' && curMode() !== 'dsh' ? 'class="is-on"' : ''}>原生</button></div>
@@ -203,7 +199,6 @@ window.__wbccSettings = (() => {
     return `
       ${ART}
       <h3 class="wbcc-set__h">对话流</h3>
-      <p class="wbcc-set__sub">对话页已去掉：免责声明、下一步建议、页脚小字、引用来源上方小字、吉祥物。其余版式项如下。</p>
       <div class="wbcc-set__row">
         <div><div class="wbcc-set__label">文件变更显示详情</div><div class="wbcc-set__hint">对话流里的文件改动默认展开细节</div></div>
         <button type="button" class="wbcc-switch ${on ? 'is-on' : ''}" role="switch" aria-checked="${on}" aria-label="文件变更显示详情" data-act="filechanges"><i></i></button>
@@ -220,7 +215,6 @@ window.__wbccSettings = (() => {
 
   const pageKeys = () => `
       <h3 class="wbcc-set__h">快捷键</h3>
-      <p class="wbcc-set__sub">WorkBuddy 原生快捷键不变，这里列出 CC 皮肤新增与实际可用的。</p>
       <div class="wbcc-set__row"><div class="wbcc-set__label">打开 / 关闭本设置页</div><div><span class="wbcc-kbd">⌘</span><span class="wbcc-kbd">⇧</span><span class="wbcc-kbd">,</span></div></div>
       <div class="wbcc-set__row"><div class="wbcc-set__label">打开 WorkBuddy 原生设置</div><div><span class="wbcc-kbd">⌘</span><span class="wbcc-kbd">,</span></div></div>
       <div class="wbcc-set__row"><div class="wbcc-set__label">收起 / 展开侧边栏</div><div><span class="wbcc-kbd">⌘</span><span class="wbcc-kbd">B</span></div></div>
@@ -237,7 +231,6 @@ window.__wbccSettings = (() => {
     return `
       ${ART}
       <h3 class="wbcc-set__h">模型</h3>
-      <p class="wbcc-set__sub">新建任务默认模型与思考偏好来自 WorkBuddy 本地设置，只读展示；完整模型列表与切换在原生设置 / 输入框右下角。</p>
       <div class="wbcc-set__row"><div class="wbcc-set__label">新建任务默认模型</div><div class="wbcc-set__hint" style="margin:0;font-family:var(--wbcc-font-mono);">${esc(model)}</div></div>
       <div class="wbcc-set__row"><div class="wbcc-set__label">思考强度</div><div class="wbcc-set__hint" style="margin:0;">${esc(nt.reasoningEffort || effort[model] || '—')}</div></div>
       <div class="wbcc-set__row"><div class="wbcc-set__label">深度思考</div><div class="wbcc-set__hint" style="margin:0;">${nt.isThinking || think[model] ? '开启' : '关闭'}</div></div>
@@ -259,7 +252,6 @@ window.__wbccSettings = (() => {
     return `
       ${ART}
       <h3 class="wbcc-set__h">数据管理</h3>
-      <p class="wbcc-set__sub">本机 localStorage 是 WorkBuddy 与皮肤的全部页面侧数据；这里只读统计 + 清理 CC 自己的缓存。</p>
       <div class="wbcc-cards">
         <div class="wbcc-card"><div class="wbcc-card__label">本地键总数</div><div class="wbcc-card__num">${keys}</div><div class="wbcc-set__hint">共 ${kb(bytes)}</div></div>
         <div class="wbcc-card"><div class="wbcc-card__label">CC 皮肤键</div><div class="wbcc-card__num">${ccKeys}</div><div class="wbcc-set__hint">共 ${kb(ccBytes)}</div></div>
@@ -271,7 +263,6 @@ window.__wbccSettings = (() => {
   const pageAbout = () => `
       ${ART}
       <h3 class="wbcc-set__h">关于</h3>
-      <p class="wbcc-set__sub">WorkBuddy CC 皮肤 · 运行时内存注入，不改任何官方文件。</p>
       <div class="wbcc-set__row"><div class="wbcc-set__label">视觉参照</div><div class="wbcc-set__hint" style="margin:0;">Paper &amp; Ink / Claude Warm（linyushuo0818/paper-and-ink-workspace, MIT）</div></div>
       <div class="wbcc-set__row"><div class="wbcc-set__label">混搭</div><div class="wbcc-set__hint" style="margin:0;">客户端暖纸底 + Claude Code 终端工具行（● / ✻ / ⎿）</div></div>
       <div class="wbcc-set__row">
@@ -312,11 +303,10 @@ window.__wbccSettings = (() => {
     help: ['获取帮助', '使用文档、反馈问题、更新日志与版本信息。'],
   };
   const pageNativeInfo = (k) => {
-    const [name, desc] = NATIVE_INFO[k] || ['设置', ''];
+    const [name] = NATIVE_INFO[k] || ['设置'];
     return `
       ${ART}
       <h3 class="wbcc-set__h">${name}</h3>
-      <p class="wbcc-set__sub">${desc}这一页依赖 WorkBuddy 内部通道，CC 不重复造控件；点下面的按钮直达原生页。</p>
       <div class="wbcc-set__row">
         <div><div class="wbcc-set__label">在 WorkBuddy 原生设置中打开「${name}」</div><div class="wbcc-set__hint">原生设置窗口以系统原生样式打开（不打皮肤），改完关掉即可。</div></div>
         <button type="button" class="wbcc-btn wbcc-btn--primary" data-act="native">打开原生设置 ⌘,</button>
