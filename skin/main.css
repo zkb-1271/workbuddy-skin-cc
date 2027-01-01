@@ -1195,16 +1195,16 @@
 :root[data-wbcc] .cr-self-bubble p,
 :root[data-wbcc] .cr-self-bubble li {
   font-family: var(--wbcc-font-serif);
-  font-size: 16.5px;
-  line-height: 1.75;
+  font-size: var(--wbcc-body-fs, 16px);
+  line-height: var(--wbcc-body-lh, 1.7);
   letter-spacing: 0.005em;
   font-variant-numeric: lining-nums;
 }
 :root[data-wbcc] .cr-user-message-editor .cr-input-editor-host,
 :root[data-wbcc] .cr-user-message-editor .cr-input-editor-host [contenteditable] {
   font-family: var(--wbcc-font-serif);
-  font-size: 16.5px;
-  line-height: 1.75;
+  font-size: var(--wbcc-body-fs, 16px);
+  line-height: var(--wbcc-body-lh, 1.7);
 }
 /* 引用条里的用户文本同样走衬线 */
 :root[data-wbcc] .cr-tag-message-quote,
@@ -1229,13 +1229,13 @@
   font-size: 12px;
   letter-spacing: 0.06em;
 }
-/* 助手正文：衬线排版（与气泡/输入框统一 16.5px / 1.75；西文/数字用 Times New Roman 等高 lining 数字） */
+/* 助手正文：衬线排版（与气泡/输入框统一字号/行高由 --wbcc-body-fs / --wbcc-body-lh 驱动（默认 16px / 1.7，外观页滑杆可调）；西文/数字用 Times New Roman 等高 lining 数字） */
 :root[data-wbcc] .cr-markdown,
 :root[data-wbcc] .cr-text-block {
   font-family: var(--wbcc-font-serif);
   color: var(--wbcc-ink);
-  font-size: 16.5px !important;
-  line-height: 1.75;
+  font-size: var(--wbcc-body-fs, 16px) !important;
+  line-height: var(--wbcc-body-lh, 1.7);
   letter-spacing: 0.005em;
   font-variant-numeric: lining-nums;
 }
@@ -1451,8 +1451,8 @@
 :root[data-wbcc] .cr-input-editor-host [contenteditable],
 :root[data-wbcc] .cr-input-editor-host [data-slate-editor] p {
   font-family: var(--wbcc-font-serif);
-  font-size: 16.5px;
-  line-height: 1.75;
+  font-size: var(--wbcc-body-fs, 16px);
+  line-height: var(--wbcc-body-lh, 1.7);
   letter-spacing: 0.005em;
   color: var(--wbcc-ink);
   caret-color: var(--wbcc-accent);
@@ -1461,7 +1461,7 @@
 :root[data-wbcc] .cr-input-editor-host [data-slate-placeholder] {
   font-family: var(--wbcc-font-serif);
   font-size: inherit;
-  line-height: 1.75;
+  line-height: var(--wbcc-body-lh, 1.7);
   letter-spacing: inherit;
 }
 :root[data-wbcc] .conversation-input-area__disclaimer {
@@ -2033,6 +2033,45 @@
 :root[data-wbcc] #wbcc-settings .wbcc-btn--primary:hover {
   background-color: var(--wbcc-accent-hover);
 }
+/* 外观页：字号 / 行距滑杆（CC 陶红圆钮 + 暖沙轨道） */
+:root[data-wbcc] #wbcc-settings .wbcc-typo-ctl {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+:root[data-wbcc] #wbcc-settings input[type="range"].wbcc-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 156px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--wbcc-rule);
+  outline: none;
+  cursor: pointer;
+  margin: 0;
+}
+:root[data-wbcc] #wbcc-settings input[type="range"].wbcc-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--wbcc-accent);
+  border: 2px solid var(--wbcc-card);
+  box-shadow: 0 0 0 1px var(--wbcc-accent-line, rgba(173,73,41,0.35));
+  transition: transform 120ms ease;
+}
+:root[data-wbcc] #wbcc-settings input[type="range"].wbcc-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+:root[data-wbcc] #wbcc-settings .wbcc-range-val {
+  min-width: 44px;
+  text-align: right;
+  font-family: var(--wbcc-font-ui);
+  font-size: 12.5px;
+  color: var(--wbcc-ink);
+  font-variant-numeric: tabular-nums;
+}
 :root[data-wbcc] #wbcc-settings .wbcc-cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2514,12 +2553,12 @@
   display: block;
   width: auto;
   font-family: var(--wbcc-font-serif);
-  font-size: 16.5px;
-  line-height: 1.75;
+  font-size: var(--wbcc-body-fs, 16px);
+  line-height: var(--wbcc-body-lh, 1.7);
 }
 :root[data-wbcc] .cr-queue-guidance .cr-self-bubble .conversation-queue-preview-text {
-  font-size: 16.5px;
-  line-height: 1.75;
+  font-size: var(--wbcc-body-fs, 16px);
+  line-height: var(--wbcc-body-lh, 1.7);
   color: var(--wbcc-ink);
 }
 
@@ -3178,8 +3217,8 @@
 :root[data-wbcc] .cr-input-container [data-slate-placeholder]::after {
   content: "@ 添加上下文，/调用技能与指令";
   font-family: var(--wbcc-font-serif);
-  font-size: 16.5px;
-  line-height: 1.75;
+  font-size: var(--wbcc-body-fs, 16px);
+  line-height: var(--wbcc-body-lh, 1.7);
   letter-spacing: 0.005em;
 }
 :root[data-wbcc][data-wbcc-serif="off"] .cr-input-container [data-slate-placeholder]::after {

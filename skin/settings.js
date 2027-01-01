@@ -55,6 +55,25 @@ window.__wbccSettings = (() => {
     else root.setAttribute('data-wbcc-serif', 'off');
   };
 
+  /* 正文字号 / 行间距：外观页滑杆实时调，localStorage 持久化（键 wbcc.body.fs / wbcc.body.lh） */
+  const TYPO_DEFAULT_FS = 16, TYPO_DEFAULT_LH = 1.7;
+  const readFs = () => {
+    const v = parseFloat(lsGet('wbcc.body.fs', String(TYPO_DEFAULT_FS)));
+    return isNaN(v) ? TYPO_DEFAULT_FS : Math.min(20, Math.max(13.5, Math.round(v * 2) / 2));
+  };
+  const readLh = () => {
+    const v = parseFloat(lsGet('wbcc.body.lh', String(TYPO_DEFAULT_LH)));
+    return isNaN(v) ? TYPO_DEFAULT_LH : Math.min(2, Math.max(1.4, Math.round(v * 20) / 20));
+  };
+  const applyTypography = (fs, lh) => {
+    const nextFs = fs !== undefined ? fs : readFs();
+    const nextLh = lh !== undefined ? lh : readLh();
+    if (fs !== undefined) lsSet('wbcc.body.fs', String(nextFs));
+    if (lh !== undefined) lsSet('wbcc.body.lh', String(nextLh));
+    root.style.setProperty('--wbcc-body-fs', nextFs + 'px');
+    root.style.setProperty('--wbcc-body-lh', String(nextLh));
+  };
+
   const creditsData = () => {
     let d = window.__wbccCreditsData;
     if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { d = null; } }
@@ -177,6 +196,21 @@ window.__wbccSettings = (() => {
       <div class="wbcc-set__row">
         <div><div class="wbcc-set__label">回复正文用衬线</div><div class="wbcc-set__hint">关掉后正文与输入框改用无衬线，大标题仍为衬线。</div></div>
         <button type="button" class="wbcc-switch ${serif ? 'is-on' : ''}" role="switch" aria-checked="${serif}" aria-label="回复正文用衬线" data-act="serif"><i></i></button>
+      </div>
+      <div class="wbcc-set__row">
+        <div><div class="wbcc-set__label">正文字号</div><div class="wbcc-set__hint">回复正文、用户气泡与输入框的字号（13.5–20px，默认 16px），拖动即时生效。</div></div>
+        <div class="wbcc-typo-ctl">
+          <input type="range" class="wbcc-range" min="13.5" max="20" step="0.5" value="${readFs()}" data-typo="fs" aria-label="正文字号">
+          <span class="wbcc-range-val" data-typo-val="fs">${readFs()}px</span>
+        </div>
+      </div>
+      <div class="wbcc-set__row">
+        <div><div class="wbcc-set__label">行间距</div><div class="wbcc-set__hint">正文的行高倍数（1.40–2.00，默认 1.70）。点右侧「默认」字号与行距一起恢复。</div></div>
+        <div class="wbcc-typo-ctl">
+          <input type="range" class="wbcc-range" min="1.4" max="2" step="0.05" value="${readLh()}" data-typo="lh" aria-label="行间距">
+          <span class="wbcc-range-val" data-typo-val="lh">${readLh().toFixed(2)}</span>
+          <button type="button" class="wbcc-btn" data-act="typo-reset">默认</button>
+        </div>
       </div>
       <div class="wbcc-set__row">
         <div><div class="wbcc-set__label">侧栏积分条</div><div class="wbcc-set__hint">侧栏底部常驻「总积分 / 今日消耗」，点数字可静默刷新。</div></div>
@@ -374,6 +408,23 @@ window.__wbccSettings = (() => {
     el.onclick = onClick; /* 事件代理：整个弹层只绑一次（覆盖赋值幂等） */
   };
 
+  const onInput = (e) => {
+    const t = e.target;
+    if (!t || !t.getAttribute) return;
+    const kind = t.getAttribute('data-typo');
+    if (kind === 'fs') {
+      const fs = Math.min(20, Math.max(13.5, parseFloat(t.value) || TYPO_DEFAULT_FS));
+      applyTypography(fs, undefined);
+      const lbl = document.querySelector('#wbcc-settings [data-typo-val="fs"]');
+      if (lbl) lbl.textContent = fs + 'px';
+    } else if (kind === 'lh') {
+      const lh = Math.min(2, Math.max(1.4, parseFloat(t.value) || TYPO_DEFAULT_LH));
+      applyTypography(undefined, lh);
+      const lbl = document.querySelector('#wbcc-settings [data-typo-val="lh"]');
+      if (lbl) lbl.textContent = lh.toFixed(2);
+    }
+  };
+
   const onKey = (e) => {
     if ((e.metaKey || e.ctrlKey) && e.shiftKey && (e.key === ',' || e.code === 'Comma')) { e.preventDefault(); toggle(); return; }
     if (e.key === 'Escape' && open) { e.preventDefault(); close(); }
@@ -392,6 +443,7 @@ window.__wbccSettings = (() => {
     if (act === 'mode-native') { switchSkin('native'); return; }
     if (act === 'mode-cc') { lsSet('wbcc.skin.mode', 'cc'); try { window.__wbccMode?.setMode?.('cc'); } catch (err) {} render(); return; }
     if (act === 'serif') { lsSet('wbcc.body.serif', lsGet('wbcc.body.serif', '1') !== '0' ? '0' : '1'); applySerif(); render(); return; }
+    if (act === 'typo-reset') { applyTypography(TYPO_DEFAULT_FS, TYPO_DEFAULT_LH); render(); return; }
     if (act === 'credits-toggle') { lsSet('wbcc.credits.visible', lsGet('wbcc.credits.visible', '1') !== '0' ? '0' : '1'); try { window.__wbccCredits?.render?.(); } catch (err) {} render(); return; }
     if (act === 'width-reset') { try { window.__wbccResize?.reset?.(); } catch (err) {} render(); return; }
     if (act === 'credits-refresh') { try { window.__wbccCredits?.refresh?.(); } catch (err) {} setTimeout(render, 900); return; }
@@ -455,6 +507,9 @@ window.__wbccSettings = (() => {
     document.querySelectorAll('[data-wbcc-hide]').forEach(el => el.removeAttribute('data-wbcc-hide'));
     document.documentElement.removeAttribute('data-wbcc');
     document.documentElement.removeAttribute('data-wbcc-serif');
+    document.documentElement.style.removeProperty('--wbcc-body-fs');
+    document.documentElement.style.removeProperty('--wbcc-body-lh');
+    document.removeEventListener('input', onInput, true);
     document.body?.classList.remove('wbcc-resizing');
   };
   let switchingSkin = false;
@@ -505,7 +560,9 @@ window.__wbccSettings = (() => {
   };
 
   applySerif();
+  applyTypography();
   document.addEventListener('keydown', onKey, true);
+  document.addEventListener('input', onInput, true);
 
   return {
     open: openFn,
@@ -514,8 +571,11 @@ window.__wbccSettings = (() => {
     get isOpen() { return open; },
     destroy() {
       document.removeEventListener('keydown', onKey, true);
+      document.removeEventListener('input', onInput, true);
       document.getElementById(ID)?.remove();
       root.removeAttribute('data-wbcc-serif');
+      root.style.removeProperty('--wbcc-body-fs');
+      root.style.removeProperty('--wbcc-body-lh');
       open = false;
     },
   };
