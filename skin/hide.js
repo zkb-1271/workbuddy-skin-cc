@@ -168,6 +168,14 @@ window.__wbccHide = (() => {
         } catch (e) { /* ignore */ }
       }
     }
+
+    /* 输入框提示语只保留「@ 添加上下文，/调用技能与指令」这一段（用户截图指定），裁掉「今天帮你做些什么？」等前缀。
+       幂等：只在找到「@ 添加上下文」且前面还有字时改写一次；重写后触发一次 childList 回调，下轮 idx=0 不再改，不死循环。 */
+    for (const ph of document.querySelectorAll('[data-slate-placeholder]')) {
+      const t = ph.textContent || '';
+      const idx = t.indexOf('@ 添加上下文');
+      if (idx > 0) ph.textContent = t.slice(idx);
+    }
   };
 
   let homeMeasureCtx = null;
@@ -180,7 +188,7 @@ window.__wbccHide = (() => {
   apply();
 
   const obs = new MutationObserver(schedule);
-  obs.observe(document.body, { childList: true, subtree: true });
+  obs.observe(document.body, { childList: true, characterData: true, subtree: true });
   const interval = setInterval(apply, 2000);
 
   /* 排队面板：发出一条消息后 native 不重置滚动，第一条会被裁成一条缝（用户截图实锤）。
