@@ -1440,12 +1440,23 @@
   border-color: var(--wbcc-accent-line);
   box-shadow: 0 0 0 3px var(--wbcc-accent-soft), var(--wbcc-shadow-card);
 }
+/* 输入框正文与已发送气泡 / 排队气泡 / 助手正文统一走衬线（用户：「这个字体没有全局生效，这么多差异」——
+   之前输入框是无衬线 14px、发出去变衬线 15.5px）。底部工具栏按钮等 UI 控件仍用无衬线。 */
 :root[data-wbcc] .cr-input-editor-host,
-:root[data-wbcc] .cr-input-editor-host [contenteditable] {
-  font-family: var(--wbcc-font-ui);
-  font-size: 14px;
+:root[data-wbcc] .cr-input-editor-host [contenteditable],
+:root[data-wbcc] .cr-input-editor-host [data-slate-editor] p {
+  font-family: var(--wbcc-font-serif);
+  font-size: 15.5px;
+  line-height: 1.65;
+  letter-spacing: 0.005em;
   color: var(--wbcc-ink);
   caret-color: var(--wbcc-accent);
+}
+:root[data-wbcc] .cr-input-editor-host [data-slate-placeholder] {
+  font-family: var(--wbcc-font-serif);
+  font-size: inherit;
+  line-height: 1.65;
+  letter-spacing: inherit;
 }
 :root[data-wbcc] .conversation-input-area__disclaimer {
   color: var(--wbcc-ink-4);
@@ -1768,7 +1779,14 @@
 :root[data-wbcc][data-wbcc-serif="off"] .cr-user-message-editor .cr-input-editor-host,
 :root[data-wbcc][data-wbcc-serif="off"] .cr-user-message-editor .cr-input-editor-host [contenteditable],
 :root[data-wbcc][data-wbcc-serif="off"] .cr-tag-message-quote,
-:root[data-wbcc][data-wbcc-serif="off"] .cr-tag-message-quote * {
+:root[data-wbcc][data-wbcc-serif="off"] .cr-tag-message-quote *,
+:root[data-wbcc][data-wbcc-serif="off"] .cr-input-editor-host,
+:root[data-wbcc][data-wbcc-serif="off"] .cr-input-editor-host [contenteditable],
+:root[data-wbcc][data-wbcc-serif="off"] .cr-input-editor-host [data-slate-editor] p,
+:root[data-wbcc][data-wbcc-serif="off"] .cr-input-editor-host [data-slate-placeholder],
+:root[data-wbcc][data-wbcc-serif="off"] .conversation-queue-preview-text,
+:root[data-wbcc][data-wbcc-serif="off"] .cr-queue-guidance .cr-self-bubble > .content,
+:root[data-wbcc][data-wbcc-serif="off"] .cr-queue-guidance .cr-self-bubble .conversation-queue-preview-text {
   font-family: var(--wbcc-font-ui);
 }
 :root[data-wbcc][data-wbcc-serif="off"] .cr-markdown h1,
@@ -3058,4 +3076,54 @@
 :root[data-wbcc] .cr-voice-recording .cr-send-button:disabled {
   --wb-button-plain-fg: var(--wbcc-rule);
   color: var(--wbcc-rule) !important;
+}
+
+/* ============ 23. 状态行 / 工具行 / 积分小字字号字体统一（用户：「几个字体 大小不统一」） ============
+   之前实况：「已处理 1m1s」12px Sans，「等待模型响应」在 streaming footer 里 13px，
+   「已消耗 6.73」被原生 _container_108sq_2 设成 15px（行高 26px），process-row header 也是 15px，
+   导致同一屏里三四个字号。统一：所有过程状态/耗时/流式状态/积分提示 = 12px UI 字体、18px 行高、弱墨色；
+   命令/工具行标题统一 12px 等宽字体，容器不再继承原生 15px。 */
+:root[data-wbcc] .cr-agent__processing-status,
+:root[data-wbcc] .cr-agent__completion-status,
+:root[data-wbcc] .conversation-streaming-footer,
+:root[data-wbcc] .cb-credit-usage-text,
+:root[data-wbcc] .cb-credit-usage-text--feedback {
+  font-family: var(--wbcc-font-ui) !important;
+  font-size: 12px !important;
+  line-height: 18px !important;
+}
+:root[data-wbcc] .conversation-streaming-footer span,
+:root[data-wbcc] .conversation-streaming-footer div {
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+/* 积分组件内部盒子统一跟随 12px 行高，数值用等宽数字 */
+:root[data-wbcc] .cb-credit-usage-text [class*="_creditBox_"],
+:root[data-wbcc] .cb-credit-usage-text [class*="_prefix_"],
+:root[data-wbcc] .cb-credit-usage-text [class*="_value_"],
+:root[data-wbcc] .cb-credit-usage-text span {
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+:root[data-wbcc] .cb-credit-usage-text [class*="_value_"] {
+  font-family: var(--wbcc-font-mono) !important;
+}
+:root[data-wbcc] .cb-credit-usage-text svg {
+  width: 12px !important;
+  height: 12px !important;
+}
+/* 工具 / 过程折叠行：容器与标题统一 12px，避免 header 原生 15px 漏到非标题文本 */
+:root[data-wbcc] .cr-process-row,
+:root[data-wbcc] .cr-process-row > .cr-collapse-header,
+:root[data-wbcc] .cr-collapse-header.cr-process-row {
+  font-size: 12px !important;
+}
+:root[data-wbcc] .cr-collapse__title,
+:root[data-wbcc] .cr-process-row .cr-collapse__title {
+  font-size: 12px !important;
+  line-height: 18px !important;
+}
+/* 历史提问悬浮导航的测量 sizer：与显示项同字体，避免量宽偏差 + 字体审计干净 */
+:root[data-wbcc] .conversation-history-navigation__sizer {
+  font-family: var(--wbcc-font-ui) !important;
 }

@@ -175,7 +175,7 @@ window.__wbccSettings = (() => {
         <div class="wbcc-seg"><button type="button" data-act="mode-cc" ${curMode() === 'cc' ? 'class="is-on"' : ''}>CC 皮肤</button><button type="button" data-act="mode-dsh" ${curMode() === 'dsh' ? 'class="is-on"' : ''}>dsh</button><button type="button" data-act="mode-native" ${curMode() !== 'cc' && curMode() !== 'dsh' ? 'class="is-on"' : ''}>原生</button></div>
       </div>
       <div class="wbcc-set__row">
-        <div><div class="wbcc-set__label">回复正文用衬线</div><div class="wbcc-set__hint">关掉后正文改用无衬线（PingFang SC），大标题仍为衬线。</div></div>
+        <div><div class="wbcc-set__label">回复正文用衬线</div><div class="wbcc-set__hint">关掉后正文与输入框改用无衬线，大标题仍为衬线。</div></div>
         <button type="button" class="wbcc-switch ${serif ? 'is-on' : ''}" role="switch" aria-checked="${serif}" aria-label="回复正文用衬线" data-act="serif"><i></i></button>
       </div>
       <div class="wbcc-set__row">
