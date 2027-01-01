@@ -2918,3 +2918,97 @@
   background-color: var(--wbcc-card) !important;
   color: var(--wbcc-ink) !important;
 }
+
+/* ============ 21. 会话行悬停两段式归档（skin/archive.js，移植自 dsh 交互） ============
+   悬停行 → 右侧归档图标 → 点一下变陶红「确认」药丸 → 再点才真正归档（4s 超时 / 点别处 / Esc 取消）。
+   其它会话操作走 WorkBuddy 原生右键菜单；原生「更多」按钮与时间位让位给归档图标。 */
+:root[data-wbcc] .conversation-item .agent-card-more-button {
+  display: none !important;
+}
+:root[data-wbcc] .conversation-item > .wbcc-arc {
+  position: absolute;
+  right: 8px; /* 24px 宽中心 = 距右 20px，与工作齿轮（right:12 + 16/2）中心完全重合 */
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background-color: transparent;
+  color: var(--wbcc-ink-3);
+  font-family: var(--wbcc-font-ui);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+:root[data-wbcc] .conversation-item:hover > .wbcc-arc {
+  opacity: 1;
+  pointer-events: auto;
+}
+:root[data-wbcc] .conversation-item > .wbcc-arc:hover {
+  background-color: color-mix(in srgb, var(--wbcc-accent) 12%, transparent);
+  color: var(--wbcc-accent);
+}
+:root[data-wbcc] .wbcc-arc svg {
+  display: block;
+  pointer-events: none;
+}
+/* 确认态：实心陶红小药丸，即使鼠标略微移开也保持可见可点 */
+:root[data-wbcc] .conversation-item > .wbcc-arc.wbcc-arc--confirm,
+:root[data-wbcc] .conversation-item > .wbcc-arc.wbcc-arc--confirm:hover {
+  width: auto;
+  height: 22px;
+  padding: 0 10px;
+  background-color: var(--wbcc-accent);
+  color: #FFFDF8;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 1;
+  pointer-events: auto;
+  box-shadow: 0 1px 3px rgba(62, 42, 30, 0.16);
+}
+:root[data-wbcc].dark .conversation-item > .wbcc-arc.wbcc-arc--confirm,
+:root[data-wbcc].dark .conversation-item > .wbcc-arc.wbcc-arc--confirm:hover {
+  background-color: var(--wbcc-accent);
+  color: #2A1E16;
+}
+/* 确认态悬停时仍停在药丸上，不闪图标 */
+:root[data-wbcc] .conversation-item > .wbcc-arc.wbcc-arc--confirm:hover {
+  filter: brightness(0.95);
+}
+/* 悬停/确认时给标题右侧让位，避免文字压到图标 */
+:root[data-wbcc] .conversation-item:hover .cb-agent-card,
+:root[data-wbcc] .conversation-item:has(> .wbcc-arc--confirm) .cb-agent-card {
+  padding-right: 38px;
+}
+/* 归档后立即收起行，等原生列表过滤接管；分组下会话全归档则连组头一起收起 */
+:root[data-wbcc] .conversation-item[data-wbcc-archived] {
+  display: none !important;
+}
+:root[data-wbcc] .collapsible-section[data-wbcc-empty="1"] {
+  display: none !important;
+}
+/* 失败提示 Toast：暖纸卡 + 墨字 + 细线（不用黑块） */
+:root[data-wbcc] #wbcc-archive-toast {
+  position: fixed;
+  left: 316px;
+  bottom: 20px;
+  z-index: 2147483000;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background-color: var(--wbcc-card);
+  color: var(--wbcc-ink);
+  border: 1px solid var(--wbcc-rule);
+  box-shadow: var(--wbcc-shadow-pop);
+  font: 500 12.5px/1.4 var(--wbcc-font-ui);
+  pointer-events: none;
+}

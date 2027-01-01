@@ -87,6 +87,7 @@ if [ "$MODE" = "cc" ]; then
   run_main "$SKIN/resize.js" || exit 1
   run_main "$SKIN/hide.js" || exit 1
   run_main "$SKIN/status.js" || exit 1
+  run_main "$SKIN/archive.js" || exit 1
   run_main "$SKIN/settings.js" || exit 1
   # 告诉页内设置页 dsh 皮肤所在目录（本机实际路径写进 localStorage，避免代码里写死 /Users/...）
   DSH_DIR_CAND="${DSH_PROJ:-}"
