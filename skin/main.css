@@ -71,7 +71,10 @@
 
   /* 字体（本机没有 Anthropic 专有字体，按参考仓库原回退链） */
   --wbcc-font-ui: "Anthropic Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
-  --wbcc-font-serif: "Anthropic Serif", Georgia, "Times New Roman", "Songti SC", "STSong", serif;
+  /* 注意：Georgia 默认且强制旧式比例数字（0/1/2 矮小、3/4/5/7/9 下伸、6/8 上凸，且 1 窄 0 宽），
+     Chromium 下 font-feature-settings:"lnum" 1 对它实测无效；会导致日期时间串数字不在同一基线/高度上跳。
+     故 Georgia 前放 Times New Roman（所有数字等高 0.5em 等宽对齐基线），Georgia 不再进入 Latin 数字回退链（2027-01-01）。 */
+  --wbcc-font-serif: "Anthropic Serif", "Times New Roman", "Songti SC", "STSong", serif;
   --wbcc-font-mono: "SF Mono", "SFMono-Regular", ui-monospace, "JetBrains Mono", Menlo, Monaco, "PingFang SC", monospace;
 
   --wbcc-r-sm: 6px;
@@ -1227,8 +1230,7 @@
   font-size: 12px;
   letter-spacing: 0.06em;
 }
-/* 助手正文：衬线排版（与气泡/输入框统一 15.5px / 1.7；Georgia 数字开 lnum 等高 lining 数字，
-   避免 old-style 数字高低错落配宋体在日期时间串里显得字体错乱——2027-01-01 13:20 用户「字体问题出现了」） */
+/* 助手正文：衬线排版（与气泡/输入框统一 15.5px / 1.7；西文/数字用 Times New Roman 等高 lining 数字，Georgia 旧式数字下伸问题已规避） */
 :root[data-wbcc] .cr-markdown,
 :root[data-wbcc] .cr-text-block {
   font-family: var(--wbcc-font-serif);

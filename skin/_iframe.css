@@ -16,7 +16,7 @@
   --wb-border-default: #DBCCB8 !important;
   --wb-border-weak: #E7DBC7 !important;
   --wb-border-strong: #C9BCA6 !important;
-  --wb-font-family: "Anthropic Serif", Georgia, "Times New Roman", "Songti SC", "STSong", serif !important;
+  --wb-font-family: "Anthropic Serif", "Times New Roman", "Songti SC", "STSong", serif !important;
 }
 :root[data-wbcc]:not(.dark),
 :root[data-wbcc]:not(.dark) body {
@@ -37,7 +37,7 @@
 :root[data-wbcc]:not(.dark) #markdown-guest-root {
   background-color: #F7F1E5 !important;
   color: #3E2A1E !important;
-  font-family: "Anthropic Serif", Georgia, "Times New Roman", "Songti SC", "STSong", serif !important;
+  font-family: "Anthropic Serif", "Times New Roman", "Songti SC", "STSong", serif !important;
 }
 
 /* ======================================================================
