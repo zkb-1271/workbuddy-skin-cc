@@ -88,7 +88,7 @@ window.__wbccSettings = (() => {
   const tabOn = (k, cur) => (k in cur ? !!cur[k] : !!TAB_DEFAULT[k]);
 
   /* ---------- 页面模板 ---------- */
-  const ART = '<div class="wbcc-set__art"></div>';
+  const ART = ''; // 用户明确「这里没必要出现五个漂亮图案」（2027-01-01）：设置页顶部不再放五枚插图（首页插图保留）
 
   const pageGeneral = () => `
     ${ART}

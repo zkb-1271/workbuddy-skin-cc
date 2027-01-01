@@ -1898,15 +1898,6 @@
   background-color: var(--wbcc-hover);
   color: var(--wbcc-ink);
 }
-:root[data-wbcc] #wbcc-settings .wbcc-set__art {
-  width: 232px;
-  height: 44px;
-  margin-bottom: 14px;
-  background-image: var(--wbcc-art-planet), var(--wbcc-art-spiral), var(--wbcc-art-book), var(--wbcc-art-sail), var(--wbcc-art-bulb);
-  background-repeat: no-repeat;
-  background-size: auto 40px;
-  background-position: 0 52%, 48px 52%, 88px 52%, 150px 52%, 190px 52%;
-}
 :root[data-wbcc] #wbcc-settings .wbcc-set__h {
   margin: 0 0 14px;
   font-family: var(--wbcc-font-serif);
