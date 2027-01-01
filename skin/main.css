@@ -3265,6 +3265,15 @@
   display: flex !important;
   padding-bottom: 0 !important;
 }
+/* 原生 data-detached 是按「.conversation-input__box 顶边相对 input-stack 顶边下移 >1px」自动加的：
+   overlay 回到文档流后 stack 顶=胶囊顶，这个条件恒为 true，原生 detached 规则（选择器权重 0,4,0 高于 §18 的 0,3,0）
+   会把排队条改成四角 16px 圆角 + 底部 8px 内边距的独立悬浮胶囊，与输入卡脱开（2027-01-01 16:41 用户：插话条之前是紧贴的）。
+   这里强制压回 §18 的贴边一体化造型：只留顶部圆角、零内边距、底边与输入卡顶边无缝。 */
+:root[data-wbcc] .conversation-input-area__prompt-queue-overlay[data-detached="true"] .conversation-queue-panel .conversation-message-queue {
+  border-radius: 16px 16px 0 0 !important;
+  bottom: 0 !important;
+  padding: 0 !important;
+}
 /* 只有「无排队条」的胶囊态才不画跨交界竖线、输入卡恢复 24px 大圆角；
    有排队条时保持 §18 的「排队条贴住输入卡顶边 + 12px 小圆角 + 竖线桥接」一体化造型 */
 :root[data-wbcc] .conversation-input-area__input-stack:has(.conversation-input-area__status-chips):not(:has(.conversation-message-queue))::after {
