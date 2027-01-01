@@ -3036,8 +3036,14 @@
   --cr-voice-glow-arc: var(--wbcc-accent);
   background-color: var(--wbcc-card) !important;
   border-color: var(--wbcc-accent-line) !important;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--wbcc-accent) 8%, transparent) !important;
+  /* 不再额外加 box-shadow 光环，也不显示原生 SVG .cr-voice-glow 外环：
+     原生外环 rx=24.5px 与卡片 14px 圆角不一致，加上 box-shadow 扩散又变成 17px，
+     三套不同圆角的圆角矩形叠在一起导致「圆角矩形不对齐」。只留卡片自身的 1px 圆角边框 */
+  box-shadow: none !important;
   caret-color: var(--wbcc-accent) !important;
+}
+:root[data-wbcc] .cr-voice-glow {
+  display: none !important;
 }
 :root[data-wbcc] .cr-input-container--voice-recording [data-slate-editor],
 :root[data-wbcc] .cr-voice-recording [data-slate-editor] {
