@@ -88,6 +88,7 @@ if [ "$MODE" = "cc" ]; then
   run_main "$SKIN/credits.js" || exit 1
   run_main "$SKIN/resize.js" || exit 1
   run_main "$SKIN/hide.js" || exit 1
+  run_main "$SKIN/work-status.js" || exit 1
   run_main "$SKIN/status.js" || exit 1
   run_main "$SKIN/archive.js" || exit 1
   run_main "$SKIN/settings.js" || exit 1
