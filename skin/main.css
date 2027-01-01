@@ -3169,6 +3169,21 @@
   font-size: 12px !important;
   line-height: 18px !important;
 }
+/* 取消 / 中断提示（用户已取消 / 任务被中断）：从原生 15px/20px 并入状态行 12px 体系
+   ——此前夹在 12px 的「已取消 2m56s ›」过程行与 12px「已消耗」底栏之间，字号大一号显得很突兀（2027-01-01 用户：奇怪排版） */
+:root[data-wbcc] .cr-cancelled-indicator,
+:root[data-wbcc] .cb-user-cancelled-indicator,
+:root[data-wbcc] [class*="_cancelledIndicator_"] {
+  font-family: var(--wbcc-font-ui) !important;
+  font-size: 12px !important;
+  line-height: 18px !important;
+  color: var(--wbcc-ink-3) !important;
+}
+/* 紧跟取消提示的底栏收紧原生 12px 顶部内边距，使三行状态垂直节奏一致 */
+:root[data-wbcc] .cr-agent__content:has(> .cr-cancelled-indicator) + div .conversation-finished-footer__feedback,
+:root[data-wbcc] .cr-agent__content:has(> .cr-cancelled-indicator) + div [class*="_assistantFeedback_"] {
+  padding-top: 6px !important;
+}
 /* 历史提问悬浮导航的测量 sizer：与显示项同字体，避免量宽偏差 + 字体审计干净 */
 :root[data-wbcc] .conversation-history-navigation__sizer {
   font-family: var(--wbcc-font-ui) !important;
