@@ -105,8 +105,10 @@ if [ "$MODE" = "cc" ]; then
     echo "→ 设置窗口：补 CC 主题卡"
     CDP_APP=settings node cdp.mjs run "$SKIN/switch.js" >/dev/null 2>&1 || true
   fi
-  # 文档预览 iframe（markdown-shared-guest / sc-editor）是 OOPIF，主文档 CSS 进不去，单独注入
+  # 文档/图片预览 iframe（markdown-shared-guest / miora-viewer）是 OOPIF，主文档 CSS 进不去：
+  # 先立即注入一次保证当下生效，再拉起持续 watcher，后续新开预览 iframe 自动补注入（切原生/dsh 自动退出）
   node "$TOOLS/iframe-css.mjs" 2>&1 | tail -1 || true
+  node "$TOOLS/iframe-watch.mjs" 2>&1 || true
   echo "✔ CC 皮肤已注入（data-wbcc 生效中）"
 else
   echo "→ 切回纯原生（只清理 CC，不改动 dsh 模块）"
@@ -120,6 +122,7 @@ else
     return 'native';
   })()"
   CDP_APP=main node cdp.mjs eval "$CLEAN" >/dev/null || exit 1
+  node "$TOOLS/iframe-watch.mjs" --stop >/dev/null 2>&1 || true
   node "$TOOLS/iframe-css.mjs" --remove >/dev/null 2>&1 || true
   echo "✔ 已切回原生（样式标签仍在 DOM 但已全部失活；彻底清理请跑 restore.sh）"
 fi

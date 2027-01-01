@@ -18,10 +18,15 @@
   --wb-border-strong: #C9BCA6 !important;
   --wb-font-family: "Anthropic Serif", Georgia, "Times New Roman", "Songti SC", "STSong", serif !important;
 }
-:root[data-wbcc]:not(.dark) html,
+:root[data-wbcc]:not(.dark),
 :root[data-wbcc]:not(.dark) body {
   background-color: #F7F1E5 !important;
   color: #3E2A1E !important;
+}
+:root[data-wbcc].dark,
+:root[data-wbcc].dark body {
+  background-color: #2A1E16 !important;
+  color: #F7F1E5 !important;
 }
 :root[data-wbcc]:not(.dark) .sc-editor,
 :root[data-wbcc]:not(.dark) .sc-editor-content,

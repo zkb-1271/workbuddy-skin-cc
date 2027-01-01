@@ -937,14 +937,28 @@
   vertical-align: 1px;
 }
 
-/* 分组题注：小号字距 caption + 小插图（最近=帆船，分组=纸卷） */
+/* 题注行：高度 32px + 上下对称 0 padding + margin 撑开上方间距 → 图标/文字/箭头严格垂直居中
+   （此前 padding:14px 12px 5px 导致内容比行中心偏低 4.5px，用户报「他们不居中」） */
 :root[data-wbcc] .conversation-section-label {
   position: static;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 32px;
+  min-height: 32px;
+  margin: 10px 0 0;
+  padding: 0 12px;
+  line-height: 20px;
   background-color: var(--wbcc-sidebar);
   color: var(--wbcc-ink-3);
-  padding: 14px 12px 5px;
   border-radius: 8px;
   gap: 6px;
+}
+/* 「…」筛选入口只提供「隐藏其他分区的任务」一项，用户明确不要（「这个不需要这个选项」）：
+   连 filter 与包裹它的空 action-slot 一起隐藏，避免留下 6px 空 gap；分组「+」「紧凑」按钮保留。 */
+:root[data-wbcc] .conversation-section-label .conversation-section-filter,
+:root[data-wbcc] .conversation-section-label .conversation-section-action-slot:has(.conversation-section-filter) {
+  display: none !important;
 }
 :root[data-wbcc] .conversation-section-label-text {
   font-size: 11px;

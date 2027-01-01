@@ -8,6 +8,9 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT/tools" || exit 1
 
+# 停掉 iframe 持续注入 worker（防它稍后重跑补样式）
+node iframe-watch.mjs --stop >/dev/null 2>&1 || true
+
 PORT="${CDP_PORT:-9222}"
 export CDP_PORT="$PORT"
 if ! curl -s -m 2 "http://127.0.0.1:$PORT/json/version" >/dev/null 2>&1; then
@@ -42,4 +45,5 @@ if CDP_APP=settings node cdp.mjs eval "1" >/dev/null 2>&1; then
   echo "→ 设置窗口"
   CDP_APP=settings node cdp.mjs eval "$CLEAN" >/dev/null 2>&1 && echo "   已清理 CC"
 fi
+node iframe-css.mjs --remove >/dev/null 2>&1 || true
 echo "✔ CC 已完全移除（无样式、无 CC DOM、无 CC 监听残留）"

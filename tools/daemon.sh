@@ -124,6 +124,9 @@ health_check() {
   if [ "$hattr" != "1" ] || [ "$hcss" != "1" ]; then
     log "健康检查：CC 皮肤不完整（attr=$hattr css=$hcss），重新注入"
     rm -f "$STATE/signature"
+  else
+    # CC 样式完整时也顺手给新出现的文档/图片预览 OOPIF 补 iframe CSS（幂等、内容相同不重写）
+    run_to 10 node "$PROJ/tools/iframe-css.mjs" >/dev/null 2>&1 || true
   fi
 
   # 设置窗口 CC 卡补挂（窗口刚开 React 尚未渲染网格，首次注入常落空）

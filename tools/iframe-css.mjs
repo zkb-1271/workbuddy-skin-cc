@@ -36,7 +36,7 @@ for (const t of frames) {
       if (html) html.setAttribute('data-wbcc', 'frame');
       let s = document.getElementById(${JSON.stringify(STYLE_ID)});
       if (!s) { s = document.createElement('style'); s.id = ${JSON.stringify(STYLE_ID)}; (document.head || html).appendChild(s); }
-      s.textContent = ${JSON.stringify(css)};
+      if (s.textContent !== ${JSON.stringify(css)}) s.textContent = ${JSON.stringify(css)};
       return { injected: true, bytes: s.textContent.length, url: location.href.slice(0, 80) };
     })()`;
     const r = await send('Runtime.evaluate', { expression: expr, returnByValue: true });
