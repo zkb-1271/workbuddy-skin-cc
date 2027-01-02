@@ -3347,7 +3347,7 @@
 
 /* ============ 27. 处理中工作状态可见性（2027-01-01 16:29 用户：「显示工作状态有点过分折叠，无法知道工作状态」） ============
    - .cr-agent--processing 时「已处理 Xs」前加一颗脉动陶红点，明确在干活；
-   - skin/work-status.js 自动展开最新一条过程步骤（data-wbcc-ws="1"），详情限高 220px 可滚，避免长输出撑爆页面。 */
+   - skin/work-status.js 自动展开最新一条过程步骤（data-wbcc-ws="1"），详情不限高直接完整展开（回复结束原生折叠）。 */
 :root[data-wbcc] .cr-agent--processing .cr-agent__processing-status::before {
   content: "";
   display: inline-block;
@@ -3363,8 +3363,5 @@
   0%, 100% { opacity: 0.35; transform: scale(0.85); }
   50% { opacity: 1; transform: scale(1); }
 }
-:root[data-wbcc] [data-wbcc-ws="1"] > .cr-collapse__content {
-  max-height: 220px;
-  overflow-y: auto;
-  scrollbar-width: thin;
-}
+/* 2027-01-02 21:10 用户：「不要有这样一个区间限制，就直接展开，反正最终回答产出后都会把它们折叠了」
+   —— 去掉原先 220px 限高 + 内部滚动，展开即完整显示；回复结束原生会把过程行折叠回去。 */
