@@ -21,11 +21,13 @@ window.__wbccCredits = (() => {
   };
 
   let inFlight = false;
+  let lastAttempt = 0;
 
   const refreshNow = async () => {
     if (inFlight) return;
     if (!window.wb || !window.wb.http || !window.wb.http.post) return;
     inFlight = true;
+    lastAttempt = Date.now();
     try {
       const post = (u, b) => window.wb.http.post(u, b);
       const d = new Date();
@@ -134,8 +136,53 @@ window.__wbccCredits = (() => {
     if (dayEl && dayEl.textContent !== today) dayEl.textContent = today;
   };
 
-  const timer = setInterval(render, 1500);
-  render();
+  /* 自动刷新（2027-01-02 用户：「这个积分进度不会左下角自动更新」）：
+     - 页面可见时每 30s 静默刷新一次（总积分 + 今日）；
+     - 窗口重新聚焦 / 切回本页时，若距上次请求超过 15s 立刻补一次；
+     - 1.5s 的 tick 顺带看最后一条「已消耗」字样是否变化（一轮回复刚结束），
+       变了 2.5s 后刷一次、8s 后再补一次，防服务端聚合延迟；首次只记基线不触发。 */
+  const AUTO_MS = 30000;
+  const autoRefresh = (minGap = 6000) => {
+    if (inFlight) return;
+    if (!document.documentElement.hasAttribute('data-wbcc')) return;
+    if (localStorage.getItem('wbcc.credits.visible') === '0') return;
+    if (document.visibilityState !== 'visible') return;
+    if (Date.now() - lastAttempt < minGap) return;
+    refreshNow();
+  };
+  let usageSig = '';
+  let usageTimer = 0;
+  let usageFollow = 0;
+  const scheduleUsageRefresh = () => {
+    clearTimeout(usageTimer);
+    clearTimeout(usageFollow);
+    usageTimer = setTimeout(() => {
+      autoRefresh(0);
+      usageFollow = setTimeout(() => autoRefresh(0), 8000);
+    }, 2500);
+  };
+  const currentUsageSig = () => {
+    const els = document.querySelectorAll('.cb-credit-usage-text');
+    return els.length ? (els[els.length - 1].textContent || '') : '';
+  };
+  const tick = () => {
+    render();
+    if (!document.documentElement.hasAttribute('data-wbcc')) return;
+    const sig = currentUsageSig();
+    if (sig !== usageSig) {
+      const baseline = !usageSig;
+      usageSig = sig;
+      if (!baseline && sig) scheduleUsageRefresh();
+    }
+  };
+
+  const timer = setInterval(tick, 1500);
+  const autoTimer = setInterval(() => autoRefresh(AUTO_MS - 4000), AUTO_MS);
+  const onVisible = () => { if (document.visibilityState === 'visible') autoRefresh(15000); };
+  document.addEventListener('visibilitychange', onVisible);
+  window.addEventListener('focus', onVisible);
+  tick();
+
   /* React 重渲染可能把节点挤掉：监听侧栏子节点变化，掉了立刻补回 */
   let mo = null;
   try {
@@ -158,6 +205,11 @@ window.__wbccCredits = (() => {
     render,
     destroy() {
       clearInterval(timer);
+      clearInterval(autoTimer);
+      clearTimeout(usageTimer);
+      clearTimeout(usageFollow);
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', onVisible);
       mo?.disconnect();
       document.getElementById(WIDGET_ID)?.remove();
     },
